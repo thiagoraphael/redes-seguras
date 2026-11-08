@@ -1,0 +1,75 @@
+---
+/**
+ * Cartão de ameaça: as mesmas quatro partes para todo golpe.
+ * Props: comoChega, oQuePede, sinal, defesa (texto; aceitam HTML simples como <strong>).
+ */
+interface Props {
+  comoChega: string;
+  oQuePede: string;
+  sinal: string;
+  defesa: string;
+}
+const { comoChega, oQuePede, sinal, defesa } = Astro.props;
+const partes = [
+  { rotulo: 'Como chega', texto: comoChega, classe: '' },
+  { rotulo: 'O que pede', texto: oQuePede, classe: '' },
+  { rotulo: 'Sinal de alerta', texto: sinal, classe: 'ca-sinal' },
+  { rotulo: 'Defesa', texto: defesa, classe: 'ca-defesa' },
+];
+---
+<dl class="cartao-ameaca">
+  {
+    partes.map((p) => (
+      <div class:list={['ca-parte', p.classe]}>
+        <dt>{p.rotulo}</dt>
+        <dd set:html={p.texto} />
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .cartao-ameaca {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--cor-borda);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-sm);
+    overflow: hidden;
+    margin: var(--esp-3) 0 var(--esp-4);
+  }
+  @media (max-width: 560px) {
+    .cartao-ameaca {
+      grid-template-columns: 1fr;
+    }
+  }
+  .ca-parte {
+    background: var(--cor-superficie);
+    padding: var(--esp-3) var(--esp-4);
+  }
+  .ca-parte dt {
+    font-size: var(--tam-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--cor-texto-suave);
+    margin-bottom: var(--esp-1);
+  }
+  .ca-parte dd {
+    margin: 0;
+    font-size: var(--tam-sm);
+  }
+  .ca-sinal {
+    background: var(--cor-alerta-suave);
+  }
+  .ca-sinal dt {
+    color: var(--cor-alerta);
+  }
+  .ca-defesa {
+    background: var(--cor-ok-suave);
+  }
+  .ca-defesa dt {
+    color: var(--cor-ok);
+  }
+</style>

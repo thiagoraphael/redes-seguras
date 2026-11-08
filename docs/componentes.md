@@ -318,6 +318,7 @@ Tipos de `resposta`:
 | --- | --- | --- |
 | `SaidaComentada` | `comando`, `notas?: { linha, texto }[]`, `prompt?`, `saida?` | Saída de terminal numerada. Coloque a saída num bloco de código dentro do componente. `texto` aceita HTML simples (`<code>`, `<strong>`). |
 | `CasoReal` | `titulo`, `veiculo`, `data`, `url` | Caso real com fonte; o texto vai dentro. |
+| `CartaoAmeaca` | `comoChega`, `oQuePede`, `sinal`, `defesa` | As quatro partes de um golpe, em cartão. Aceitam HTML simples (`<strong>`). |
 | `CasoFicticio` | `titulo` | Exemplo inventado, visualmente diferente do caso real; o texto vai dentro. |
 | `Todo` | nenhuma | Marca algo para revisar. |
 | `AvisoEtico` | nenhuma | Já entra sozinho no topo de todo lab de Ferramentas. |

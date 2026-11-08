@@ -1,0 +1,65 @@
+{
+  "titulo": "Revisão rápida: captura e análise de pacotes",
+  "questoes": [
+    {
+      "id": "q1",
+      "enunciado": "Você quer ver só os pacotes em que alguém enviou um formulário. Qual filtro usar?",
+      "alternativas": [
+        { "id": "a", "texto": "dns" },
+        { "id": "b", "texto": "http.request.method == \"POST\"" },
+        { "id": "c", "texto": "tls" },
+        { "id": "d", "texto": "tcp.port == 443" }
+      ],
+      "correta": "b",
+      "explicacao": "Formulários são enviados com o método POST. O filtro deixa só esses pacotes na lista."
+    },
+    {
+      "id": "q2",
+      "enunciado": "Nos três primeiros pacotes de uma conversa TCP aparecem [SYN], [SYN, ACK] e [ACK]. Quem mandou o SYN?",
+      "alternativas": [
+        { "id": "a", "texto": "O servidor, aceitando a conexão." },
+        { "id": "b", "texto": "O roteador, avisando que o caminho existe." },
+        { "id": "c", "texto": "O cliente, pedindo para abrir a conversa." },
+        { "id": "d", "texto": "O servidor DNS." }
+      ],
+      "correta": "c",
+      "explicacao": "Quem manda o SYN é quem começa a conversa, o cliente. O servidor responde com SYN-ACK e o cliente fecha com ACK."
+    },
+    {
+      "id": "q3",
+      "enunciado": "No pacote do login em HTTP aparece senha=Gato%402026. Por que o POST não protegeu a senha?",
+      "alternativas": [
+        { "id": "a", "texto": "Protegeu: %40 é a senha cifrada." },
+        { "id": "b", "texto": "Porque o POST só tira a senha da URL. Sem HTTPS, o conteúdo viaja aberto." },
+        { "id": "c", "texto": "Porque o servidor estava com defeito." },
+        { "id": "d", "texto": "Porque faltou o cookie de sessão." }
+      ],
+      "correta": "b",
+      "explicacao": "O %40 é só o @ codificado, não é criptografia. O POST coloca os dados no corpo da requisição, mas em HTTP o corpo também é texto aberto para quem captura."
+    },
+    {
+      "id": "q4",
+      "enunciado": "Um atacante capturou o cookie sessao=8f2c41d9 depois do login em HTTP. O que ele consegue fazer?",
+      "alternativas": [
+        { "id": "a", "texto": "Nada, sem a senha o cookie não serve." },
+        { "id": "b", "texto": "Descobrir a senha a partir do cookie." },
+        { "id": "c", "texto": "Usar o cookie para entrar como se fosse o usuário, sem precisar da senha." },
+        { "id": "d", "texto": "Desligar o servidor." }
+      ],
+      "correta": "c",
+      "explicacao": "O cookie é o crachá da sessão. Quem tem o crachá entra como o usuário. Isso é sequestro de sessão."
+    },
+    {
+      "id": "q5",
+      "enunciado": "No login por HTTPS, o que quem captura o tráfego ainda consegue ver?",
+      "alternativas": [
+        { "id": "a", "texto": "Usuário e senha." },
+        { "id": "b", "texto": "O cookie de sessão." },
+        { "id": "c", "texto": "IPs, portas, horário, tamanho e o nome do site (SNI)." },
+        { "id": "d", "texto": "Nada, o pacote inteiro some da captura." }
+      ],
+      "correta": "c",
+      "explicacao": "TLS cifra o conteúdo, mas não esconde quem falou com quem, quando e quanto. O nome do site também aparece no Client Hello."
+    }
+  ]
+}

@@ -106,6 +106,7 @@ Componentes disponíveis para usar no MDX:
 | --- | --- |
 | `SaidaComentada` | Saída de terminal com linhas numeradas e notas. A saída vai num bloco de código dentro dele (assim os espaços ficam certos). |
 | `CasoReal` | Caso real com fonte. Props: `titulo`, `veiculo`, `data`, `url`; o texto vai dentro. |
+| `CartaoAmeaca` | Cartão com as quatro partes de um golpe: como chega, o que pede, sinal de alerta e defesa. Props: `comoChega`, `oQuePede`, `sinal`, `defesa`. |
 | `CasoFicticio` | Exemplo inventado, com selo "Exemplo fictício", para quando não há caso real com boa fonte. Prop: `titulo`. |
 | `Todo` | Destaca algo para revisar. Procure por `<Todo` antes de liberar. |
 

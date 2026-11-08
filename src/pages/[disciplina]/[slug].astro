@@ -110,6 +110,10 @@ if (quiz) abas.push({ id: 'revisao', rotulo: 'Revisão rápida' });
   import { marcarVisto } from '@/lib/progresso';
   const id = document.querySelector<HTMLElement>('[data-id-modulo]')?.dataset.idModulo;
   if (id) marcarVisto(id);
+  // Blocos de código da teoria podem rolar para o lado: deixa focáveis pelo teclado.
+  document.querySelectorAll<HTMLElement>('.prosa pre').forEach((pre) => {
+    if (!pre.hasAttribute('tabindex')) pre.tabIndex = 0;
+  });
 </script>
 
 <style>

@@ -3,8 +3,144 @@ disciplina: ferramentas
 encontro: 3
 data: 2026-11-09
 titulo: Captura e análise de pacotes com Wireshark
-resumo: Ler uma captura no estilo Wireshark, filtrar, seguir um fluxo TCP e ver por que login sem HTTPS é perigoso.
-liberado: false
+resumo: Olhar dentro dos pacotes e descobrir o que qualquer um na rede consegue ler. Filtros, aperto de mão TCP, seguir fluxo, senha e cookie em HTTP, e o que muda com HTTPS.
+liberado: true
+objetivos:
+  - Reconhecer os três painéis de um analisador de pacotes
+  - Escrever filtros simples para responder uma pergunta sobre a captura
+  - Identificar o aperto de mão TCP (SYN, SYN-ACK, ACK)
+  - Usar "Seguir fluxo TCP" para ler uma conversa inteira
+  - Explicar o que fica exposto em HTTP e o que o HTTPS protege
+lab:
+  tipo: pacotes
+  dados: exemplo-login-http-https
+  titulo: Lab virtual no analisador de pacotes
+  intro: A captura é fictícia. A recepção da Clínica Patas & Cia faz login na intranet duas vezes, primeiro por HTTP e depois por HTTPS. Cumpra as 3 missões. Elas são as questões 3, 4 e 6 da Ficha 3.
+quiz: ferramentas-03
+referencias:
+  - titulo: "Wireshark User's Guide, 7.2 Following Protocol Streams"
+    url: https://www.wireshark.org/docs/wsug_html_chunked/ChAdvFollowStreamSection.html
+  - titulo: "Wireshark User's Guide"
+    url: https://www.wireshark.org/docs/wsug_html/
+  - titulo: "RFC 8446, The Transport Layer Security (TLS) Protocol Version 1.3"
+    url: https://www.rfc-editor.org/rfc/rfc8446
+  - titulo: "RFC 9293, Transmission Control Protocol (TCP)"
+    url: https://www.rfc-editor.org/rfc/rfc9293
+  - titulo: "Lei nº 12.737/2012"
+    url: https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12737.htm
 ---
 
-Em preparação.
+## Do tcpdump ao Wireshark
+
+Na aula passada o `tcpdump` mostrou os pacotes passando, um por linha, em texto corrido. Funciona, mas para entender uma conversa inteira é trabalhoso. Hoje a gente olha **dentro** dos pacotes e descobre o que qualquer um na rede consegue ler.
+
+Antes de começar, a regra de sempre: capturar o tráfego de outras pessoas sem autorização é crime. Hoje usamos uma **captura fictícia**, pronta no site. A senha que você vai achar é inventada, de uma clínica que não existe.
+
+O Wireshark mostra a mesma captura em **três painéis**:
+
+| Painel | O que mostra |
+| --- | --- |
+| Lista de pacotes (em cima) | Uma linha por pacote: No., Time, Source, Destination, Protocol, Length, Info |
+| Detalhes (no meio) | As camadas do pacote que você clicou, abertas como árvore: IP, TCP, HTTP... |
+| Conteúdo (embaixo) | Os dados do pacote. No Wireshark de verdade, em hexadecimal e texto |
+
+O analisador do lab segue a mesma ideia: clique numa linha da lista e as camadas aparecem logo abaixo.
+
+## Filtros: mostrar só o que interessa
+
+Uma captura real tem milhares de pacotes. Um **filtro de exibição** esconde o resto e deixa só os pacotes que respondem à sua pergunta. Comece sempre pela pergunta:
+
+| Pergunta | Filtro |
+| --- | --- |
+| Quem consultou o DNS? | `dns` |
+| Tudo de uma máquina | `ip.addr == 192.168.56.30` |
+| Tudo do site sem HTTPS | `tcp.port == 80` |
+| Só as requisições web | `http.request` |
+| Só o envio de formulário | `http.request.method == "POST"` |
+| Só o tráfego cifrado | `tls` |
+
+Dá para combinar com `&&` (e), `||` (ou) e `!` (não): `ip.addr == 192.168.56.30 && tcp.port == 443`.
+
+Filtro errado não quebra nada. O campo fica vermelho e o analisador avisa o que não entendeu. Teste à vontade.
+
+## O aperto de mão
+
+Toda conversa TCP começa com três pacotes, o **aperto de mão de três vias** descrito na RFC 9293:
+
+```
+3  192.168.56.30 → 192.168.56.20  TCP  51520 → 80 [SYN]
+4  192.168.56.20 → 192.168.56.30  TCP  80 → 51520 [SYN, ACK]
+5  192.168.56.30 → 192.168.56.20  TCP  51520 → 80 [ACK]
+```
+
+1. **SYN:** a recepção (192.168.56.30) pede para abrir a conversa.
+2. **SYN, ACK:** a intranet (192.168.56.20) aceita.
+3. **ACK:** a recepção confirma. A partir daqui, a conexão está aberta e o próximo pacote já leva o login.
+
+É o mesmo `[S]`, `[S.]` e `[.]` que você viu no tcpdump. Quem manda o SYN é quem começou a conversa: o cliente.
+
+## Seguir fluxo TCP
+
+Ler pacote por pacote cansa. O **Seguir fluxo TCP** junta todos os pacotes da mesma conversa e mostra o conteúdo como um texto só, com uma cor para o que o cliente mandou e outra para o que o servidor respondeu.
+
+No lab: clique num pacote da conversa e depois em **Seguir fluxo TCP**. No Wireshark, fica no menu **Analisar > Seguir > Fluxo TCP**, ou no botão direito sobre o pacote.
+
+## A senha no meio do caminho
+
+Em HTTP, o formulário de login viaja **aberto**. Quem captura o tráfego lê usuário e senha:
+
+```
+6  192.168.56.30 → 192.168.56.20  HTTP  POST /login HTTP/1.1
+   Host: intranet.lab.home.arpa
+   Content-Type: application/x-www-form-urlencoded
+
+   usuario=recepcao&senha=Gato%402026
+```
+
+Dois detalhes:
+
+- **POST não esconde nada.** Ele só tira a senha da barra de endereço. No pacote, ela está lá.
+- **%40 é o @.** Formulários codificam alguns caracteres: `%40` vira `@`, `%20` vira espaço. A senha é `Gato@2026`.
+
+## Nem precisa da senha
+
+Depois do login, o servidor responde e entrega um **cookie de sessão**:
+
+```
+7  192.168.56.20 → 192.168.56.30  HTTP  HTTP/1.1 302 Found
+   Location: /agenda
+   Set-Cookie: sessao=8f2c41d9; HttpOnly
+```
+
+O `302` é um redirecionamento: login aceito, vai para a agenda. O cookie `sessao=8f2c41d9` é o crachá que o navegador mostra a cada página para provar que já fez login.
+
+Pergunta: com esse cookie, o atacante precisa da senha? **Não.** Ele usa o crachá e entra como se fosse a recepção. Isso se chama **sequestro de sessão**. Em HTTP, o crachá viaja tão aberto quanto a senha.
+
+## E com HTTPS?
+
+O segundo login da captura é pela porta 443, com **TLS** (o "S" do HTTPS):
+
+```
+11  192.168.56.30 → 192.168.56.20  TLSv1.3  Client Hello (SNI=intranet.lab.home.arpa)
+12  192.168.56.20 → 192.168.56.30  TLSv1.3  Server Hello, Change Cipher Spec, Application Data
+13  192.168.56.30 → 192.168.56.20  TLSv1.3  Application Data
+```
+
+Compare o que quem captura consegue ver:
+
+| | HTTP (porta 80) | HTTPS (porta 443) |
+| --- | --- | --- |
+| IPs e portas | Visível | Visível |
+| Horário e tamanho | Visível | Visível |
+| Nome do site (SNI) | Visível | Visível |
+| Endereço da página (URL) | Visível | Cifrado |
+| Usuário e senha | **Visível** | Cifrado |
+| Cookie de sessão | **Visível** | Cifrado |
+
+Com TLS, a captura ainda mostra **quem falou com quem, quando e quanto**, mas não **o que** foi dito.
+
+HTTPS protege o caminho. Não protege se a pessoa digitar a senha num **site falso**: aí a senha vai cifrada, mas direto para o golpista. Esse é o assunto de Segurança Defensiva hoje, às 15:25.
+
+## Agora é com vocês
+
+Em dupla, abram a aba **Lab virtual**, cumpram as 3 missões e respondam a Ficha 3. São 40 minutos, com visto no fim da aula.

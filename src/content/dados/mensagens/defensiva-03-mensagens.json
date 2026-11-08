@@ -1,0 +1,109 @@
+{
+  "titulo": "Golpe ou legítima?",
+  "instrucoes": "Todas as empresas e pessoas são fictícias. Use as cinco perguntas: eu esperava? tem pressa ou ameaça? pede senha, código ou Pix? o link é oficial? dá para confirmar por outro canal?",
+  "mensagens": [
+    {
+      "id": "compra-suspeita",
+      "canal": "sms",
+      "remetente": { "nome": "BANCO IPE", "numero": "SMS curto 27410" },
+      "hora": "07:52",
+      "blocos": [
+        { "id": "b1", "texto": "BANCO IPE: Compra de R$ 1.890,00 APROVADA no cartao final 4417.", "nota": "Avisos de compra existem de verdade. O problema está no que a mensagem pede depois." },
+        { "id": "b2", "texto": "Nao reconhece? Ligue AGORA para nossa central de seguranca:" },
+        { "id": "b3", "texto": "0800 591 0000" },
+        { "id": "b4", "texto": "Apos 30 minutos a compra nao podera ser cancelada." }
+      ],
+      "veredito": "golpe",
+      "sinais": [
+        { "bloco": "b2", "titulo": "Medo e urgência", "explicacao": "Uma compra alta que você não fez e um \"AGORA\" em maiúsculas: a mensagem quer que você ligue antes de pensar." },
+        { "bloco": "b3", "titulo": "Número fornecido pela própria mensagem", "explicacao": "Quem atende esse número é o golpista, e começa a falsa central. Ligue para o número do verso do seu cartão ou use o app do banco, de preferência de outro aparelho." },
+        { "bloco": "b4", "titulo": "Prazo para pressionar", "explicacao": "Prazo curto é para você não ter tempo de conferir." }
+      ],
+      "explicacao": "É a porta de entrada da falsa central de atendimento: o SMS assusta, você liga para o número que ele deu e do outro lado alguém se passa pelo banco. Banco não pede senha, número do cartão nem transferência por telefone."
+    },
+    {
+      "id": "codigo-tia",
+      "canal": "whatsapp",
+      "remetente": { "nome": "Tia Rosa", "numero": "+55 32 9••••-1180" },
+      "hora": "19:03",
+      "blocos": [
+        { "id": "b1", "texto": "Oi querida, tudo bem?", "nota": "A tia é um contato de verdade. Por isso o golpe funciona: a conta dela pode já estar nas mãos do golpista." },
+        { "id": "b2", "texto": "Te mandei um código de 6 dígitos por engano, chegou aí por SMS?" },
+        { "id": "b3", "texto": "Me passa ele aqui rapidinho, é pra eu conseguir entrar no meu app" },
+        { "id": "b4", "texto": "Beijo, depois te ligo" }
+      ],
+      "veredito": "golpe",
+      "sinais": [
+        { "bloco": "b2", "titulo": "Código \"por engano\"", "explicacao": "Ninguém manda código de verificação para outra pessoa por engano. Esse código chegou porque alguém está tentando registrar a SUA conta em outro aparelho." },
+        { "bloco": "b3", "titulo": "Pede o código", "explicacao": "Quem pede código está pedindo a conta. Com ele, o criminoso abre o seu WhatsApp e passa a pedir dinheiro aos seus contatos." }
+      ],
+      "explicacao": "Roubo de conta de WhatsApp. A mensagem vem de um contato real, que provavelmente já foi vítima. Nunca passe código, e ative a confirmação em duas etapas. Ligue para a tia pelo telefone para avisar que a conta dela foi roubada."
+    },
+    {
+      "id": "pix-engano",
+      "canal": "whatsapp",
+      "remetente": { "nome": "Desconhecido", "numero": "+55 31 9••••-7702" },
+      "hora": "14:26",
+      "blocos": [
+        { "id": "b1", "texto": "Boa tarde! Acabei de te mandar um Pix de R$ 300 por engano, era pro meu cunhado", "nota": "O Pix pode ter caído mesmo. Isso não torna o pedido seguro." },
+        { "id": "b2", "texto": "Pode devolver pra essa chave aqui por favor? 31 9 8••• ••12" },
+        { "id": "b3", "texto": "É o dinheiro do aluguel, preciso urgente!!" }
+      ],
+      "veredito": "golpe",
+      "sinais": [
+        { "bloco": "b2", "titulo": "Devolução para outra chave", "explicacao": "Esse é o sinal principal. Se você devolve para outra chave, o criminoso ainda pode pedir ao banco o estorno do Pix original pelo MED, e o dinheiro sai da sua conta duas vezes." },
+        { "bloco": "b3", "titulo": "Apelo emocional e urgência", "explicacao": "Aluguel, urgente, pontos de exclamação: o gatilho da ajuda para você agir rápido." }
+      ],
+      "explicacao": "Golpe da devolução de Pix. Se recebeu um Pix que não esperava, devolva só pela função de devolução do app do banco, que manda o dinheiro de volta para a conta de origem. Nunca para uma chave que a pessoa indicar."
+    },
+    {
+      "id": "sorteio-farmacia",
+      "canal": "email",
+      "remetente": { "nome": "Farmácia Saúde Já", "email": "premios@saudeja-sorteios.example" },
+      "assunto": "PARABÉNS!!! Você foi sorteado(a)",
+      "hora": "Hoje, 11:40",
+      "blocos": [
+        { "id": "b1", "texto": "Você ganhou R$ 500 em compras no Sorteio de Aniversário Farmácia Saúde Já!" },
+        { "id": "b2", "texto": "Para liberar o prêmio, pague a taxa de resgate de R$ 19,90." },
+        { "id": "b3", "texto": "Resgatar meu prêmio", "link": { "exibido": "Resgatar meu prêmio", "real": "saudeja-sorteios.example/resgate?id=88213" } },
+        { "id": "b4", "texto": "Equipe Farmácia Saúde Já", "nota": "Nome e assinatura são fáceis de copiar. Não provam nada." }
+      ],
+      "veredito": "golpe",
+      "sinais": [
+        { "bloco": "b1", "titulo": "Sorteio em que você não se inscreveu", "explicacao": "Se você não participou, não tem como ter ganhado. É o gatilho do ganho." },
+        { "bloco": "b2", "titulo": "Taxa para receber", "explicacao": "Prêmio de verdade não cobra para ser entregue." },
+        { "bloco": "b3", "titulo": "Link fora do site oficial", "explicacao": "O endereço é saudeja-sorteios.example, com palavra a mais. Passe o mouse ou o foco no link para ver para onde ele vai." }
+      ],
+      "explicacao": "Falso prêmio. Repare também no remetente: o e-mail vem do mesmo domínio estranho do link, não do site da farmácia."
+    },
+    {
+      "id": "pix-recebido",
+      "canal": "sms",
+      "remetente": { "nome": "BANCO IPE", "numero": "SMS curto 27410" },
+      "hora": "09:15",
+      "blocos": [
+        { "id": "b1", "texto": "BANCO IPE: Voce recebeu um Pix de R$ 120,00 de CARLA M. SOUZA.", "nota": "Você vendeu uma bicicleta para a Carla e combinou esse valor. Você esperava esse aviso." },
+        { "id": "b2", "texto": "Consulte o comprovante no app.", "nota": "Manda você ao app que você já tem, sem link." },
+        { "id": "b3", "texto": "O Banco Ipe nunca pede senha ou codigo por mensagem.", "nota": "Mensagem legítima costuma deixar isso claro." }
+      ],
+      "veredito": "legitima",
+      "sinais": [],
+      "explicacao": "Você esperava o pagamento, não há link, não há pedido de nada e a mensagem manda você conferir no app oficial. Passou nas cinco perguntas. Mesmo assim, o certo é conferir o saldo abrindo o app, e não confiar só no SMS."
+    },
+    {
+      "id": "pedido-pronto",
+      "canal": "email",
+      "remetente": { "nome": "Farmácia Saúde Já", "email": "pedidos@saudeja.example" },
+      "assunto": "Pedido 48213 pronto para retirada",
+      "hora": "Ontem, 16:05",
+      "blocos": [
+        { "id": "b1", "texto": "Olá, Renata! Seu pedido 48213 está pronto para retirada na loja Centro.", "nota": "Você fez esse pedido pelo site da farmácia na semana passada." },
+        { "id": "b2", "texto": "Leve um documento com foto. O pagamento já foi feito no site.", "nota": "Não pede pagamento nem dados." },
+        { "id": "b3", "texto": "Dúvidas? Fale com a loja pelo telefone que está no nosso site oficial.", "nota": "Manda você procurar o contato por conta própria." }
+      ],
+      "veredito": "legitima",
+      "sinais": [],
+      "explicacao": "Você fez o pedido, o remetente usa o domínio da farmácia, e não há link, pressa ou pedido de pagamento. Compare com o e-mail do falso sorteio: mesma marca, sinais completamente diferentes."
+    }
+  ]
+}

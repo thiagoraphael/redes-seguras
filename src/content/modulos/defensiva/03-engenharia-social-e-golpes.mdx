@@ -1,9 +1,154 @@
 ---
 disciplina: defensiva
 encontro: 3
+data: 2026-11-09
 titulo: Engenharia social e golpes
-resumo: Como os golpes por mensagem funcionam e quais sinais denunciam cada um.
-liberado: false
+resumo: O golpe mais comum não ataca o computador. Ataca a pessoa. Os gatilhos emocionais, os canais e quatro golpes que chegam todo dia ao celular.
+liberado: true
+objetivos:
+  - Explicar o que é engenharia social com as suas palavras
+  - Reconhecer os gatilhos de urgência, medo, autoridade, ganho e ajuda numa mensagem
+  - Diferenciar phishing, smishing e vishing
+  - Descrever como funcionam a falsa central, o roubo de conta de WhatsApp, o falso prêmio e o golpe da devolução de Pix, e como se defender de cada um
+  - Usar as cinco perguntas para conferir uma mensagem antes de agir
+lab:
+  tipo: mensagens
+  dados: defensiva-03-mensagens
+  titulo: "Simulação: golpe ou legítima?"
+  intro: Seis mensagens recriadas, todas de empresas e pessoas fictícias. Use as cinco perguntas da aula, marque os trechos suspeitos e decida.
+quiz: defensiva-03
+referencias:
+  - titulo: "FEBRABAN, FIESP e MNSP, Cartilha de Engenharia Social (revisão de 2020)"
+    url: https://cmsarquivos.febraban.org.br/Arquivos/documentos/PDF/cartilha_eng_social_atualizada_20.pdf
+  - titulo: "Aliança Nacional de Combate a Fraudes Bancárias Digitais (MJSP e FEBRABAN), Glossário de Tipologias de Fraudes e Golpes Digitais, out. 2025"
+    url: https://www.gov.br/mj/pt-br/assuntos/alianca-nacional-de-combate-a-fraudes-bancarias-digitais/glossario_final_iniciativa_1-8_v10.pdf
+  - titulo: "O Povo: Federação de bancos alerta para golpes a contas bancárias; veja dicas (02/04/2024)"
+    url: https://www.opovo.com.br/noticias/economia/2024/04/02/federacao-de-bancos-alerta-para-golpes-a-contas-bancarias-veja-dicas.html
+  - titulo: "CERT.br, Fascículos da Cartilha de Segurança para Internet"
+    url: https://cartilha.cert.br/fasciculos/
 ---
 
-Em preparação.
+import CartaoAmeaca from '@/components/ui/CartaoAmeaca.astro';
+
+## "Aqui é da central de segurança"
+
+O telefone toca. Na tela, "Central Banco Ipê". A pessoa do outro lado é calma e educada:
+
+> Identificamos um Pix suspeito de R$ 1.890 na sua conta.
+>
+> Para cancelar, vou te passar um procedimento.
+>
+> Instale o app de proteção pelo link que mandei.
+
+Antes de continuar lendo: **o que está errado aqui?** Guarde a sua resposta. Até o fim da página você vai ter nome para cada sinal.
+
+(Banco Ipê é fictício, como todas as empresas desta aula.)
+
+## O que é engenharia social
+
+**Engenharia social é convencer a vítima a fazer o trabalho do criminoso:** entregar a senha, o código ou o dinheiro.
+
+Pense numa casa. Firewall, antivírus e atualização são a porta reforçada. O atacante pode tentar arrombar essa porta, o que dá trabalho. Ou pode simplesmente **pedir para alguém abrir por dentro**. A engenharia social é o segundo caminho, e é por isso que funciona tão bem: nenhuma ferramenta técnica impede a própria pessoa de entregar a chave.
+
+Na aula de Ferramentas de hoje você viu que o HTTPS protege a senha no caminho. Agora repare: se a pessoa digita a senha num **site falso**, o HTTPS não ajuda em nada. A senha vai cifrada, mas direto para o golpista.
+
+## Os gatilhos
+
+Todo golpe aperta pelo menos um **botão emocional** para a vítima agir sem pensar:
+
+| Gatilho | Exemplo |
+| --- | --- |
+| **Urgência** | "Vence hoje." |
+| **Medo** | "Sua conta será bloqueada." |
+| **Autoridade** | "Aqui é do banco." |
+| **Ganho** | "Você foi sorteado." |
+| **Ajuda** | "Mãe, troquei de número." |
+
+Na ligação da abertura aparecem três de uma vez: autoridade (a "central"), medo (o Pix suspeito) e urgência (resolver agora).
+
+**Regra prática:** sentiu pressa ou medo lendo uma mensagem? Pare e confira por outro canal. O golpe precisa que você aja antes de pensar.
+
+## Os canais têm nome
+
+O golpe muda de canal, mas a técnica é a mesma:
+
+| Canal | Nome técnico |
+| --- | --- |
+| E-mail | **phishing** |
+| SMS | **smishing** (SMS + phishing) |
+| Ligação | **vishing** (voice, voz em inglês, + phishing) |
+| Aplicativo de mensagem | Mesmo golpe, outro canal |
+
+## Quatro golpes do dia a dia
+
+Para cada golpe, quatro perguntas: como chega, o que pede, qual é o sinal de alerta e qual é a defesa.
+
+### Falsa central de atendimento
+
+O criminoso se passa pelo banco e usa um alerta falso, como uma compra suspeita, para levar a vítima a transferir dinheiro, instalar um aplicativo malicioso ou passar dados. É assim que o glossário da Aliança Nacional de Combate a Fraudes Bancárias Digitais descreve esse golpe.
+
+<CartaoAmeaca
+  comoChega='Ligação, SMS ou mensagem'
+  oQuePede='Transferência, instalação de app, senha ou dados do cartão'
+  sinal='"Compra suspeita" e pressa para resolver na hora'
+  defesa='Desligar e ligar <strong>você mesmo</strong> para o número oficial do banco'
+/>
+
+Segundo a FEBRABAN, o banco nunca liga pedindo senha, número do cartão, transferência ou pagamento. E um detalhe que pega muita gente: o golpista pode pedir que você ligue para o número do cartão e **continuar na linha**, fingindo ser o atendente. Por isso, ligue de outro aparelho ou use os canais do aplicativo do banco.
+
+### Roubo de conta de WhatsApp
+
+Com o **código de verificação** de 6 dígitos, o criminoso abre a sua conta no aparelho dele. Depois, usando o seu nome e a sua foto, pede dinheiro aos seus contatos.
+
+<CartaoAmeaca
+  comoChega='Mensagem de um contato conhecido (que já teve a conta roubada) ou de um falso suporte'
+  oQuePede='O código de 6 dígitos ("te mandei por engano, me passa?")'
+  sinal='Qualquer pedido de código'
+  defesa='Nunca passar código. Ativar a confirmação em duas etapas do aplicativo'
+/>
+
+O código é a chave da conta. **Quem pede código está pedindo a conta.**
+
+### Falso prêmio
+
+A vítima "ganhou" alguma coisa, mas precisa pagar uma taxa para receber.
+
+> Você ganhou R$ 500 no sorteio da Farmácia Saúde Já! Pague a taxa de resgate de R$ 19,90.
+
+<CartaoAmeaca
+  comoChega='SMS, e-mail, rede social'
+  oQuePede='Taxa, dados pessoais ou clique em link'
+  sinal='Prêmio de um sorteio em que você nem se inscreveu'
+  defesa='Prêmio de verdade não cobra para ser entregue'
+/>
+
+### Golpe da devolução de Pix
+
+Esse é mais esperto, porque o dinheiro chega de verdade.
+
+1. Cai na sua conta um Pix de **R$ 300** de alguém que você não conhece.
+2. Chega uma mensagem: "mandei errado, devolve pra **essa outra chave**?". Você devolve.
+3. O criminoso pede ao banco o estorno do Pix original pelo **MED** (Mecanismo Especial de Devolução). Os R$ 300 saem da sua conta de novo. **Você perde duas vezes.**
+
+<CartaoAmeaca
+  comoChega='Pix recebido, seguido de mensagem'
+  oQuePede='Devolução para uma chave diferente'
+  sinal='Pedido de devolução para outra conta'
+  defesa='Devolver só pela função de devolução do próprio app do banco, que manda o dinheiro de volta para a conta de origem'
+/>
+
+O MED foi criado para proteger vítimas de golpe. Aqui, o criminoso usa ele a seu favor.
+
+## Antes de agir, confira
+
+Cinco perguntas desmontam quase todo golpe por mensagem:
+
+1. **Eu esperava essa mensagem?**
+2. **Ela tem pressa ou ameaça?**
+3. **Pede senha, código ou Pix?**
+4. **O link é do site oficial ou tem palavras a mais?**
+5. **Consigo confirmar por outro canal, que eu mesmo procuro?**
+
+Volte na ligação da abertura e passe pelas cinco. Você não esperava; tem pressa e ameaça; pede para instalar um app por link; o link veio do próprio golpista; e dá para confirmar ligando para o banco. Cinco sinais em três frases.
+
+Essa é a lista da **Atividade 3**: em grupos de 3 ou 4, vocês vão decidir se cada uma de seis mensagens é golpe ou legítima e circular os sinais. Na aba **Simulação** tem outras seis para treinar antes.

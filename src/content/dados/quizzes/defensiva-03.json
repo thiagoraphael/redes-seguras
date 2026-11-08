@@ -1,0 +1,65 @@
+{
+  "titulo": "Revisão rápida: engenharia social e golpes",
+  "questoes": [
+    {
+      "id": "q1",
+      "enunciado": "O que é engenharia social?",
+      "alternativas": [
+        { "id": "a", "texto": "Um vírus que se espalha pelas redes sociais." },
+        { "id": "b", "texto": "Convencer a vítima a fazer o trabalho do criminoso, como entregar senha, código ou dinheiro." },
+        { "id": "c", "texto": "Quebrar o firewall de uma empresa." },
+        { "id": "d", "texto": "Uma técnica para criar senhas fortes." }
+      ],
+      "correta": "b",
+      "explicacao": "Em vez de atacar o computador, o criminoso ataca a pessoa e a convence a abrir a porta por dentro."
+    },
+    {
+      "id": "q2",
+      "enunciado": "Um golpe por SMS se chama:",
+      "alternativas": [
+        { "id": "a", "texto": "Vishing" },
+        { "id": "b", "texto": "Smishing" },
+        { "id": "c", "texto": "Phishing de voz" },
+        { "id": "d", "texto": "Spam" }
+      ],
+      "correta": "b",
+      "explicacao": "Smishing vem de SMS + phishing. Vishing é por ligação (voice). Phishing é o nome geral, mais usado para e-mail."
+    },
+    {
+      "id": "q3",
+      "enunciado": "Uma amiga manda no WhatsApp: \"te mandei um código de 6 dígitos por engano, me passa?\". O que está acontecendo?",
+      "alternativas": [
+        { "id": "a", "texto": "Ela errou o número e precisa do código de volta." },
+        { "id": "b", "texto": "Alguém está tentando registrar a SUA conta em outro aparelho, e precisa do código para isso." },
+        { "id": "c", "texto": "É um código de desconto que ela quer compartilhar." },
+        { "id": "d", "texto": "É um teste de segurança do aplicativo." }
+      ],
+      "correta": "b",
+      "explicacao": "O código de verificação chega para o dono da conta. Quem pede o código está pedindo a conta. A conta da amiga provavelmente já foi roubada."
+    },
+    {
+      "id": "q4",
+      "enunciado": "Caiu um Pix de R$ 300 que você não esperava e a pessoa pede para devolver numa outra chave. O que fazer?",
+      "alternativas": [
+        { "id": "a", "texto": "Devolver para a chave que ela indicou, para ser honesto." },
+        { "id": "b", "texto": "Devolver só pela função de devolução do app do banco, que manda para a conta de origem." },
+        { "id": "c", "texto": "Gastar o dinheiro, já que caiu na sua conta." },
+        { "id": "d", "texto": "Mandar o dobro para garantir." }
+      ],
+      "correta": "b",
+      "explicacao": "Se você devolve para outra chave, o criminoso ainda pode pedir o estorno do Pix original pelo MED e você perde duas vezes. A devolução pelo app vai para a conta de onde o dinheiro veio."
+    },
+    {
+      "id": "q5",
+      "enunciado": "Você recebe uma ligação da \"central de segurança do banco\" sobre uma compra suspeita. Qual é a atitude certa?",
+      "alternativas": [
+        { "id": "a", "texto": "Seguir o procedimento do atendente, já que ele sabe seus dados." },
+        { "id": "b", "texto": "Passar a senha para cancelar a compra mais rápido." },
+        { "id": "c", "texto": "Desligar e ligar você mesmo para o número oficial do banco, de preferência de outro aparelho." },
+        { "id": "d", "texto": "Instalar o app de proteção que ele indicar." }
+      ],
+      "correta": "c",
+      "explicacao": "O banco nunca liga pedindo senha, número do cartão, transferência ou pagamento. Desligue e procure o canal oficial. Usar outro aparelho evita que o golpista continue na linha."
+    }
+  ]
+}
