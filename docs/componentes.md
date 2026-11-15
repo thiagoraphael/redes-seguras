@@ -24,7 +24,7 @@ Terminal Linux simulado + painel de missões. No celular, o painel vai para baix
 | `idAtividade` | `string` | sim | Chave do progresso das missões |
 | `titulo` | `string` | não | Texto da barra do terminal. Padrão: `usuario@hostname` |
 
-Comandos simulados: `ip` (address, link, route, neigh, `route get`), `ss`, `ping`, `traceroute`, `dig`, `tcpdump`, `cat` (`/etc/resolv.conf`, `/etc/hosts`, `/etc/hostname` e o que houver em `local.arquivos`), `hostname`, `whoami`, `id`, `pwd`, `date`, `echo`, `history`, `help`, `man`, `clear`. Funciona `sudo` na frente, pipes para `grep`, `head`, `tail`, `wc` e `sort`, e sequências com `;` e `&&`. Comando desconhecido devolve `NOME: command not found`.
+Comandos simulados: `ip` (address, link, route, neigh, `route get`), `ss`, `ping`, `traceroute`, `dig`, `tcpdump`, `nmap` (`-sn`, varredura padrão, `-sV`, `-O`, `-A`, `-Pn`, `-p`, `-F`, `-n`, `--open`), `cat` (`/etc/resolv.conf`, `/etc/hosts`, `/etc/hostname` e o que houver em `local.arquivos`), `hostname`, `whoami`, `id`, `pwd`, `date`, `echo`, `history`, `help`, `man`, `clear`. Funciona `sudo` na frente, pipes para `grep`, `head`, `tail`, `wc` e `sort`, e sequências com `;` e `&&`. Comando desconhecido devolve `NOME: command not found`.
 
 Comportamentos que imitam o Linux real e servem de aula:
 
@@ -32,7 +32,8 @@ Comportamentos que imitam o Linux real e servem de aula:
 - `ss -p` sem `sudo` não mostra processos de outros usuários (campo `dono` do socket).
 - `ping` sem `-c` para em 4 pacotes e avisa que o real continuaria.
 - Nomes fora do domínio do lab não resolvem (`SERVFAIL` no `dig`, `Temporary failure in name resolution` no `ping`).
-- `nmap`, `ifconfig`, `netstat` e `route` respondem como no Ubuntu sem o pacote instalado.
+- `ifconfig`, `netstat` e `route` respondem como no Ubuntu sem o pacote instalado.
+- `nmap -O` sem `sudo` recusa, e o MAC só aparece com `sudo`, como no nmap real.
 
 ### Formato do JSON (`src/content/dados/redes/*.json`)
 
@@ -67,7 +68,12 @@ Comportamentos que imitam o Linux real e servem de aula:
       "latenciaMs": [0.3, 1.2],              // faixa sorteada no ping/traceroute
       "ttl": 64,                             // TTL de partida; o simulador desconta os saltos
       "saltos": ["192.168.56.1", "10.0.0.1", "*", "*"],  // opcional; sem isso é calculado pela rota
-      "servicos": [{ "porta": 80, "proto": "tcp", "nome": "http", "produto": "nginx 1.24.0" }]
+      // portas que o nmap vê; "nome" e "produto" aparecem com -sV; estado: open (padrão) | closed | filtered
+      "servicos": [{ "porta": 80, "proto": "tcp", "nome": "http", "produto": "nginx 1.24.0", "estado": "open" }],
+      "demaisPortas": "closed",              // o resto das portas: closed (padrão) ou filtered (firewall)
+      "fabricante": "Brother Industries",    // opcional; sem isso, deduz de MACs QEMU e VirtualBox
+      "infoServico": "OS: Linux; CPE: cpe:/o:linux:linux_kernel",   // linha "Service Info" do -sV
+      "so": { "tipo": "general purpose", "running": "Linux 4.X|5.X", "cpe": "cpe:/o:linux:linux_kernel:5", "detalhes": "Linux 4.15 - 5.19" }  // -O
     }
   ],
   "dns": [

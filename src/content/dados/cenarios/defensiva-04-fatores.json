@@ -1,0 +1,21 @@
+{
+  "titulo": "Sabe, tem ou é?",
+  "contexto": "Cada item é uma forma de provar a identidade. Dois fatores só contam como dois se forem de tipos diferentes.",
+  "instrucoes": "Arraste cada item para o tipo de fator, ou selecione com Enter (ou toque) e escolha a coluna.",
+  "colunas": [
+    { "id": "sabe", "rotulo": "Algo que você sabe", "descricao": "Está na sua cabeça" },
+    { "id": "tem", "rotulo": "Algo que você tem", "descricao": "Está com você" },
+    { "id": "e", "rotulo": "Algo que você é", "descricao": "Faz parte do seu corpo" }
+  ],
+  "itens": [
+    { "id": "f1", "texto": "Senha do e-mail", "coluna": "sabe", "explicacao": "Senha é o exemplo clássico de algo que você sabe." },
+    { "id": "f2", "texto": "PIN de 4 dígitos do cartão", "coluna": "sabe", "explicacao": "O PIN também fica na sua memória." },
+    { "id": "f3", "texto": "Padrão de desenho para desbloquear o celular", "coluna": "sabe", "explicacao": "O desenho é um segredo que você lembra, mesmo sendo visual." },
+    { "id": "f4", "texto": "Resposta da pergunta secreta (\"nome do primeiro animal de estimação\")", "coluna": "sabe", "explicacao": "É mais um segredo que você sabe. Por isso senha mais pergunta secreta não são dois fatores." },
+    { "id": "f5", "texto": "Código gerado por um aplicativo autenticador no celular", "coluna": "tem", "explicacao": "O código prova que você tem aquele celular com o aplicativo configurado." },
+    { "id": "f6", "texto": "Chave de segurança física (USB)", "coluna": "tem", "explicacao": "Um objeto que você carrega. Segundo o CERT.br, é a opção mais segura de verificação." },
+    { "id": "f7", "texto": "Código recebido por SMS", "coluna": "tem", "explicacao": "Prova que você tem o chip daquele número. É a opção mais fraca entre as do tipo \"tem\": use só se não houver outra." },
+    { "id": "f8", "texto": "Impressão digital", "coluna": "e", "explicacao": "Característica do seu corpo: algo que você é." },
+    { "id": "f9", "texto": "Reconhecimento de rosto", "coluna": "e", "explicacao": "Também é uma característica física sua." }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "titulo": "Revisão rápida: defesa em profundidade",
+  "questoes": [
+    {
+      "id": "q1",
+      "enunciado": "O que é defesa em profundidade?",
+      "alternativas": [
+        { "id": "a", "texto": "Comprar o melhor firewall do mercado." },
+        { "id": "b", "texto": "Colocar barreiras diferentes em várias camadas, para que um ataque que passe por uma seja parado por outra." },
+        { "id": "c", "texto": "Esconder o servidor no subsolo do prédio." },
+        { "id": "d", "texto": "Usar a mesma senha forte em todos os sistemas." }
+      ],
+      "correta": "b",
+      "explicacao": "Nenhuma proteção sozinha segura tudo. A segurança vem das camadas, e o NIST inclui pessoas, tecnologia e operações."
+    },
+    {
+      "id": "q2",
+      "enunciado": "Senha mais resposta da pergunta secreta é verificação em dois fatores?",
+      "alternativas": [
+        { "id": "a", "texto": "Sim, são duas provas diferentes." },
+        { "id": "b", "texto": "Não, as duas são algo que você sabe." },
+        { "id": "c", "texto": "Sim, desde que a resposta seja difícil." },
+        { "id": "d", "texto": "Só se for no celular." }
+      ],
+      "correta": "b",
+      "explicacao": "Dois fatores precisam ser de tipos diferentes: sabe, tem ou é. Senha e pergunta secreta são do mesmo tipo."
+    },
+    {
+      "id": "q3",
+      "enunciado": "Qual destas senhas é a melhor?",
+      "alternativas": [
+        { "id": "a", "texto": "P@tas2026!" },
+        { "id": "b", "texto": "Clinica123" },
+        { "id": "c", "texto": "cafe girafa telhado verde" },
+        { "id": "d", "texto": "12345678" }
+      ],
+      "correta": "c",
+      "explicacao": "O tamanho pesa mais que a mistura de símbolos. Quatro palavras aleatórias formam uma senha longa e fácil de lembrar. P@tas2026! parece forte, mas é curta e previsível."
+    },
+    {
+      "id": "q4",
+      "enunciado": "Pela orientação do CERT.br, qual segunda etapa de verificação você deve preferir?",
+      "alternativas": [
+        { "id": "a", "texto": "SMS, porque todo mundo tem." },
+        { "id": "b", "texto": "Chave de segurança física ou aplicativo que gera códigos." },
+        { "id": "c", "texto": "E-mail com link." },
+        { "id": "d", "texto": "Uma segunda senha." }
+      ],
+      "correta": "b",
+      "explicacao": "A chave física é atualmente a opção mais segura, seguida do aplicativo de códigos. SMS só se não houver outra opção."
+    },
+    {
+      "id": "q5",
+      "enunciado": "O estagiário da clínica usa uma conta com acesso de administrador. Qual princípio isso quebra?",
+      "alternativas": [
+        { "id": "a", "texto": "Menor privilégio." },
+        { "id": "b", "texto": "Disponibilidade." },
+        { "id": "c", "texto": "Backup 3-2-1." },
+        { "id": "d", "texto": "Nenhum, quanto mais acesso melhor." }
+      ],
+      "correta": "a",
+      "explicacao": "Cada pessoa deve ter só o acesso que precisa para trabalhar. Se a conta do estagiário for invadida, com acesso de administrador o estrago é total."
+    }
+  ]
+}

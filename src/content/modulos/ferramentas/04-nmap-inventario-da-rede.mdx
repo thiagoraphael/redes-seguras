@@ -1,0 +1,249 @@
+---
+disciplina: ferramentas
+encontro: 4
+data: 2026-11-16
+titulo: Nmap, o inventário da rede
+resumo: Antes de proteger uma rede, é preciso saber o que existe nela. Quem está ligado, que portas estão abertas, que programa está em cada porta e que sistema roda na máquina.
+liberado: true
+objetivos:
+  - Descobrir quais máquinas estão ligadas numa rede com nmap -sn
+  - Diferenciar os estados open, closed e filtered
+  - Ler a tabela de portas da varredura padrão
+  - Usar -sV para descobrir programa e versão, e -O para estimar o sistema
+  - Saber quando usar -Pn e o que concluir de uma máquina toda filtered
+lab:
+  tipo: terminal
+  dados: lab-encontro-04
+  titulo: Lab virtual no terminal
+  intro: Agora você está no prof-pc, o PC do professor, na mesma rede fictícia do encontro 2. O nmap deste terminal só enxerga essa rede. Cumpra as 6 missões. A maioria das varreduras precisa de sudo.
+quiz: ferramentas-04
+referencias:
+  - titulo: "Gordon Lyon, Port Scanning Basics, Nmap Reference Guide"
+    url: https://nmap.org/book/man-port-scanning-basics.html
+  - titulo: "Gordon Lyon, Service and Version Detection, Nmap Reference Guide"
+    url: https://nmap.org/book/man-version-detection.html
+  - titulo: "Nmap Project, nmap.usage.txt (resumo das opções)"
+    url: https://svn.nmap.org/nmap/docs/nmap.usage.txt
+  - titulo: "Lei nº 12.737/2012"
+    url: https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12737.htm
+---
+
+import SaidaComentada from '@/components/ui/SaidaComentada.astro';
+
+## Antes de proteger, saber o que existe
+
+Quantos aparelhos estão ligados na rede da sua casa agora? Celular, TV, roteador, a lâmpada "inteligente", o videogame... Quase ninguém sabe responder de cabeça. Numa empresa é igual, e é perigoso: **não dá para proteger o que você nem sabe que existe**.
+
+O **Nmap** responde essa pergunta. Ele é uma ferramenta de administrador para fazer o inventário da rede: quem está ligado, que portas estão abertas, que programa está em cada uma.
+
+O mesmo comando serve para inventariar uma rede ou para preparar um ataque. O que muda é a **autorização**. Varrer redes de terceiros sem autorização pode configurar crime (Lei 12.737/2012) e sempre viola as regras da escola. Aqui usamos só a rede fictícia do site, vista a partir do **prof-pc** (192.168.56.30).
+
+## As quatro perguntas
+
+Cada opção do Nmap responde a uma pergunta diferente. Vamos subir esta escada na ordem: cada degrau demora mais e faz mais barulho na rede.
+
+| Degrau | Pergunta | Opção |
+| --- | --- | --- |
+| 1 | Quem está ligado? | `-sn` |
+| 2 | Que portas estão abertas? | varredura padrão (sem opção) |
+| 3 | Que programa está em cada porta? | `-sV` |
+| 4 | Que sistema roda na máquina? | `-O` |
+
+## Quem está ligado
+
+O `-sn` só descobre quais máquinas respondem, **sem olhar portas**. É o jeito mais rápido de saber quem está na rede.
+
+<SaidaComentada
+  comando="sudo nmap -sn 192.168.56.0/24"
+  prompt="aluno@prof-pc:~$"
+  notas={[
+    { linha: 2, texto: 'Uma máquina encontrada: nome (pelo DNS) e IP.' },
+    { linha: 3, texto: 'Ela respondeu. A latência é o tempo de resposta, em segundos.' },
+    { linha: 4, texto: 'MAC e fabricante da placa. Só aparece com <code>sudo</code> e para máquinas da mesma rede local.' },
+    { linha: 8, texto: 'O próprio prof-pc aparece sem latência e sem MAC: é a máquina que está varrendo.' },
+    { linha: 16, texto: 'O resumo: 256 endereços testados, 5 máquinas ligadas.' },
+  ]}
+>
+```
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-11-16 14:02 -03
+Nmap scan report for gw.lab.home.arpa (192.168.56.1)
+Host is up (0.00045s latency).
+MAC Address: 52:54:00:12:35:01 (QEMU virtual NIC)
+Nmap scan report for srv-lab.lab.home.arpa (192.168.56.20)
+Host is up (0.00038s latency).
+MAC Address: 08:00:27:3A:1C:5E (Oracle VirtualBox virtual NIC)
+Nmap scan report for prof-pc.lab.home.arpa (192.168.56.30)
+Host is up.
+Nmap scan report for impressora.lab.home.arpa (192.168.56.40)
+Host is up (0.0017s latency).
+MAC Address: 00:1B:A9:4E:07:33 (Brother Industries)
+Nmap scan report for dns01.lab.home.arpa (192.168.56.53)
+Host is up (0.00049s latency).
+MAC Address: 08:00:27:5D:91:0A (Oracle VirtualBox virtual NIC)
+Nmap done: 256 IP addresses (5 hosts up) scanned in 2.11 seconds
+```
+</SaidaComentada>
+
+E o srv-legado (10.0.0.15), do encontro 2? Não aparece por dois motivos: está em **outra rede** (10.0.0.0/24) e **não responde ao ping**. Já já ele volta.
+
+## Os estados de uma porta
+
+Para o Nmap, uma porta não é só "aberta" ou "fechada". Pense nas portas de um prédio:
+
+| Estado | No prédio | O que significa |
+| --- | --- | --- |
+| **open** | Porta aberta, alguém atende | Um programa aceita conexões nessa porta |
+| **closed** | Porta trancada, mas o porteiro avisa que não tem ninguém | A porta responde, mas nada escuta nela |
+| **filtered** | Um muro na frente, ninguém responde | Um filtro, como um firewall, impede a resposta |
+
+Existem mais três estados que aparecem em varreduras específicas: **unfiltered**, **open|filtered** e **closed|filtered**. Por enquanto, os três da tabela bastam.
+
+**Filtered** quase sempre é firewall. É sinal de que alguém protegeu aquela máquina.
+
+## Que portas estão abertas
+
+Sem nenhuma opção, o Nmap testa as **1000 portas TCP mais comuns** e mostra só as interessantes.
+
+<SaidaComentada
+  comando="sudo nmap 192.168.56.20"
+  prompt="aluno@prof-pc:~$"
+  notas={[
+    { linha: 3, texto: 'As 998 portas fechadas ficam escondidas. Ninguém quer ler 998 linhas iguais.' },
+    { linha: 4, texto: 'A tabela: porta e protocolo, estado e o nome do serviço.' },
+    { linha: 6, texto: 'Sem <code>-sV</code>, "http-proxy" é só o nome que o Nmap associa ao número 8080. É um palpite.' },
+  ]}
+>
+```
+Nmap scan report for srv-lab.lab.home.arpa (192.168.56.20)
+Host is up (0.00038s latency).
+Not shown: 998 closed tcp ports (reset)
+PORT     STATE SERVICE
+22/tcp   open  ssh
+8080/tcp open  http-proxy
+```
+</SaidaComentada>
+
+**Pergunta:** no encontro 2, o `ss` mostrou o postgres escutando na porta 5432 desse mesmo servidor. Por que ele não aparece aqui?
+
+Porque ele escuta só em `127.0.0.1`: quem está fora da máquina não alcança. **O `ss` olha de dentro; o Nmap olha de fora.** Os dois juntos dão o retrato completo.
+
+## Que programa está na porta
+
+Sem `-sV`, o nome do serviço é só um palpite pelo número da porta. Com `-sV`, o Nmap **conversa com a porta** e descobre o programa e a versão.
+
+<SaidaComentada
+  comando="sudo nmap -sV 192.168.56.20"
+  prompt="aluno@prof-pc:~$"
+  notas={[
+    { linha: 2, texto: 'Agora o SSH tem nome, versão e até a distribuição: OpenSSH 9.6p1, Ubuntu.' },
+    { linha: 3, texto: 'A 8080 deixou de ser "http-proxy": é um servidor web <strong>nginx 1.24.0</strong>.' },
+    { linha: 4, texto: 'O Nmap deduziu o sistema pelas respostas dos serviços.' },
+  ]}
+>
+```
+PORT     STATE SERVICE VERSION
+22/tcp   open  ssh     OpenSSH 9.6p1 Ubuntu 3ubuntu13.5 (Ubuntu Linux; protocol 2.0)
+8080/tcp open  http    nginx 1.24.0 (Ubuntu)
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+```
+</SaidaComentada>
+
+Para segurança, **a versão é o que importa**: é com ela que se procura vulnerabilidade conhecida. Isso volta no encontro 6, com o OpenVAS.
+
+## Quando a porta não responde
+
+<SaidaComentada
+  comando="sudo nmap 192.168.56.1"
+  prompt="aluno@prof-pc:~$"
+  notas={[
+    { linha: 3, texto: '996 portas <strong>filtered</strong>: o gateway tem firewall.' },
+    { linha: 5, texto: 'A 22 está liberada no firewall, mas não tem SSH rodando. Por isso <strong>closed</strong>, e não filtered.' },
+    { linha: 6, texto: 'Só passam DNS (53) e a página de administração (80 e 443).' },
+  ]}
+>
+```
+Nmap scan report for gw.lab.home.arpa (192.168.56.1)
+Host is up (0.00045s latency).
+Not shown: 996 filtered tcp ports (no-response)
+PORT    STATE  SERVICE
+22/tcp  closed ssh
+53/tcp  open   domain
+80/tcp  open   http
+443/tcp open   https
+```
+</SaidaComentada>
+
+Filtered em quase todas as portas é sinal de firewall. O roteador expõe só o necessário: DNS e a página de administração.
+
+## "Host seems down"
+
+Antes de testar portas, o Nmap verifica se a máquina está ligada. Se ela não responde, ele desiste. O `-Pn` manda **pular essa descoberta** e testar as portas mesmo assim.
+
+<SaidaComentada
+  comando="sudo nmap 10.0.0.15"
+  prompt="aluno@prof-pc:~$"
+  notas={[
+    { linha: 1, texto: 'O Nmap não recebeu resposta e parou. A própria mensagem sugere o <code>-Pn</code>.' },
+  ]}
+>
+```
+Note: Host seems down. If it is really up, but blocking our ping probes, try -Pn
+Nmap done: 1 IP address (0 hosts up) scanned in 3.04 seconds
+```
+</SaidaComentada>
+
+<SaidaComentada
+  comando="sudo nmap -Pn 10.0.0.15"
+  prompt="aluno@prof-pc:~$"
+  notas={[
+    { linha: 2, texto: 'Com <code>-Pn</code>, o Nmap considera a máquina ligada sem testar.' },
+    { linha: 4, texto: 'As 1000 portas voltaram filtered: nenhuma resposta.' },
+  ]}
+>
+```
+Nmap scan report for srv-legado.lab.home.arpa (10.0.0.15)
+Host is up.
+All 1000 scanned ports on srv-legado.lab.home.arpa (10.0.0.15) are in ignored states.
+Not shown: 1000 filtered tcp ports (no-response)
+```
+</SaidaComentada>
+
+Lembra do `traceroute` do encontro 2? O caminho parava depois do 10.0.0.1. Agora, com tudo filtered, o mais provável é que um **firewall esteja descartando os pacotes**. Não dá para afirmar que a máquina está desligada.
+
+## Que sistema roda ali
+
+O `-O` compara a forma como a máquina responde a certos pacotes com um banco de "impressões digitais" de sistemas.
+
+<SaidaComentada
+  comando="sudo nmap -O 192.168.56.20"
+  prompt="aluno@prof-pc:~$"
+  notas={[
+    { linha: 1, texto: 'Tipo de equipamento: um computador de uso geral.' },
+    { linha: 3, texto: 'É uma <strong>estimativa</strong>, por isso aparece uma faixa de versões.' },
+    { linha: 4, texto: 'Distância: 1 salto, ou seja, na mesma rede.' },
+  ]}
+>
+```
+Device type: general purpose
+Running: Linux 4.X|5.X
+OS details: Linux 4.15 - 5.19
+Network Distance: 1 hop
+```
+</SaidaComentada>
+
+O `-O` precisa de `sudo`, assim como a detecção de MAC. Sem ele, o Nmap avisa e para.
+
+## Resumo das opções
+
+| Opção | Faz o quê | Precisa de sudo? |
+| --- | --- | --- |
+| `-sn` | Só descobre quem está ligado | Não, mas sem sudo não mostra o MAC |
+| (nenhuma) | Testa as 1000 portas TCP mais comuns | Não |
+| `-sV` | Descobre programa e versão em cada porta aberta | Não |
+| `-O` | Estima o sistema operacional | **Sim** |
+| `-Pn` | Pula a descoberta e testa as portas mesmo sem resposta | Não |
+| `-p 22,80` | Testa só as portas indicadas | Não |
+
+## Agora é com vocês
+
+Em dupla, leiam as saídas do Nmap da rede fictícia e respondam a Ficha 4. São 35 minutos, com visto no fim da aula. Na aba **Lab virtual**, você mesmo roda as varreduras no prof-pc.

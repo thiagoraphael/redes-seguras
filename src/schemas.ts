@@ -74,9 +74,28 @@ const hostSchema = z.object({
   ttl: z.number().default(64),
   /** Caminho até o host. "*" = salto que não responde. Sem isso, é calculado. */
   saltos: z.array(z.union([ipPrivado, z.literal('*')])).optional(),
+  /** Portas que o nmap vê. "nome" é o serviço identificado pelo -sV; "produto", a versão. */
   servicos: z
-    .array(z.object({ porta: z.number(), proto: z.enum(['tcp', 'udp']), nome: z.string(), produto: z.string().optional() }))
+    .array(
+      z.object({
+        porta: z.number(),
+        proto: z.enum(['tcp', 'udp']),
+        nome: z.string(),
+        produto: z.string().optional(),
+        estado: z.enum(['open', 'closed', 'filtered']).default('open'),
+      }),
+    )
     .default([]),
+  /** Estado das outras portas TCP: closed (responde reset) ou filtered (firewall, sem resposta). */
+  demaisPortas: z.enum(['closed', 'filtered']).default('closed'),
+  /** Fabricante da placa, como o nmap mostra ao lado do MAC. */
+  fabricante: z.string().optional(),
+  /** Linha "Service Info" do nmap -sV. */
+  infoServico: z.string().optional(),
+  /** Resultado do nmap -O. */
+  so: z
+    .object({ tipo: z.string(), running: z.string(), cpe: z.string().optional(), detalhes: z.string() })
+    .optional(),
 });
 
 const registroDnsSchema = z

@@ -1,0 +1,153 @@
+---
+disciplina: defensiva
+encontro: 4
+data: 2026-11-16
+titulo: Defesa em profundidade
+resumo: Nenhuma proteção sozinha segura tudo. As sete camadas de defesa, como autenticar direito (senha longa e verificação em duas etapas) e o princípio do menor privilégio.
+liberado: true
+objetivos:
+  - Explicar o que é defesa em profundidade e por que uma camada só não basta
+  - Nomear as sete camadas e dar um exemplo de proteção em cada uma
+  - Classificar um fator de autenticação como algo que você sabe, tem ou é
+  - Dizer o que torna uma senha boa e qual tipo de verificação em duas etapas é mais seguro
+  - Aplicar o menor privilégio aos acessos de uma empresa pequena
+lab:
+  - tipo: situacoes
+    dados: defensiva-04-camadas
+    titulo: "Simulação: qual camada segurou?"
+    intro: Oito situações em empresas pequenas. Em cada uma, uma camada de defesa funcionou, ou deveria ter funcionado. Escolha qual.
+  - tipo: cenarios
+    dados: defensiva-04-fatores
+    titulo: "Simulação: sabe, tem ou é?"
+    intro: Coloque cada forma de autenticação no tipo de fator certo.
+quiz: defensiva-04
+referencias:
+  - titulo: "NIST CSRC, Glossary: Defense-in-depth"
+    url: https://csrc.nist.gov/glossary/term/defense_in_depth
+  - titulo: "CERT.br, Proteja sua vida digital: use autenticação forte, Cartilha de Segurança para Internet, nov. 2022"
+    url: https://cartilha.cert.br/guardiao/fasciculo-autenticacao-egc.pdf
+  - titulo: "NIST, SP 800-63-4 Implementation Resources: Frequently Asked Questions"
+    url: https://pages.nist.gov/800-63-4-Implementation-Resources/faqs/
+  - titulo: "NIST, SP 800-63B-4: Authenticators"
+    url: https://pages.nist.gov/800-63-4/sp800-63b/authenticators
+  - titulo: "NIST CSRC, Glossary: Least privilege"
+    url: https://csrc.nist.gov/glossary/term/least_privilege
+---
+
+## Quantas falhas tem aqui?
+
+A **Clínica Patas & Cia** funciona todo dia, atende bem, os clientes gostam. Mas olhe com atenção:
+
+1. O roteador da operadora ainda está com a **senha padrão**.
+2. A senha do Wi-Fi está **colada na parede** da recepção.
+3. Todo mundo entra no sistema com **o mesmo usuário**.
+4. O estagiário tem **acesso de administrador**.
+5. O HD de backup fica **sempre ligado** no computador.
+6. A sala do servidor **não tem chave**.
+
+O que você corrigiria primeiro? Guarde a sua resposta. A Atividade 4, em sala, volta a esta lista.
+
+(A Clínica Patas & Cia é fictícia, a mesma que já apareceu em outras aulas.)
+
+## Uma camada só não basta
+
+**Defesa em profundidade é colocar barreiras diferentes em várias camadas, para que o ataque que passa por uma seja parado por outra.**
+
+Pense num castelo. Tem o fosso, a muralha, o portão com guarda, a torre e, no centro, o cofre. O invasor que atravessa o fosso ainda precisa passar pela muralha. Se passar pela muralha, ainda tem o guarda. Ninguém confia só no fosso.
+
+O NIST, o instituto de padrões dos Estados Unidos, descreve a defesa em profundidade como uma estratégia que **integra pessoas, tecnologia e operações** para criar barreiras em várias camadas. Repare na primeira palavra: **pessoas**. Não é só comprar equipamento.
+
+## As sete camadas
+
+No encontro 1 vimos um resumo em cinco camadas. Hoje abrimos o mapa completo, de fora para dentro:
+
+| Camada | O que protege | Exemplo na clínica |
+| --- | --- | --- |
+| 1. Pessoas e políticas | O comportamento de quem usa | Treinamento, regras de uso escritas |
+| 2. Física | O acesso aos equipamentos | Porta trancada, câmera |
+| 3. Perímetro | A fronteira com a internet | Firewall do roteador |
+| 4. Rede interna | O que fala com o quê lá dentro | Segmentação, Wi-Fi de visitantes separado |
+| 5. Estações e servidores | Cada máquina | Atualizações, antivírus, firewall local |
+| 6. Aplicação | Os sistemas que as pessoas usam | Login individual, HTTPS |
+| 7. Dados | A informação em si | Backup, criptografia |
+
+A camada de **pessoas** fica por fora porque toca em todas as outras: é alguém que tranca a porta, que configura o firewall, que faz o backup. E é ela que o golpe do encontro 3 ataca.
+
+## Um ataque, várias chances de parar
+
+Siga um ransomware que chega por e-mail. Ele pode ser parado em qualquer camada, e **só causa estrago se passar por todas**:
+
+1. **Pessoas:** a funcionária desconfia do e-mail e não abre o anexo.
+2. **Estação:** o antivírus bloqueia o anexo.
+3. **Rede interna:** a rede é segmentada, então o ransomware não se espalha para o servidor.
+4. **Dados:** o backup estava desconectado e recupera tudo.
+
+Lembra do WannaCry, no encontro 2? A correção já existia (camada de estação) e a segmentação teria impedido o espalhamento pela rede (camada de rede interna). Duas chances de parar que muitos perderam.
+
+## Provar quem você é
+
+**Autenticar** é provar a sua identidade. Existem três tipos de prova, chamados **fatores**:
+
+| Fator | Exemplos |
+| --- | --- |
+| **Algo que você sabe** | Senha, PIN, padrão de desbloqueio |
+| **Algo que você tem** | Celular com aplicativo de códigos, chave de segurança física, crachá com chip |
+| **Algo que você é** | Digital, rosto |
+
+Atenção: **duas senhas não são dois fatores**. Dois fatores precisam ser de **tipos diferentes**. Senha mais código no celular, sim. Senha mais "nome do primeiro animal de estimação", não: as duas coisas são algo que você sabe.
+
+## Senha boa é senha longa
+
+Compare:
+
+| | `P@tas2026!` | `cafe girafa telhado verde` |
+| --- | --- | --- |
+| Tamanho | 10 caracteres | 25 caracteres |
+| Previsível? | Sim: nome da empresa, ano, troca de letra por símbolo | Não: palavras aleatórias |
+| Fácil de lembrar? | Mais ou menos | Sim |
+
+O **tamanho** pesa mais que a mistura de símbolos. As regras que valem hoje:
+
+- **Use frases longas**, como três ou quatro palavras aleatórias. A Cartilha do CERT.br sugere exatamente isso.
+- **Uma senha diferente para cada conta.** Se uma vaza, as outras continuam seguras.
+- **Guarde num gerenciador de senhas.** Ninguém decora 40 senhas longas.
+- **Troque quando houver vazamento, não por calendário.** O NIST deixou de recomendar a troca periódica obrigatória, porque ela leva as pessoas a criar senhas mais fracas e previsíveis (`Patas2026`, `Patas2027`...). Já a Cartilha do CERT.br pede para trocar **na hora** qualquer senha que apareça num vazamento.
+
+## Verificação em duas etapas
+
+Mesmo que a senha vaze, a segunda etapa ainda segura a porta. Mas nem toda segunda etapa é igual. Do menos ao mais seguro:
+
+1. **SMS ou ligação:** melhor que nada, mas é a mais fraca.
+2. **Aplicativo que gera códigos** no celular.
+3. **Chave de segurança física**: segundo o CERT.br, atualmente a opção mais segura.
+
+A orientação do CERT.br:
+
+- Prefira **chave física ou aplicativo de códigos**, e use **SMS só se não houver outra opção**.
+- **Negue** pedidos de login que você não fez.
+- **Gere e guarde os códigos de backup**, para quando o celular não estiver à mão.
+
+E lembre do encontro 3: o código de verificação **nunca** se passa para ninguém.
+
+## Menor privilégio
+
+**Cada pessoa e cada programa recebe só o acesso que precisa para fazer o seu trabalho, e nada além.** É assim que o NIST define o princípio do menor privilégio.
+
+Na clínica, cada crachá abre portas diferentes:
+
+| Quem | O que pode acessar |
+| --- | --- |
+| Recepção | Agenda e cadastro de clientes |
+| Veterinária | Prontuário dos animais |
+| Estagiário | Só consulta |
+| Administrador | Configuração do sistema. Essa conta **não é usada no dia a dia** |
+
+Se a conta do estagiário for invadida, o estrago fica **limitado ao que ele pode fazer**. Agora volte à lista do começo: o estagiário com acesso de administrador e todo mundo com o mesmo usuário quebram exatamente esse princípio.
+
+Em Ferramentas você viu o menor privilégio aplicado à rede: o postgres escutando só em `127.0.0.1`, sem ficar exposto para quem não precisa dele.
+
+## Atividade 4
+
+Em grupos de 3 ou 4, vocês vão montar o mapa de camadas da Clínica Patas & Cia e escolher as **três correções mais urgentes**. São 30 minutos, com visto no fim.
+
+Não existe uma única ordem certa para as prioridades. O que vale é a **justificativa**: por que essa correção vem antes daquela?

@@ -167,14 +167,14 @@ A `resposta` de uma missão aceita quatro formas: `{ "tipo": "exata", "valor": "
 
 Para mudar o id de um JSON ou o nome do arquivo MDX depois de os alunos usarem, saiba que o progresso salvo no navegador deles é ligado a esses nomes e vai zerar para aquele módulo.
 
-## Adicionando um comando ao terminal (ex.: nmap)
+## Adicionando um comando ao terminal (ex.: ufw)
 
-1. Crie `src/components/interativos/Terminal/comandos/nmap.ts` exportando `export const nmap: Comando = (args, ctx) => ...`. Use `ctx.rede` (o JSON da rede) e devolva `ok([...linhas])` ou `falha('mensagem')`. O `ctx.root` diz se o comando veio com `sudo`.
+1. Crie `src/components/interativos/Terminal/comandos/ufw.ts` exportando `export const ufw: Comando = (args, ctx) => ...`. Use `ctx.rede` (o JSON da rede) e devolva `ok([...linhas])` ou `falha('mensagem')`. O `ctx.root` diz se o comando veio com `sudo`.
 2. Registre em `comandos/index.ts`.
-3. Adicione uma linha em `AJUDA` (`comandos/builtins.ts`) e remova o `nmap` de `NAO_INSTALADOS`.
+3. Adicione uma linha em `AJUDA` (`comandos/builtins.ts`) e, se o comando estiver em `NAO_INSTALADOS`, remova de lá.
 4. Escreva um teste em `tests/terminal.test.ts`.
 
-Os hosts da rede já têm o campo `servicos` (porta, protocolo, nome, produto), pensado para o nmap.
+O `nmap.ts` é um bom modelo: ele lê os campos `servicos`, `demaisPortas`, `so` e `infoServico` dos hosts da rede.
 
 ## Deploy
 

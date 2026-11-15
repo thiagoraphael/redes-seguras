@@ -10,6 +10,7 @@ export const AJUDA: Record<string, string> = {
   traceroute: 'mostra o caminho até um host (traceroute -n HOST)',
   dig: 'consulta o DNS (dig NOME, dig +short NOME, dig -x IP)',
   tcpdump: 'captura pacotes, precisa de sudo (sudo tcpdump -n -i enp0s3)',
+  nmap: 'inventário da rede (sudo nmap -sn REDE, sudo nmap -sV HOST)',
   cat: 'mostra arquivos: /etc/resolv.conf, /etc/hosts, /etc/hostname',
   hostname: 'nome da máquina (hostname -I mostra os IPs)',
   history: 'comandos digitados nesta sessão',
@@ -118,7 +119,6 @@ export const builtins: Record<string, Comando> = {
 
 /** Comandos que existem no Ubuntu mas ainda não foram simulados. */
 export const NAO_INSTALADOS: Record<string, string> = {
-  nmap: "Command 'nmap' not found, but can be installed with:\nsudo apt install nmap\n\n(simulador: o nmap entra num próximo encontro.)",
   ifconfig: "Command 'ifconfig' not found, but can be installed with:\nsudo apt install net-tools\n\n(dica: o substituto moderno é o ip a)",
   netstat: "Command 'netstat' not found, but can be installed with:\nsudo apt install net-tools\n\n(dica: o substituto moderno é o ss -tulpn)",
   nslookup: "(simulador: use o dig, que mostra mais detalhes da resposta DNS.)",

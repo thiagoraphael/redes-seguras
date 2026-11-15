@@ -1,0 +1,139 @@
+{
+  "descricao": "Rede do laboratório vista do PC do professor (prof-pc), para varreduras com nmap.",
+  "dominio": "lab.home.arpa",
+  "local": {
+    "hostname": "prof-pc",
+    "usuario": "aluno",
+    "interfaces": [
+      { "nome": "lo", "mac": "00:00:00:00:00:00", "ipv4": "127.0.0.1/8", "estado": "UNKNOWN", "mtu": 65536 },
+      { "nome": "enp0s3", "mac": "08:00:27:b4:22:7c", "ipv4": "192.168.56.30/24", "estado": "UP", "mtu": 1500 }
+    ],
+    "rotas": [
+      { "destino": "default", "via": "192.168.56.1", "dev": "enp0s3", "proto": "dhcp", "src": "192.168.56.30", "metric": 100 },
+      { "destino": "192.168.56.0/24", "dev": "enp0s3", "proto": "kernel", "scope": "link", "src": "192.168.56.30", "metric": 100 }
+    ],
+    "dnsServidores": ["192.168.56.53"],
+    "sockets": [
+      { "proto": "tcp", "estado": "ESTAB", "local": "192.168.56.30:51888", "remoto": "192.168.56.20:22", "processo": "ssh", "pid": 2210, "dono": "aluno" }
+    ]
+  },
+  "hosts": [
+    {
+      "hostname": "gw",
+      "ip": "192.168.56.1",
+      "mac": "52:54:00:12:35:01",
+      "latenciaMs": [0.3, 0.9],
+      "demaisPortas": "filtered",
+      "servicos": [
+        { "porta": 22, "proto": "tcp", "nome": "ssh", "estado": "closed" },
+        { "porta": 53, "proto": "tcp", "nome": "domain", "produto": "dnsmasq 2.90" },
+        { "porta": 80, "proto": "tcp", "nome": "http", "produto": "lighttpd 1.4.74" },
+        { "porta": 443, "proto": "tcp", "nome": "ssl/http", "produto": "lighttpd 1.4.74" }
+      ],
+      "so": { "tipo": "general purpose|router", "running": "Linux 4.X|5.X", "cpe": "cpe:/o:linux:linux_kernel:4 cpe:/o:linux:linux_kernel:5", "detalhes": "Linux 4.15 - 5.19" }
+    },
+    {
+      "hostname": "srv-lab",
+      "ip": "192.168.56.20",
+      "mac": "08:00:27:3a:1c:5e",
+      "latenciaMs": [0.3, 0.9],
+      "servicos": [
+        { "porta": 22, "proto": "tcp", "nome": "ssh", "produto": "OpenSSH 9.6p1 Ubuntu 3ubuntu13.5 (Ubuntu Linux; protocol 2.0)" },
+        { "porta": 8080, "proto": "tcp", "nome": "http", "produto": "nginx 1.24.0 (Ubuntu)" }
+      ],
+      "infoServico": "OS: Linux; CPE: cpe:/o:linux:linux_kernel",
+      "so": { "tipo": "general purpose", "running": "Linux 4.X|5.X", "cpe": "cpe:/o:linux:linux_kernel:4 cpe:/o:linux:linux_kernel:5", "detalhes": "Linux 4.15 - 5.19" }
+    },
+    {
+      "hostname": "impressora",
+      "ip": "192.168.56.40",
+      "mac": "00:1b:a9:4e:07:33",
+      "fabricante": "Brother Industries",
+      "latenciaMs": [1.5, 4.8],
+      "servicos": [
+        { "porta": 80, "proto": "tcp", "nome": "http", "produto": "Debut embedded httpd 1.20 (Brother printer http admin)" },
+        { "porta": 443, "proto": "tcp", "nome": "ssl/http", "produto": "Debut embedded httpd 1.20 (Brother printer http admin)" },
+        { "porta": 515, "proto": "tcp", "nome": "printer" },
+        { "porta": 631, "proto": "tcp", "nome": "ipp" },
+        { "porta": 9100, "proto": "tcp", "nome": "jetdirect" }
+      ],
+      "infoServico": "Device: printer",
+      "so": { "tipo": "printer", "running": "Brother embedded", "cpe": "cpe:/h:brother:printer", "detalhes": "Brother printer (embedded)" }
+    },
+    {
+      "hostname": "dns01",
+      "ip": "192.168.56.53",
+      "mac": "08:00:27:5d:91:0a",
+      "latenciaMs": [0.4, 1.1],
+      "servicos": [
+        { "porta": 22, "proto": "tcp", "nome": "ssh", "produto": "OpenSSH 9.6p1 Ubuntu 3ubuntu13.5 (Ubuntu Linux; protocol 2.0)" },
+        { "porta": 53, "proto": "tcp", "nome": "domain", "produto": "ISC BIND 9.18.28-0ubuntu0.24.04.1 (Ubuntu Linux)" },
+        { "porta": 53, "proto": "udp", "nome": "domain" }
+      ],
+      "infoServico": "OS: Linux; CPE: cpe:/o:linux:linux_kernel",
+      "so": { "tipo": "general purpose", "running": "Linux 4.X|5.X", "cpe": "cpe:/o:linux:linux_kernel:4 cpe:/o:linux:linux_kernel:5", "detalhes": "Linux 4.15 - 5.19" }
+    },
+    { "hostname": "rt-adm", "ip": "10.0.0.1", "latenciaMs": [0.9, 1.8], "demaisPortas": "filtered" },
+    { "hostname": "srv-legado", "ip": "10.0.0.15", "respondePing": false, "demaisPortas": "filtered", "saltos": ["192.168.56.1", "10.0.0.1", "*", "*", "*"] }
+  ],
+  "dns": [
+    { "nome": "gw.lab.home.arpa", "tipo": "A", "valor": "192.168.56.1" },
+    { "nome": "srv-lab.lab.home.arpa", "tipo": "A", "valor": "192.168.56.20" },
+    { "nome": "prof-pc.lab.home.arpa", "tipo": "A", "valor": "192.168.56.30" },
+    { "nome": "impressora.lab.home.arpa", "tipo": "A", "valor": "192.168.56.40" },
+    { "nome": "dns01.lab.home.arpa", "tipo": "A", "valor": "192.168.56.53" },
+    { "nome": "rt-adm.lab.home.arpa", "tipo": "A", "valor": "10.0.0.1" },
+    { "nome": "srv-legado.lab.home.arpa", "tipo": "A", "valor": "10.0.0.15" },
+    { "nome": "intranet.lab.home.arpa", "tipo": "CNAME", "valor": "srv-lab.lab.home.arpa" }
+  ],
+  "missoes": [
+    {
+      "id": "hosts-ligados",
+      "enunciado": "Quantas máquinas estão ligadas na rede 192.168.56.0/24, contando o próprio prof-pc?",
+      "dica": "Use a varredura que só descobre quem está ligado, sem olhar portas. A última linha traz o total.",
+      "comandosSugeridos": ["sudo nmap -sn 192.168.56.0/24"],
+      "resposta": { "tipo": "numero", "valor": 5 },
+      "explicacao": "A última linha diz \"256 IP addresses (5 hosts up)\": gw, srv-lab, prof-pc, impressora e dns01. O srv-legado não aparece porque está em outra rede (10.0.0.0/24) e não responde ao ping."
+    },
+    {
+      "id": "porta-web",
+      "enunciado": "Em qual porta TCP o srv-lab tem um servidor web?",
+      "dica": "Faça a varredura padrão no IP do srv-lab. Sem -sV, o nome do serviço é só um palpite pelo número.",
+      "comandosSugeridos": ["sudo nmap 192.168.56.20"],
+      "resposta": { "tipo": "umDe", "valores": ["8080", "8080/tcp"] },
+      "explicacao": "A 8080 aparece como http-proxy, que é só o nome que o nmap associa a esse número. Quem garante que é um servidor web é a próxima missão, com -sV. Repare que o postgres que você viu no ss no encontro 2 não aparece: ele só escuta em 127.0.0.1."
+    },
+    {
+      "id": "versao-nginx",
+      "enunciado": "Qual é a versão do nginx que roda no srv-lab?",
+      "dica": "Use a opção que conversa com cada porta aberta para descobrir programa e versão.",
+      "comandosSugeridos": ["sudo nmap -sV 192.168.56.20"],
+      "resposta": { "tipo": "umDe", "valores": ["1.24.0", "nginx 1.24.0", "nginx 1.24.0 (ubuntu)"] },
+      "explicacao": "A coluna VERSION mostra nginx 1.24.0 (Ubuntu). É com a versão que se procura vulnerabilidade conhecida, que é o assunto do OpenVAS no encontro 6."
+    },
+    {
+      "id": "gw-abertas",
+      "enunciado": "Quantas portas do gateway (192.168.56.1) aparecem como open?",
+      "dica": "Varra o gateway e conte só as linhas com STATE open. Leia também a linha Not shown.",
+      "comandosSugeridos": ["sudo nmap 192.168.56.1"],
+      "resposta": { "tipo": "numero", "valor": 3 },
+      "explicacao": "53 (DNS), 80 e 443 (página de administração). A 22 aparece como closed: o firewall deixa passar, mas não há SSH rodando. As outras 996 estão filtered, sinal de firewall."
+    },
+    {
+      "id": "pn",
+      "enunciado": "O nmap diz que o srv-legado (10.0.0.15) \"seems down\". Qual opção manda o nmap pular a descoberta e testar as portas mesmo assim?",
+      "dica": "A própria mensagem do nmap sugere a opção.",
+      "comandosSugeridos": ["sudo nmap 10.0.0.15"],
+      "resposta": { "tipo": "umDe", "valores": ["-Pn", "Pn"] },
+      "explicacao": "Com -Pn o nmap trata o host como ligado. No srv-legado, as 1000 portas voltam filtered: o mais provável é um firewall descartando os pacotes, e não necessariamente a máquina desligada."
+    },
+    {
+      "id": "so-srv-lab",
+      "enunciado": "Qual sistema operacional o nmap estima para o srv-lab? Responda só a família (uma palavra).",
+      "dica": "A detecção de sistema precisa de sudo. Leia a linha Running.",
+      "comandosSugeridos": ["sudo nmap -O 192.168.56.20"],
+      "resposta": { "tipo": "umDe", "valores": ["Linux"] },
+      "explicacao": "Running: Linux 4.X|5.X e OS details: Linux 4.15 - 5.19. É uma estimativa, por isso aparece uma faixa de versões, a partir do jeito como a máquina responde aos pacotes."
+    }
+  ]
+}

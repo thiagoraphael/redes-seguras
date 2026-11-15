@@ -1,0 +1,65 @@
+{
+  "titulo": "Revisão rápida: Nmap",
+  "questoes": [
+    {
+      "id": "q1",
+      "enunciado": "Você quer saber só quais máquinas estão ligadas na rede, sem testar portas. Qual opção usar?",
+      "alternativas": [
+        { "id": "a", "texto": "-sV" },
+        { "id": "b", "texto": "-O" },
+        { "id": "c", "texto": "-sn" },
+        { "id": "d", "texto": "-Pn" }
+      ],
+      "correta": "c",
+      "explicacao": "O -sn faz só a descoberta de hosts. É o primeiro degrau da escada: rápido e com pouco barulho na rede."
+    },
+    {
+      "id": "q2",
+      "enunciado": "Uma porta aparece como closed. O que isso quer dizer?",
+      "alternativas": [
+        { "id": "a", "texto": "Um firewall bloqueou a resposta." },
+        { "id": "b", "texto": "A porta respondeu, mas nenhum programa está escutando nela." },
+        { "id": "c", "texto": "Um programa aceita conexões nela." },
+        { "id": "d", "texto": "A máquina está desligada." }
+      ],
+      "correta": "b",
+      "explicacao": "Closed é o porteiro avisando que não tem ninguém: a máquina responde, mas nada escuta ali. Quando um firewall impede a resposta, o estado é filtered."
+    },
+    {
+      "id": "q3",
+      "enunciado": "Sem -sV, a porta 8080 aparece como http-proxy. Por quê?",
+      "alternativas": [
+        { "id": "a", "texto": "Porque o servidor é mesmo um proxy." },
+        { "id": "b", "texto": "Porque o Nmap conversou com o serviço e descobriu." },
+        { "id": "c", "texto": "Porque sem -sV o nome é só um palpite pelo número da porta." },
+        { "id": "d", "texto": "Porque a porta está filtrada." }
+      ],
+      "correta": "c",
+      "explicacao": "Sem -sV o Nmap usa o nome que costuma estar associado àquele número. Com -sV ele conversa com a porta e descobriu que é um nginx."
+    },
+    {
+      "id": "q4",
+      "enunciado": "O ss, rodando no servidor, mostra o postgres em 127.0.0.1:5432, mas o Nmap rodando em outra máquina não mostra essa porta. Por quê?",
+      "alternativas": [
+        { "id": "a", "texto": "O Nmap tem defeito com bancos de dados." },
+        { "id": "b", "texto": "O postgres só escuta no loopback, então ninguém de fora alcança." },
+        { "id": "c", "texto": "A porta 5432 não faz parte de nenhuma varredura." },
+        { "id": "d", "texto": "O postgres estava desligado." }
+      ],
+      "correta": "b",
+      "explicacao": "127.0.0.1 só aceita conexões da própria máquina. O ss olha de dentro, o Nmap olha de fora. Isso é uma boa prática: o banco não fica exposto na rede."
+    },
+    {
+      "id": "q5",
+      "enunciado": "Com nmap -Pn, todas as 1000 portas de um servidor aparecem filtered. O que é mais provável?",
+      "alternativas": [
+        { "id": "a", "texto": "Que o servidor com certeza está desligado." },
+        { "id": "b", "texto": "Que todas as portas estão abertas." },
+        { "id": "c", "texto": "Que um firewall está descartando os pacotes no caminho ou na própria máquina." },
+        { "id": "d", "texto": "Que faltou usar -sV." }
+      ],
+      "correta": "c",
+      "explicacao": "Filtered significa que nenhuma resposta voltou. O mais provável é um firewall descartando os pacotes. Não dá para afirmar que a máquina está desligada só com isso."
+    }
+  ]
+}

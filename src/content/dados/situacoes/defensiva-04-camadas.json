@@ -1,0 +1,79 @@
+{
+  "titulo": "Qual camada segurou?",
+  "instrucoes": "Escolha a camada de defesa que parou o problema, ou a que faltou.",
+  "opcoes": [
+    { "id": "pessoas", "rotulo": "1. Pessoas e políticas" },
+    { "id": "fisica", "rotulo": "2. Física" },
+    { "id": "perimetro", "rotulo": "3. Perímetro" },
+    { "id": "rede", "rotulo": "4. Rede interna" },
+    { "id": "estacao", "rotulo": "5. Estações e servidores" },
+    { "id": "aplicacao", "rotulo": "6. Aplicação" },
+    { "id": "dados", "rotulo": "7. Dados" }
+  ],
+  "situacoes": [
+    {
+      "id": "c1",
+      "titulo": "O boleto do fornecedor",
+      "texto": "Num escritório de contabilidade, a Ana recebe um e-mail de um \"fornecedor\" com um boleto em anexo e o pedido de pagamento urgente. Ela lembra do treinamento do mês passado, não abre o anexo e confirma com o fornecedor pelo telefone que já tinha na agenda. Era golpe.",
+      "resposta": "pessoas",
+      "pistas": ["Treinamento", "A pessoa desconfiou e conferiu por outro canal"],
+      "explicacao": "Quem segurou foi a Ana, graças ao treinamento. É a camada de pessoas e políticas, a mais externa, que toca em todas as outras."
+    },
+    {
+      "id": "c2",
+      "titulo": "O HD que saiu pela porta",
+      "texto": "Numa loja de roupas, o computador com o cadastro dos clientes fica num quartinho nos fundos, sem porta. Numa tarde movimentada, alguém entra, abre o gabinete e leva o HD.",
+      "resposta": "fisica",
+      "pistas": ["Acesso direto ao equipamento", "Sem porta trancada"],
+      "explicacao": "Nenhuma senha ou firewall ajuda se alguém leva o disco embora. Faltou a camada física: porta trancada e, de preferência, câmera."
+    },
+    {
+      "id": "c3",
+      "titulo": "A câmera vista da internet",
+      "texto": "Uma padaria tem uma câmera de segurança ligada na rede. Alguém da internet tenta acessar a página de administração dessa câmera, mas o roteador da padaria só deixa entrar conexões que foram liberadas, e essa não foi.",
+      "resposta": "perimetro",
+      "pistas": ["Ataque vindo da internet", "O roteador barrou na fronteira"],
+      "explicacao": "O firewall do roteador é a fronteira entre a rede da padaria e a internet: a camada de perímetro."
+    },
+    {
+      "id": "c4",
+      "titulo": "O cliente no Wi-Fi",
+      "texto": "Um cliente da padaria conectado no Wi-Fi tenta acessar o computador do caixa. Não consegue: o Wi-Fi dos clientes é uma rede separada, que só sai para a internet e não enxerga as máquinas da padaria.",
+      "resposta": "rede",
+      "pistas": ["Ameaça que já estava dentro", "Wi-Fi de visitantes separado"],
+      "explicacao": "O cliente já tinha passado do perímetro: estava dentro da rede. O que segurou foi a segmentação, a camada de rede interna."
+    },
+    {
+      "id": "c5",
+      "titulo": "O anexo que não abriu",
+      "texto": "No escritório, um funcionário distraído clica num anexo malicioso. O antivírus do notebook, atualizado, reconhece o arquivo e bloqueia antes que ele rode.",
+      "resposta": "estacao",
+      "pistas": ["Proteção dentro da própria máquina", "Antivírus atualizado"],
+      "explicacao": "A camada de pessoas falhou, mas a próxima segurou. Antivírus e atualizações estão na camada de estações e servidores."
+    },
+    {
+      "id": "c6",
+      "titulo": "Quem apagou a venda?",
+      "texto": "Numa loja, uma venda de R$ 2.000 some do sistema. Como cada funcionário entra no sistema com o seu próprio usuário e senha, o registro mostra quem apagou e em que horário.",
+      "resposta": "aplicacao",
+      "pistas": ["Login individual no sistema"],
+      "explicacao": "Login individual é proteção da camada de aplicação. Com um usuário só para todo mundo, seria impossível saber quem fez o quê."
+    },
+    {
+      "id": "c7",
+      "titulo": "Segunda-feira sem desespero",
+      "texto": "Um ransomware criptografa o servidor de uma escola de idiomas. A dona respira fundo: o backup da sexta-feira está num HD que fica guardado na gaveta, desconectado. Em algumas horas está tudo de volta.",
+      "resposta": "dados",
+      "pistas": ["Backup desconectado", "Recuperação da informação"],
+      "explicacao": "Todas as outras camadas falharam, mas a última segurou. Backup é proteção da camada de dados, e só funcionou porque estava desconectado."
+    },
+    {
+      "id": "c8",
+      "titulo": "O jogo do estagiário",
+      "texto": "A clínica tem uma regra escrita, assinada por todos: é proibido instalar programas nos computadores de trabalho. O estagiário quer instalar um jogo no intervalo e a recepcionista lembra a regra.",
+      "resposta": "pessoas",
+      "pistas": ["Regra escrita", "Comportamento de quem usa"],
+      "explicacao": "Uma política escrita e conhecida por todos é proteção da camada de pessoas e políticas. Ela evita que o problema chegue às camadas de dentro."
+    }
+  ]
+}
