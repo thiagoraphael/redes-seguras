@@ -1,0 +1,65 @@
+{
+  "titulo": "Revisão rápida: hardening",
+  "questoes": [
+    {
+      "id": "q1",
+      "enunciado": "O que é hardening?",
+      "alternativas": [
+        { "id": "a", "texto": "Comprar equipamentos mais caros e resistentes." },
+        { "id": "b", "texto": "Ajustar a configuração para reduzir a superfície de ataque: menos serviços, contas e portas, mais controle." },
+        { "id": "c", "texto": "Fazer backup de todos os arquivos." },
+        { "id": "d", "texto": "Instalar mais programas de segurança." }
+      ],
+      "correta": "b",
+      "explicacao": "Hardening é configuração: desligar o que não é usado, trocar padrões de fábrica e fechar o que não precisa estar aberto."
+    },
+    {
+      "id": "q2",
+      "enunciado": "Qual configuração de Wi-Fi o CERT.br recomenda?",
+      "alternativas": [
+        { "id": "a", "texto": "WEP, porque é compatível com tudo." },
+        { "id": "b", "texto": "WPA, a versão original." },
+        { "id": "c", "texto": "WPA3 ou WPA2/WPA3." },
+        { "id": "d", "texto": "Rede aberta com nome escondido." }
+      ],
+      "correta": "c",
+      "explicacao": "O fascículo Redes orienta preferir WPA3 ou WPA2/WPA3 e não usar WEP nem WPA."
+    },
+    {
+      "id": "q3",
+      "enunciado": "Por que desativar a administração remota do roteador?",
+      "alternativas": [
+        { "id": "a", "texto": "Para a internet ficar mais rápida." },
+        { "id": "b", "texto": "Para que a página de configuração não fique acessível pela internet; a configuração passa a ser feita só de dentro da rede." },
+        { "id": "c", "texto": "Porque ela desliga o Wi-Fi." },
+        { "id": "d", "texto": "Porque ela consome muita energia." }
+      ],
+      "correta": "b",
+      "explicacao": "Com a administração remota ligada, qualquer um na internet pode tentar entrar na página do roteador. A NSA recomenda desativar."
+    },
+    {
+      "id": "q4",
+      "enunciado": "No servidor, o banco de dados só é usado pelo sistema que roda na própria máquina. Onde ele deve escutar?",
+      "alternativas": [
+        { "id": "a", "texto": "Em 0.0.0.0, para garantir." },
+        { "id": "b", "texto": "Em 127.0.0.1, só para a própria máquina." },
+        { "id": "c", "texto": "No IP público do roteador." },
+        { "id": "d", "texto": "Em todas as portas." }
+      ],
+      "correta": "b",
+      "explicacao": "Serviços internos escutam só onde precisam. Foi por isso que o postgres do srv-lab não aparecia no Nmap."
+    },
+    {
+      "id": "q5",
+      "enunciado": "Qual destes é um guia pronto de configuração segura, com mais de 100 benchmarks gratuitos para uso não comercial?",
+      "alternativas": [
+        { "id": "a", "texto": "CIS Benchmarks" },
+        { "id": "b", "texto": "Lei 12.737/2012" },
+        { "id": "c", "texto": "RFC 1918" },
+        { "id": "d", "texto": "Wireshark User's Guide" }
+      ],
+      "correta": "a",
+      "explicacao": "Os CIS Benchmarks cobrem sistemas operacionais, servidores, nuvem, bancos de dados e equipamentos de rede."
+    }
+  ]
+}

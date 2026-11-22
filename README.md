@@ -106,6 +106,7 @@ Componentes disponíveis para usar no MDX:
 | --- | --- |
 | `SaidaComentada` | Saída de terminal com linhas numeradas e notas. A saída vai num bloco de código dentro dele (assim os espaços ficam certos). |
 | `CasoReal` | Caso real com fonte. Props: `titulo`, `veiculo`, `data`, `url`; o texto vai dentro. |
+| `ChecklistHardening` | Lista de ajustes de configuração segura. Props: `titulo`, `itens`, `fonte` (opcional). |
 | `CartaoAmeaca` | Cartão com as quatro partes de um golpe: como chega, o que pede, sinal de alerta e defesa. Props: `comoChega`, `oQuePede`, `sinal`, `defesa`. |
 | `CasoFicticio` | Exemplo inventado, com selo "Exemplo fictício", para quando não há caso real com boa fonte. Prop: `titulo`. |
 | `Todo` | Destaca algo para revisar. Procure por `<Todo` antes de liberar. |
@@ -174,7 +175,7 @@ Para mudar o id de um JSON ou o nome do arquivo MDX depois de os alunos usarem, 
 3. Adicione uma linha em `AJUDA` (`comandos/builtins.ts`) e, se o comando estiver em `NAO_INSTALADOS`, remova de lá.
 4. Escreva um teste em `tests/terminal.test.ts`.
 
-O `nmap.ts` é um bom modelo: ele lê os campos `servicos`, `demaisPortas`, `so` e `infoServico` dos hosts da rede.
+O `nmap.ts` é um bom modelo: ele lê os campos `servicos` (com `scripts`), `demaisPortas`, `so` e `infoServico` dos hosts da rede. Os scripts NSE conhecidos ficam em `comandos/nse.ts`.
 
 ## Deploy
 

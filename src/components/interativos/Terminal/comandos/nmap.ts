@@ -8,6 +8,7 @@ import { falha, ok } from '../tipos';
 import { ehIpv4, numeroParaIp, parseCidr } from '@/lib/ip';
 import { caminhoAte, ehLocal, hostPorIp, nomeReverso, resolver, rotaPara } from '../rede';
 import type { HostRede } from '@/schemas';
+import { ErroNse, formatarScript, PROIBIDAS, selecionar, type ScriptNse } from './nse';
 
 const VERSAO = '7.94SVN';
 
@@ -33,6 +34,9 @@ Usage: nmap [Scan Type(s)] [Options] {target specification}
   -sV: Probe open ports to determine service/version info
   -O: Enable OS detection
   -A: Enable OS detection and version detection
+  -sC: equivalent to --script=default
+  --script=<Lua scripts>: comma separated list of scripts or script-categories
+  --script-help=<Lua scripts>: Show help about scripts
   -n: Never do DNS resolution
   --open: Only show open ports
 (simulador: só a rede fictícia do lab responde)`;
@@ -42,6 +46,7 @@ interface Porta {
   estado: 'open' | 'closed' | 'filtered';
   nome: string;
   produto?: string;
+  scripts?: { id: string; saida: string[] }[];
 }
 
 interface Alvo {
@@ -113,7 +118,7 @@ function portasDo(alvo: Alvo, ctx: Contexto): { lista: Porta[]; demais: 'closed'
   return {
     lista: h.servicos
       .filter((s) => s.proto === 'tcp')
-      .map((s) => ({ porta: s.porta, estado: s.estado, nome: s.nome, produto: s.produto }))
+      .map((s) => ({ porta: s.porta, estado: s.estado, nome: s.nome, produto: s.produto, scripts: s.scripts }))
       .sort((a, b) => a.porta - b.porta),
     demais: h.demaisPortas,
   };
@@ -138,6 +143,8 @@ export const nmap: Comando = (args, ctx) => {
   let soAbertas = false;
   let rapido = false;
   let portasPedidas: number[] | null = null;
+  let exprScripts: string | null = null;
+  let ajudaScripts: string | null = null;
   const alvosTexto: string[] = [];
 
   for (let i = 0; i < args.length; i++) {
@@ -148,6 +155,16 @@ export const nmap: Comando = (args, ctx) => {
     else if (a === '-A') {
       sV = true;
       osDet = true;
+      exprScripts = exprScripts ? `${exprScripts},default` : 'default';
+    } else if (a === '-sC') exprScripts = exprScripts ? `${exprScripts},default` : 'default';
+    else if (a === '--script' || a.startsWith('--script=')) {
+      const v = a === '--script' ? args[++i] : a.slice('--script='.length);
+      if (!v) return falha('nmap: option \'--script\' requires an argument\nSee the output of nmap -h for a summary of options.', 255);
+      exprScripts = exprScripts ? `${exprScripts},${v}` : v;
+    } else if (a === '--script-help' || a.startsWith('--script-help=')) {
+      const v = a === '--script-help' ? args[++i] : a.slice('--script-help='.length);
+      if (!v) return falha('nmap: option \'--script-help\' requires an argument\nSee the output of nmap -h for a summary of options.', 255);
+      ajudaScripts = v;
     } else if (a === '-Pn' || a === '-P0') pn = true;
     else if (a === '-n') semDns = true;
     else if (a === '--open') soAbertas = true;
@@ -164,6 +181,39 @@ export const nmap: Comando = (args, ctx) => {
     else if (a.startsWith('--')) return falha(`nmap: unrecognized option '${a}'\nSee the output of nmap -h for a summary of options.`, 255);
     else if (a.startsWith('-')) return falha(`nmap: invalid option -- '${a.slice(1)}'\nSee the output of nmap -h for a summary of options.`, 255);
     else alvosTexto.push(a);
+  }
+
+  if (ajudaScripts) {
+    let lista: ScriptNse[];
+    try {
+      lista = selecionar(ajudaScripts);
+    } catch (e) {
+      return falha(erroNse(e, ajudaScripts), 1);
+    }
+    const out = [`Starting Nmap ${VERSAO} ( https://nmap.org ) at ${dataNmap(ctx.agora())}`];
+    for (const sc of lista) {
+      out.push('', sc.id, `Categories: ${[...sc.categorias].sort().join(' ')}`, `https://nmap.org/nsedoc/scripts/${sc.id}.html`, `  ${sc.descricao}`);
+    }
+    return ok(out);
+  }
+
+  let scripts: ScriptNse[] = [];
+  if (exprScripts) {
+    try {
+      scripts = selecionar(exprScripts);
+    } catch (e) {
+      return falha(erroNse(e, exprScripts), 1);
+    }
+    const perigosos = scripts.filter((sc) => sc.categorias.some((c) => PROIBIDAS.includes(c)));
+    if (perigosos.length) {
+      const cats = [...new Set(perigosos.flatMap((sc) => sc.categorias.filter((c) => PROIBIDAS.includes(c))))].sort();
+      return falha(
+        `(simulador: ${perigosos.map((sc) => sc.id).join(', ')} ${perigosos.length === 1 ? 'está' : 'estão'} na${cats.length === 1 ? ' categoria' : 's categorias'} ${cats.join(', ')}. ` +
+          'Scripts assim podem derrubar serviços, testar senhas ou parecer ataque, e ficam fora do laboratório. ' +
+          'No mundo real, só com autorização por escrito. Use --script-help para ler antes de rodar.)',
+        1,
+      );
+    }
   }
 
   if (osDet && !ctx.root) return falha('TCP/IP fingerprinting (for OS scan) requires root privileges.\nQUITTING!', 1);
@@ -256,7 +306,16 @@ export const nmap: Comando = (args, ctx) => {
           const base = [`${p.porta}/tcp`, p.estado, servico];
           return sV ? [...base, p.estado === 'open' ? (p.produto ?? '') : ''] : base;
         });
-        out.push(...tabela([cab, ...linhas]));
+        const alinhadas = tabela([cab, ...linhas]);
+        out.push(alinhadas[0]!);
+        visiveis.forEach((p, k) => {
+          out.push(alinhadas[k + 1]!);
+          if (p.estado !== 'open') return;
+          for (const sc of scripts) {
+            const dado = p.scripts?.find((x) => x.id === sc.id);
+            if (dado) out.push(...formatarScript(sc.id, dado.saida));
+          }
+        });
       }
       const mac = linhaMac(a);
       if (mac) out.push(mac);
@@ -277,7 +336,7 @@ export const nmap: Comando = (args, ctx) => {
       }
       out.push('');
       const filtrado = demais === 'filtered' && !portasPedidas;
-      segundos += (filtrado ? 20 : 0.15) + ctx.rng() * 0.3 + (sV ? 6 + ctx.rng() * 5 : 0) + (osDet ? 1.5 : 0);
+      segundos += (filtrado ? 20 : 0.15) + ctx.rng() * 0.3 + (sV ? 6 + ctx.rng() * 5 : 0) + (osDet ? 1.5 : 0) + (scripts.length ? 2 + ctx.rng() * 3 : 0);
     }
     if (out[out.length - 1] === '') out.pop();
     if (ativos.length && osDet) out.push('', 'OS detection performed. Please report any incorrect results at https://nmap.org/submit/ .');
@@ -295,3 +354,14 @@ export const nmap: Comando = (args, ctx) => {
   );
   return ok(out);
 };
+
+function erroNse(e: unknown, expr: string): string[] {
+  const nome = e instanceof ErroNse ? e.message : expr;
+  return [
+    'NSE: failed to initialize the script engine:',
+    `/usr/share/nmap/nse_main.lua:829: '${nome}' did not match a category, filename, or directory`,
+    'QUITTING!',
+    '',
+    '(simulador: confira o nome do script. Exemplos: http-title, ssh-hostkey, default, "default and safe".)',
+  ];
+}

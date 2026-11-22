@@ -11,7 +11,7 @@ interface Props {
 const { modulo: m } = Astro.props;
 const d = m.data;
 const href = url(`${d.disciplina}/${slugDoModulo(m)}/`);
-const atividades = d.lab.map((a) => idAtividade(m.id, a.dados.id));
+const atividades = d.lab.map((a) => idAtividade(m.id, ("missoes" in a && a.missoes ? a.missoes.id : a.dados.id)));
 ---
 <li class:list={['card', `card-${d.disciplina}`, { 'card-bloqueado': !d.liberado }]}>
   <p class="card-meta">

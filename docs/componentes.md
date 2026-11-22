@@ -24,7 +24,7 @@ Terminal Linux simulado + painel de missões. No celular, o painel vai para baix
 | `idAtividade` | `string` | sim | Chave do progresso das missões |
 | `titulo` | `string` | não | Texto da barra do terminal. Padrão: `usuario@hostname` |
 
-Comandos simulados: `ip` (address, link, route, neigh, `route get`), `ss`, `ping`, `traceroute`, `dig`, `tcpdump`, `nmap` (`-sn`, varredura padrão, `-sV`, `-O`, `-A`, `-Pn`, `-p`, `-F`, `-n`, `--open`), `cat` (`/etc/resolv.conf`, `/etc/hosts`, `/etc/hostname` e o que houver em `local.arquivos`), `hostname`, `whoami`, `id`, `pwd`, `date`, `echo`, `history`, `help`, `man`, `clear`. Funciona `sudo` na frente, pipes para `grep`, `head`, `tail`, `wc` e `sort`, e sequências com `;` e `&&`. Comando desconhecido devolve `NOME: command not found`.
+Comandos simulados: `ip` (address, link, route, neigh, `route get`), `ss`, `ping`, `traceroute`, `dig`, `tcpdump`, `nmap` (`-sn`, varredura padrão, `-sV`, `-O`, `-A`, `-Pn`, `-p`, `-F`, `-n`, `--open`, e scripts NSE com `-sC`, `--script` e `--script-help`), `cat` (`/etc/resolv.conf`, `/etc/hosts`, `/etc/hostname` e o que houver em `local.arquivos`), `hostname`, `whoami`, `id`, `pwd`, `date`, `echo`, `history`, `help`, `man`, `clear`. Funciona `sudo` na frente, pipes para `grep`, `head`, `tail`, `wc` e `sort`, e sequências com `;` e `&&`. Comando desconhecido devolve `NOME: command not found`.
 
 Comportamentos que imitam o Linux real e servem de aula:
 
@@ -34,6 +34,7 @@ Comportamentos que imitam o Linux real e servem de aula:
 - Nomes fora do domínio do lab não resolvem (`SERVFAIL` no `dig`, `Temporary failure in name resolution` no `ping`).
 - `ifconfig`, `netstat` e `route` respondem como no Ubuntu sem o pacote instalado.
 - `nmap -O` sem `sudo` recusa, e o MAC só aparece com `sudo`, como no nmap real.
+- Scripts NSE das categorias `brute`, `dos`, `exploit`, `external`, `fuzzer`, `intrusive` e `vuln` são recusados com um aviso. O catálogo de scripts fica em `comandos/nse.ts`.
 
 ### Formato do JSON (`src/content/dados/redes/*.json`)
 
@@ -69,7 +70,11 @@ Comportamentos que imitam o Linux real e servem de aula:
       "ttl": 64,                             // TTL de partida; o simulador desconta os saltos
       "saltos": ["192.168.56.1", "10.0.0.1", "*", "*"],  // opcional; sem isso é calculado pela rota
       // portas que o nmap vê; "nome" e "produto" aparecem com -sV; estado: open (padrão) | closed | filtered
-      "servicos": [{ "porta": 80, "proto": "tcp", "nome": "http", "produto": "nginx 1.24.0", "estado": "open" }],
+      "servicos": [{
+        "porta": 80, "proto": "tcp", "nome": "http", "produto": "nginx 1.24.0", "estado": "open",
+        // saída dos scripts NSE nesta porta: 1ª linha vai depois de "id: ", as outras em linhas próprias
+        "scripts": [{ "id": "http-title", "saida": ["Intranet - Clinica Patas & Cia"] }]
+      }],
       "demaisPortas": "closed",              // o resto das portas: closed (padrão) ou filtered (firewall)
       "fabricante": "Brother Industries",    // opcional; sem isso, deduz de MACs QEMU e VirtualBox
       "infoServico": "OS: Linux; CPE: cpe:/o:linux:linux_kernel",   // linha "Service Info" do -sV
@@ -96,6 +101,21 @@ Comportamentos que imitam o Linux real e servem de aula:
 ```
 
 Regras validadas no build: todo IP precisa ser privado (10/8, 172.16/12, 192.168/16) ou loopback; MAC no formato `aa:bb:cc:dd:ee:ff`.
+
+---
+
+### Reaproveitar uma rede com outras missões
+
+Para usar a mesma rede em outro encontro com missões diferentes, crie `src/content/dados/missoes/<nome>.json` com `{ "missoes": [ ... ] }` e aponte no frontmatter:
+
+```yaml
+lab:
+  tipo: terminal
+  dados: lab-encontro-04       # a rede
+  missoes: lab-encontro-05     # troca as missões dessa rede
+```
+
+O progresso do aluno fica separado por encontro.
 
 ---
 
@@ -324,6 +344,7 @@ Tipos de `resposta`:
 | --- | --- | --- |
 | `SaidaComentada` | `comando`, `notas?: { linha, texto }[]`, `prompt?`, `saida?` | Saída de terminal numerada. Coloque a saída num bloco de código dentro do componente. `texto` aceita HTML simples (`<code>`, `<strong>`). |
 | `CasoReal` | `titulo`, `veiculo`, `data`, `url` | Caso real com fonte; o texto vai dentro. |
+| `ChecklistHardening` | `titulo`, `itens: string[]`, `fonte?` | Lista de ajustes de configuração segura com ícone de check. Itens aceitam HTML simples. |
 | `CartaoAmeaca` | `comoChega`, `oQuePede`, `sinal`, `defesa` | As quatro partes de um golpe, em cartão. Aceitam HTML simples (`<strong>`). |
 | `CasoFicticio` | `titulo` | Exemplo inventado, visualmente diferente do caso real; o texto vai dentro. |
 | `Todo` | nenhuma | Marca algo para revisar. |

@@ -1,0 +1,65 @@
+{
+  "titulo": "Revisão rápida: scripts NSE e inventário",
+  "questoes": [
+    {
+      "id": "q1",
+      "enunciado": "Em que momento da varredura os scripts NSE rodam?",
+      "alternativas": [
+        { "id": "a", "texto": "Antes de descobrir quem está ligado." },
+        { "id": "b", "texto": "Depois de descobrir as portas abertas (e a versão, se pedida), para extrair mais informação delas." },
+        { "id": "c", "texto": "Só quando a máquina está desligada." },
+        { "id": "d", "texto": "No lugar da varredura de portas." }
+      ],
+      "correta": "b",
+      "explicacao": "A ordem é descoberta de hosts, portas, versão e só então os scripts, que trabalham em cima das portas abertas."
+    },
+    {
+      "id": "q2",
+      "enunciado": "Qual comando mostra as categorias e a descrição de um script sem executar nada?",
+      "alternativas": [
+        { "id": "a", "texto": "nmap -sC http-title" },
+        { "id": "b", "texto": "nmap --script http-title" },
+        { "id": "c", "texto": "nmap --script-help http-title" },
+        { "id": "d", "texto": "nmap -A http-title" }
+      ],
+      "correta": "c",
+      "explicacao": "O --script-help só lê. É o hábito de ler antes de rodar."
+    },
+    {
+      "id": "q3",
+      "enunciado": "O script ssh-brute tem as categorias brute e intrusive. Ele pode rodar no laboratório?",
+      "alternativas": [
+        { "id": "a", "texto": "Sim, porque é um script oficial do Nmap." },
+        { "id": "b", "texto": "Sim, se for rápido." },
+        { "id": "c", "texto": "Não. Ele tenta adivinhar senhas e pode parecer ataque; só com autorização por escrito." },
+        { "id": "d", "texto": "Não, porque scripts só rodam no Windows." }
+      ],
+      "correta": "c",
+      "explicacao": "Brute tenta adivinhar senhas e intrusive pode derrubar o alvo ou parecer ataque. No lab ficam só default, safe e discovery."
+    },
+    {
+      "id": "q4",
+      "enunciado": "Na saída do Nmap, o que significa a linha |_http-title: Intranet - Clinica Patas & Cia logo abaixo da porta 8080?",
+      "alternativas": [
+        { "id": "a", "texto": "Que a porta 8080 está filtrada." },
+        { "id": "b", "texto": "Que o script http-title rodou nessa porta e encontrou esse título na página web." },
+        { "id": "c", "texto": "Que houve um erro no script." },
+        { "id": "d", "texto": "Que a página exige senha." }
+      ],
+      "correta": "b",
+      "explicacao": "O resultado do script aparece abaixo da porta em que rodou. O |_ marca a última (ou única) linha do resultado."
+    },
+    {
+      "id": "q5",
+      "enunciado": "Num inventário, de qual parte da saída do Nmap vem a coluna \"MAC e fabricante\"?",
+      "alternativas": [
+        { "id": "a", "texto": "Da linha OS details." },
+        { "id": "b", "texto": "Da linha MAC Address, que só aparece com sudo e para máquinas da mesma rede." },
+        { "id": "c", "texto": "Do http-title." },
+        { "id": "d", "texto": "Da linha Nmap done." }
+      ],
+      "correta": "b",
+      "explicacao": "A linha MAC Address traz o endereço e o fabricante da placa. Ela exige privilégio de administrador e só funciona na mesma rede local."
+    }
+  ]
+}

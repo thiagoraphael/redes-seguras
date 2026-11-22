@@ -1,0 +1,140 @@
+---
+disciplina: defensiva
+encontro: 5
+data: 2026-11-23
+titulo: Hardening
+resumo: Equipamento novo vem configurado para funcionar, não para ser seguro. Como reduzir a superfície de ataque do roteador, das estações e dos servidores, e onde achar checklists prontos.
+liberado: true
+objetivos:
+  - Explicar o que é hardening e o que é superfície de ataque
+  - Conhecer guias prontos de configuração segura (CIS, CERT.br, NSA)
+  - Aplicar um checklist de hardening a um roteador doméstico ou de escritório pequeno
+  - Aplicar um checklist de hardening a estações de trabalho e servidores
+  - Reconhecer numa configuração o que já está certo e o que precisa mudar
+lab:
+  tipo: cenarios
+  dados: defensiva-05-auditoria
+  titulo: "Simulação: pode ficar ou precisa corrigir?"
+  intro: Uma auditoria rápida num escritório de contabilidade. Para cada configuração encontrada, decida se ela pode ficar como está ou se precisa ser corrigida.
+quiz: defensiva-05
+referencias:
+  - titulo: "Center for Internet Security, CIS Benchmarks"
+    url: https://www.cisecurity.org/cis-benchmarks-overview
+  - titulo: "CERT.br, Fascículo Redes, Cartilha de Segurança para Internet, ago. 2024"
+    url: https://cartilha.cert.br/guardiao/fasciculo-redes-egc.pdf
+  - titulo: "National Security Agency, Best Practices for Securing Your Home Network, fev. 2023"
+    url: https://media.defense.gov/2023/Feb/22/2003165170/-1/-1/0/CSI_BEST_PRACTICS_FOR_SECURING_YOUR_HOME_NETWORK.PDF
+---
+
+import ChecklistHardening from '@/components/ui/ChecklistHardening.astro';
+
+## Saiu da caixa, não está pronto
+
+Quem já trocou a senha de administração do roteador de casa? Pouca gente. E é exatamente isso que o atacante espera: **equipamento novo vem configurado para funcionar, não para ser seguro**. Senha de fábrica, recursos ligados que ninguém usa, portas abertas "por via das dúvidas".
+
+## O que o Nmap mostrou
+
+Na aula de Ferramentas, às 13:30, o inventário da rede fictícia mostrou portas abertas que ninguém tinha pedido:
+
+- A **página de administração do roteador** nas portas 80 e 443.
+- A **impressora** com página web e **cinco portas abertas** (80, 443, 515, 631 e 9100).
+
+A pergunta desta aula é: **tudo isso precisa estar aberto?**
+
+## O que é hardening
+
+**Hardening é ajustar a configuração para reduzir a superfície de ataque:** menos serviços, menos contas, menos portas, mais controle.
+
+**Superfície de ataque** é tudo por onde alguém pode tentar entrar. Imagine dois prédios iguais. Um tem dez portas e janelas abertas. O outro tem só a entrada principal aberta, com alguém vigiando. Os dois funcionam, mas no segundo o invasor tem muito menos opções.
+
+A regra de bolso: **tudo que está ligado e não é usado é risco sem benefício.**
+
+## Não precisa inventar o checklist
+
+Existem guias prontos de configuração segura para quase todo sistema e equipamento:
+
+| Guia | O que é |
+| --- | --- |
+| **CIS Benchmarks** | Mais de 100 guias, de mais de 25 famílias de produtos: sistemas operacionais, servidores, nuvem, bancos de dados, equipamentos de rede. Gratuitos em PDF para uso não comercial |
+| **Fascículo Redes, CERT.br** | Orientações em português para a rede de casa e do pequeno escritório |
+| **Guia de rede doméstica da NSA** | Boas práticas para roteador, Wi-Fi e computadores de casa |
+
+## Roteador
+
+O roteador é a porta de entrada da rede, e quase sempre sai da caixa com a senha de fábrica.
+
+<ChecklistHardening
+  titulo="Checklist de hardening: roteador"
+  itens={[
+    'Trocar a <strong>senha de administração</strong> de fábrica.',
+    'Atualizar o <strong>firmware</strong>, de preferência com atualização automática.',
+    'Usar <strong>WPA3</strong> ou WPA2/WPA3. Nunca WEP ou WPA.',
+    'Trocar a <strong>senha padrão do Wi-Fi</strong>. A NSA recomenda pelo menos 20 caracteres.',
+    'Trocar o <strong>nome padrão da rede</strong> (SSID), sem dados do equipamento ou do provedor.',
+    'Desativar a <strong>administração remota</strong>: configurar só de dentro da rede.',
+    'Desativar o <strong>UPnP</strong>, que deixa programas abrirem portas sozinhos.',
+    'Criar uma <strong>rede de convidados isolada</strong>, sem acesso à rede interna.',
+  ]}
+  fonte="CERT.br, fascículo Redes; NSA, Best Practices for Securing Your Home Network."
+/>
+
+A NSA também recomenda **substituir o roteador** quando o fabricante para de lançar atualizações para ele: sem correção, toda falha nova fica aberta para sempre.
+
+## Estações de trabalho
+
+O computador da recepção é a máquina mais exposta da clínica: é nele que chegam e-mail, pendrive e navegação.
+
+<ChecklistHardening
+  titulo="Checklist de hardening: estações de trabalho"
+  itens={[
+    '<strong>Atualizações automáticas</strong> ligadas.',
+    '<strong>Antivírus e firewall</strong> ativos.',
+    '<strong>Conta do dia a dia sem privilégio de administrador</strong>. A conta de administrador fica só para instalar e manter.',
+    '<strong>Bloqueio de tela</strong> automático.',
+    '<strong>Criptografia de disco</strong> no notebook, para o caso de perda ou roubo.',
+    '<strong>Backup</strong> guardado desconectado.',
+  ]}
+  fonte="NSA, Best Practices for Securing Your Home Network."
+/>
+
+A conta comum para o dia a dia é o **menor privilégio** do encontro 4 aplicado à estação.
+
+## Servidores
+
+No servidor, cada serviço ligado precisa de um motivo para estar ali.
+
+<ChecklistHardening
+  titulo="Checklist de hardening: servidores"
+  itens={[
+    '<strong>Desligar serviços</strong> que não são usados.',
+    'Expor <strong>só as portas necessárias</strong> e bloquear o resto no firewall.',
+    'Serviços internos <strong>escutando só onde precisam</strong>, como o postgres em 127.0.0.1.',
+    '<strong>Atualizações</strong> em dia.',
+    'Acesso administrativo com <strong>chave ou senha forte</strong>, sem login direto de root.',
+    '<strong>Registros (logs)</strong> ligados.',
+  ]}
+/>
+
+Lembra do srv-lab? No Nmap ele mostrou só as portas 22 e 8080. O postgres que o `ss` encontrou no encontro 2 não aparecia, porque escutava só em `127.0.0.1`. Isso **é** hardening: o serviço funciona para quem precisa e é invisível para o resto da rede.
+
+## Atividade 5
+
+Em grupos de 3 ou 4, vocês vão auditar a configuração do roteador e do computador da recepção da clínica e dizer o que corrigir. São 30 minutos, com visto no fim.
+
+Atenção: **algumas configurações já estão certas**. Parte do trabalho é reconhecer quais. Para treinar, use a aba **Simulação**, com um escritório diferente.
+
+## Seminário
+
+Em grupo, vocês vão apresentar um **caso real**: o que aconteceu, qual falha permitiu e qual defesa teria evitado.
+
+- **Vale 15 pontos.**
+- **Datas:** 30/11 e 14/12, conforme o sorteio.
+- **Tempo:** 15 minutos por grupo.
+- **Sorteio de tema e data:** hoje, com os grupos já formados.
+
+| Critério | Pontos |
+| --- | --- |
+| Domínio do conteúdo | 6 |
+| Clareza | 4 |
+| Defesa proposta | 3 |
+| Respostas às perguntas | 2 |

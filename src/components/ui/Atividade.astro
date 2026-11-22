@@ -13,14 +13,19 @@ import { idAtividade } from '@/lib/ids';
 
 type Tipo = 'terminal' | 'pacotes' | 'mensagens' | 'cenarios' | 'situacoes';
 interface Props {
-  atividade: { tipo: Tipo; dados: { collection: string; id: string }; titulo?: string; intro?: string };
+  atividade: { tipo: Tipo; dados: { collection: string; id: string }; missoes?: { collection: string; id: string }; titulo?: string; intro?: string };
   idModulo: string;
 }
 const { atividade, idModulo } = Astro.props;
 const entrada = await getEntry(atividade.dados as never);
 if (!entrada) throw new Error(`Dados "${atividade.dados.id}" não encontrados em ${atividade.dados.collection}.`);
-const dados = (entrada as { data: any }).data;
-const id = idAtividade(idModulo, atividade.dados.id);
+let dados = (entrada as { data: any }).data;
+if (atividade.missoes) {
+  const extra = await getEntry(atividade.missoes as never);
+  if (!extra) throw new Error(`Missões "${atividade.missoes.id}" não encontradas.`);
+  dados = { ...dados, missoes: (extra as { data: any }).data.missoes };
+}
+const id = idAtividade(idModulo, atividade.missoes?.id ?? atividade.dados.id);
 const tituloPadrao: Record<Tipo, string> = {
   terminal: 'Terminal simulado',
   pacotes: 'Analisador de pacotes',

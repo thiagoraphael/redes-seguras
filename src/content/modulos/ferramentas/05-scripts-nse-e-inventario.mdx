@@ -1,0 +1,203 @@
+---
+disciplina: ferramentas
+encontro: 5
+data: 2026-11-23
+titulo: Scripts NSE e inventário de rede
+resumo: O Nmap descobre o que existe. Os scripts perguntam mais, e o inventário organiza tudo numa lista que serve para proteger a rede.
+liberado: true
+objetivos:
+  - Explicar o que é o NSE e em que momento da varredura os scripts rodam
+  - Reconhecer as categorias seguras e as que ficam fora do laboratório
+  - Chamar scripts com -sC, --script e ler antes com --script-help
+  - Ler o resultado de um script na saída do Nmap
+  - Montar uma linha de inventário a partir de uma varredura
+lab:
+  tipo: terminal
+  dados: lab-encontro-04
+  missoes: lab-encontro-05
+  titulo: Lab virtual no terminal
+  intro: É a mesma rede do encontro 4, vista do prof-pc, agora com scripts NSE. Cumpra as 6 missões. Sugestão de ordem para o inventário da Ficha 5, -sn na rede toda e depois -A em cada máquina.
+quiz: ferramentas-05
+referencias:
+  - titulo: "Gordon Lyon, Usage and Examples, Nmap Network Scanning (NSE)"
+    url: https://nmap.org/book/nse-usage.html
+  - titulo: "Gordon Lyon, Service and Version Detection, Nmap Reference Guide"
+    url: https://nmap.org/book/man-version-detection.html
+  - titulo: "NSEDoc, documentação dos scripts do Nmap"
+    url: https://nmap.org/nsedoc/
+  - titulo: "Lei nº 12.737/2012"
+    url: https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12737.htm
+---
+
+import SaidaComentada from '@/components/ui/SaidaComentada.astro';
+
+## Mais um degrau na escada
+
+Na aula passada subimos quatro degraus: quem está ligado (`-sn`), que portas estão abertas (varredura padrão), que programa está em cada porta (`-sV`) e que sistema roda na máquina (`-O`).
+
+Hoje entra mais um: os **scripts**. O Nmap descobre o que existe, os scripts perguntam mais, e no fim a gente organiza tudo num **inventário**.
+
+## Antes de começar
+
+Alguns scripts do Nmap **testam senhas, exploram falhas ou derrubam serviços**. Esses ficam fora do laboratório.
+
+| Pode no lab | Nunca sem autorização por escrito |
+| --- | --- |
+| `default`, `safe`, `discovery` | `brute`, `exploit`, `dos`, `intrusive`, `vuln` |
+
+Varredura e scripts só na rede do laboratório, contra máquinas da turma. Varrer ou atacar redes de terceiros pode configurar crime (Lei 12.737/2012). O próprio manual do Nmap avisa que scripts intrusivos podem derrubar serviços ou ser vistos como ataque.
+
+No lab do site, o simulador **recusa** os scripts dessas categorias. Tente e veja a mensagem.
+
+## O que é o NSE
+
+O **NSE** (Nmap Scripting Engine) roda pequenos programas **depois da varredura**, para extrair mais informação de cada porta aberta. A ordem é sempre esta:
+
+1. Descoberta de hosts
+2. Portas
+3. Versão (`-sV`)
+4. **Scripts (NSE)**
+5. Resultado
+
+Os scripts são escritos na linguagem Lua, e centenas deles vêm junto com o Nmap. Um cuidado: **eles não rodam isolados** do resto do computador. Por isso, não rode scripts de terceiros sem confiar no autor ou ler o código.
+
+## Cada script tem categorias
+
+A categoria diz o que o script faz e quanto risco ele traz. Pense numa régua:
+
+| Risco | Categorias |
+| --- | --- |
+| Seguro | `safe`, `default`, `discovery`, `version` |
+| Cuidado | `auth`, `broadcast`, `external`, `vuln` |
+| Perigoso | `brute`, `intrusive`, `fuzzer`, `exploit`, `dos` |
+
+As que mais vamos ver:
+
+- **safe:** não foi feito para derrubar serviço nem explorar falha.
+- **default:** o conjunto padrão, rápido e útil.
+- **discovery:** coleta mais informação sobre a rede.
+- **intrusive:** pode derrubar o alvo ou parecer ataque para quem administra a rede.
+- **brute:** tenta adivinhar senhas.
+- **dos:** pode causar negação de serviço.
+
+A categoria **external** também fica fora do lab: ela manda dados para serviços de terceiros, na internet.
+
+Um script pode ter várias categorias. O `ssh-brute`, por exemplo, é `brute` e `intrusive` ao mesmo tempo.
+
+## Como chamar os scripts
+
+Dá para chamar o conjunto padrão, um script pelo nome ou uma categoria:
+
+```
+sudo nmap -sC 192.168.56.20                          # conjunto default
+sudo nmap --script http-title 192.168.56.20          # um script pelo nome
+sudo nmap --script "default and safe" 192.168.56.0/24
+nmap --script-help http-title                        # lê sem executar
+```
+
+O `-sC` é o mesmo que `--script=default`. O `-A` também roda os scripts padrão, junto com `-sV` e `-O`.
+
+## Ler antes de rodar
+
+O `--script-help` mostra as categorias e o que o script faz, **sem executar nada**:
+
+<SaidaComentada
+  comando="nmap --script-help http-title"
+  prompt="aluno@prof-pc:~$"
+  notas={[
+    { linha: 1, texto: 'O nome do script.' },
+    { linha: 2, texto: 'As categorias. <code>safe</code> está na lista: pode rodar no lab.' },
+    { linha: 3, texto: 'A página da documentação oficial, com todos os detalhes.' },
+    { linha: 4, texto: 'O que ele faz: mostra o título da página principal de um servidor web.' },
+  ]}
+>
+```
+http-title
+Categories: default discovery safe
+https://nmap.org/nsedoc/scripts/http-title.html
+  Shows the title of the default page of a web server.
+```
+</SaidaComentada>
+
+Hábito profissional: **nunca rode um script que você não leu**.
+
+## Como o resultado aparece
+
+O resultado de cada script aparece logo abaixo da porta. As linhas começam com `|` e a última com `|_`.
+
+<SaidaComentada
+  comando="sudo nmap -sC -p 22,8080 192.168.56.20"
+  prompt="aluno@prof-pc:~$"
+  notas={[
+    { linha: 3, texto: 'O <code>ssh-hostkey</code> rodou na porta 22, logo acima.' },
+    { linha: 4, texto: 'As linhas do meio começam com <code>|</code>.' },
+    { linha: 5, texto: 'A última linha do script começa com <code>|_</code>.' },
+    { linha: 7, texto: 'Resultado de uma linha só: já começa com <code>|_</code>. O título revela para que serve a máquina: é a intranet da clínica.' },
+  ]}
+>
+```
+PORT     STATE SERVICE
+22/tcp   open  ssh
+| ssh-hostkey:
+|   256 3c:8e:21:7a:55:0b:9f:d4:6e:12:aa:40:c1:7f:2e:91 (ECDSA)
+|_  256 9a:1f:63:c0:48:e2:b7:15:3d:8a:06:fe:72:c9:5b:14 (ED25519)
+8080/tcp open  http-proxy
+|_http-title: Intranet - Clinica Patas & Cia
+```
+</SaidaComentada>
+
+## Inventário de rede
+
+**Inventário é a lista de tudo que está na rede: o que é, onde está e o que expõe.** Não dá para proteger o que você não sabe que existe, e é por essa lista que o hardening começa (é o assunto de Segurança Defensiva hoje).
+
+Um inventário simples tem estas colunas (duas linhas preenchidas como exemplo):
+
+| Host | IP | MAC e fabricante | Função | Sistema | Portas e serviços | Observação |
+| --- | --- | --- | --- | --- | --- | --- |
+| gw | 192.168.56.1 | 52:54:00:12:35:01 (QEMU) | Roteador e DNS da rede | Linux 4.15 - 5.19 | 53 domain, 80 http, 443 https (dnsmasq, lighttpd) | Página de administração exposta na rede interna. 996 portas filtradas |
+| srv-lab | 192.168.56.20 | 08:00:27:3A:1C:5E (VirtualBox) | Intranet da clínica | Linux 4.15 - 5.19 | 22 ssh (OpenSSH 9.6p1), 8080 http (nginx 1.24.0) | Web fora da porta padrão |
+
+## Do Nmap para a planilha
+
+Cada coluna do inventário vem de uma parte da saída do Nmap. Abaixo, um trecho do `-A` na impressora:
+
+| Coluna | De onde vem |
+| --- | --- |
+| Host e IP | Linha `Nmap scan report for` |
+| MAC e fabricante | Linha `MAC Address` (precisa de `sudo`) |
+| Portas e serviços | Tabela `PORT / STATE / SERVICE / VERSION` (`-sV`) |
+| Sistema | Linha `OS details` (`-O`) |
+| Função | Título da página (`http-title`), nome da máquina e as portas abertas |
+
+<SaidaComentada
+  comando="sudo nmap -A 192.168.56.40"
+  prompt="aluno@prof-pc:~$"
+  notas={[
+    { linha: 1, texto: '<strong>Host e IP:</strong> impressora, 192.168.56.40.' },
+    { linha: 3, texto: '<strong>Função:</strong> o http-title confirma que é a impressora da recepção.' },
+    { linha: 6, texto: '<strong>Portas e serviços:</strong> 515, 631 e 9100 são portas típicas de impressora.' },
+    { linha: 9, texto: '<strong>MAC e fabricante:</strong> Brother.' },
+    { linha: 10, texto: '<strong>Sistema:</strong> sistema embarcado da impressora.' },
+  ]}
+>
+```
+Nmap scan report for impressora.lab.home.arpa (192.168.56.40)
+PORT     STATE SERVICE   VERSION
+80/tcp   open  http      Debut embedded httpd 1.20 (Brother printer http admin)
+|_http-title: Impressora da recepcao - Status
+443/tcp  open  ssl/http  Debut embedded httpd 1.20 (Brother printer http admin)
+515/tcp  open  printer
+631/tcp  open  ipp
+9100/tcp open  jetdirect
+MAC Address: 00:1B:A9:4E:07:33 (Brother Industries)
+OS details: Brother printer (embedded)
+```
+</SaidaComentada>
+
+No Nmap de verdade, `-oN arquivo.txt` salva o resultado num arquivo para montar o inventário com calma. O simulador do site ainda não salva arquivos.
+
+## Agora é com vocês
+
+Em dupla, varram a rede no terminal da aba **Lab virtual**, montem o inventário e respondam a Ficha 5. São 40 minutos, com visto no fim da aula.
+
+Sugestão de ordem: primeiro `sudo nmap -sn 192.168.56.0/24` para saber quem está ligado, depois `sudo nmap -A` em cada máquina.

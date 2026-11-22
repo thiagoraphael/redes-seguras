@@ -1,0 +1,23 @@
+{
+  "titulo": "Escritório Contas em Dia: auditoria",
+  "contexto": "Um escritório de contabilidade com 6 funcionários, um roteador, um servidor de arquivos e notebooks. Você fez uma auditoria rápida e anotou o que encontrou.",
+  "instrucoes": "Arraste cada configuração para a coluna certa, ou selecione com Enter (ou toque) e escolha a coluna.",
+  "colunas": [
+    { "id": "ok", "rotulo": "Pode ficar assim", "descricao": "Já segue o checklist" },
+    { "id": "corrigir", "rotulo": "Precisa corrigir", "descricao": "Aumenta a superfície de ataque" }
+  ],
+  "itens": [
+    { "id": "a1", "texto": "Wi-Fi com WPA2/WPA3 e senha de 22 caracteres", "coluna": "ok", "explicacao": "WPA3 ou WPA2/WPA3 é o recomendado, e a senha passa dos 20 caracteres que a NSA sugere." },
+    { "id": "a2", "texto": "Usuário admin e senha admin na página do roteador", "coluna": "corrigir", "explicacao": "É a senha de fábrica. Qualquer um que conheça o modelo sabe entrar. Primeiro item do checklist." },
+    { "id": "a3", "texto": "Administração remota do roteador ligada, \"para o técnico acessar de casa\"", "coluna": "corrigir", "explicacao": "Deixa a página de administração acessível pela internet. Configuração do roteador só de dentro da rede." },
+    { "id": "a4", "texto": "UPnP ligado no roteador", "coluna": "corrigir", "explicacao": "Com UPnP, programas da rede abrem portas no roteador sozinhos, sem ninguém saber. A NSA recomenda desligar." },
+    { "id": "a5", "texto": "Rede de convidados para clientes, isolada da rede interna", "coluna": "ok", "explicacao": "Exatamente o que o checklist pede: o celular do cliente não enxerga o servidor de arquivos." },
+    { "id": "a6", "texto": "Atualizações automáticas desligadas nos notebooks \"para não atrapalhar o trabalho\"", "coluna": "corrigir", "explicacao": "Sem atualização, falhas já corrigidas continuam abertas. Foi assim que o WannaCry se espalhou em 2017." },
+    { "id": "a7", "texto": "Funcionários usam conta comum; a conta de administrador é só do técnico", "coluna": "ok", "explicacao": "Menor privilégio na estação. Se a conta comum for invadida, o estrago é limitado." },
+    { "id": "a8", "texto": "Notebook do sócio com criptografia de disco ligada", "coluna": "ok", "explicacao": "Se o notebook for perdido ou roubado, os dados dos clientes continuam protegidos." },
+    { "id": "a9", "texto": "Servidor de arquivos com o serviço FTP ligado, que ninguém usa", "coluna": "corrigir", "explicacao": "Serviço ligado sem uso é risco sem benefício. E FTP manda senha em texto aberto, como o HTTP do encontro 3." },
+    { "id": "a10", "texto": "Banco de dados do sistema contábil escutando em 0.0.0.0, mas só o próprio servidor usa", "coluna": "corrigir", "explicacao": "Se só o servidor usa, o banco deveria escutar em 127.0.0.1, como o postgres do srv-lab. Em 0.0.0.0, qualquer máquina da rede alcança." },
+    { "id": "a11", "texto": "SSH do servidor aceita login direto de root com senha", "coluna": "corrigir", "explicacao": "O acesso administrativo deve ser com chave ou senha forte e sem login direto de root. O usuário root existe em todo Linux, então o atacante já sabe metade do login." },
+    { "id": "a12", "texto": "Logs de acesso do servidor ligados e guardados por 90 dias", "coluna": "ok", "explicacao": "Sem registro, não dá para saber o que aconteceu depois de um incidente. Isso volta na etapa 3." }
+  ]
+}

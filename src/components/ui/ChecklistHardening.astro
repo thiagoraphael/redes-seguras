@@ -1,0 +1,68 @@
+---
+/**
+ * Checklist de hardening: uma lista de ajustes de configuração segura.
+ * Props: titulo, itens (texto; aceita HTML simples), fonte? (texto curto mostrado no rodapé).
+ */
+interface Props {
+  titulo: string;
+  itens: string[];
+  fonte?: string;
+}
+const { titulo, itens, fonte } = Astro.props;
+---
+<section class="checklist" aria-label={`Checklist: ${titulo}`}>
+  <p class="ck-titulo">{titulo}</p>
+  <ul>
+    {
+      itens.map((t) => (
+        <li>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="4" />
+            <path d="M8 12.5l2.7 2.7L16.5 9.5" />
+          </svg>
+          <span set:html={t} />
+        </li>
+      ))
+    }
+  </ul>
+  {fonte && <p class="ck-fonte">Fonte: {fonte}</p>}
+</section>
+
+<style>
+  .checklist {
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-top: 4px solid var(--cor-defensiva);
+    border-radius: var(--raio-sm);
+    padding: var(--esp-3) var(--esp-4);
+    margin: var(--esp-3) 0 var(--esp-4);
+  }
+  .ck-titulo {
+    font-weight: 700;
+    margin: 0 0 var(--esp-2);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--esp-2);
+  }
+  li {
+    display: flex;
+    gap: var(--esp-2);
+    align-items: flex-start;
+    font-size: var(--tam-sm);
+    margin: 0 !important;
+  }
+  li svg {
+    flex: none;
+    margin-top: 3px;
+    color: var(--cor-ok);
+  }
+  .ck-fonte {
+    font-size: var(--tam-xs);
+    color: var(--cor-texto-suave);
+    margin: var(--esp-3) 0 0;
+  }
+</style>

@@ -1,0 +1,52 @@
+{
+  "missoes": [
+    {
+      "id": "titulo-srv-lab",
+      "enunciado": "Qual é o título da página web que o srv-lab (192.168.56.20) mostra na porta 8080?",
+      "dica": "Rode os scripts padrão só nessa porta. O título aparece na linha que começa com |_http-title.",
+      "comandosSugeridos": ["sudo nmap -sC -p 8080 192.168.56.20"],
+      "resposta": { "tipo": "regex", "padrao": "intranet.*patas", "flags": "i" },
+      "explicacao": "O http-title revelou \"Intranet - Clinica Patas & Cia\". Sem abrir o navegador, você já sabe para que serve a máquina: é a intranet da clínica."
+    },
+    {
+      "id": "funcao-impressora",
+      "enunciado": "Pelo título da página web, qual é a função da máquina 192.168.56.40?",
+      "dica": "Rode só o script http-title nessa máquina.",
+      "comandosSugeridos": ["sudo nmap --script http-title 192.168.56.40"],
+      "resposta": { "tipo": "umDe", "valores": ["impressora", "printer", "impressora da recepcao", "impressora da recepção"] },
+      "explicacao": "O título \"Impressora da recepcao - Status\" confirma o que as portas 515, 631 e 9100 já sugeriam. É essa informação que vai para a coluna Função do inventário."
+    },
+    {
+      "id": "categoria-brute",
+      "enunciado": "Leia o script ssh-brute sem executar. Qual das categorias dele mostra que ele tenta adivinhar senhas?",
+      "dica": "Use a opção que mostra a ajuda de um script sem rodar nada.",
+      "comandosSugeridos": ["nmap --script-help ssh-brute"],
+      "resposta": { "tipo": "exata", "valor": "brute" },
+      "explicacao": "Categories: brute intrusive. Brute tenta adivinhar senhas; intrusive pode derrubar o alvo ou parecer ataque. Por isso ele fica fora do lab, e o simulador recusa rodar."
+    },
+    {
+      "id": "versao-dns",
+      "enunciado": "Qual versão do BIND o servidor dns01 (192.168.56.53) revela?",
+      "dica": "Rode os scripts padrão na porta 53 do dns01 e procure bind.version.",
+      "comandosSugeridos": ["sudo nmap -sC -p 53 192.168.56.53"],
+      "resposta": { "tipo": "regex", "padrao": "9\\.18\\.28", "flags": "i" },
+      "explicacao": "O dns-nsid perguntou ao próprio servidor e ele respondeu a versão: 9.18.28. Um servidor endurecido (hardening, assunto de Defensiva hoje) costuma esconder essa informação."
+    },
+    {
+      "id": "ssh-abertos",
+      "enunciado": "Quantas máquinas da rede 192.168.56.0/24 têm a porta 22 (SSH) aberta?",
+      "dica": "Varra só a porta 22 na rede toda e conte as linhas com open.",
+      "comandosSugeridos": ["sudo nmap -p 22 192.168.56.0/24"],
+      "resposta": { "tipo": "numero", "valor": 2 },
+      "explicacao": "srv-lab e dns01. No gateway e na impressora a 22 aparece closed. Uma pergunta assim, feita para a rede toda, é exatamente o que um inventário responde rápido."
+    },
+    {
+      "id": "certificado-gw",
+      "enunciado": "Até que ano vale o certificado da página de administração do gateway (porta 443)?",
+      "dica": "Rode os scripts padrão na porta 443 do gateway e leia o ssl-cert.",
+      "comandosSugeridos": ["sudo nmap -sC -p 443 192.168.56.1"],
+      "resposta": { "tipo": "numero", "valor": 2035 },
+      "explicacao": "Not valid after: 2035-03-08. O ssl-cert também mostra o nome no certificado (gw.lab.home.arpa). Certificado vencido ou com nome errado é motivo de alerta no navegador."
+    }
+  ]
+}

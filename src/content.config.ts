@@ -4,6 +4,7 @@ import { z } from 'astro/zod';
 import {
   capturaSchema,
   cenarioSchema,
+  conjuntoMissoesSchema,
   conjuntoMensagensSchema,
   quizSchema,
   redeSchema,
@@ -19,9 +20,17 @@ const mensagens = defineCollection({ loader: dados('mensagens'), schema: conjunt
 const cenarios = defineCollection({ loader: dados('cenarios'), schema: cenarioSchema });
 const situacoes = defineCollection({ loader: dados('situacoes'), schema: situacoesSchema });
 const quizzes = defineCollection({ loader: dados('quizzes'), schema: quizSchema });
+const missoes = defineCollection({ loader: dados('missoes'), schema: conjuntoMissoesSchema });
 
 const atividade = z.discriminatedUnion('tipo', [
-  z.object({ tipo: z.literal('terminal'), dados: reference('redes'), titulo: z.string().optional(), intro: z.string().optional() }),
+  z.object({
+    tipo: z.literal('terminal'),
+    dados: reference('redes'),
+    /** Opcional: troca as missões da rede por outras (reaproveitar a rede em outro encontro). */
+    missoes: reference('missoes').optional(),
+    titulo: z.string().optional(),
+    intro: z.string().optional(),
+  }),
   z.object({ tipo: z.literal('pacotes'), dados: reference('pacotes'), titulo: z.string().optional(), intro: z.string().optional() }),
   z.object({ tipo: z.literal('mensagens'), dados: reference('mensagens'), titulo: z.string().optional(), intro: z.string().optional() }),
   z.object({ tipo: z.literal('cenarios'), dados: reference('cenarios'), titulo: z.string().optional(), intro: z.string().optional() }),
@@ -51,4 +60,4 @@ const modulos = defineCollection({
   }),
 });
 
-export const collections = { modulos, redes, pacotes, mensagens, cenarios, situacoes, quizzes };
+export const collections = { modulos, redes, pacotes, mensagens, cenarios, situacoes, quizzes, missoes };

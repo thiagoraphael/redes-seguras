@@ -34,6 +34,9 @@ export const missaoSchema = z.object({
 });
 export type Missao = z.infer<typeof missaoSchema>;
 
+/** Conjunto de missões avulso, para reaproveitar uma rede com missões diferentes em outro encontro. */
+export const conjuntoMissoesSchema = z.object({ missoes: z.array(missaoSchema).min(1) });
+
 /* ---------- Rede fictícia (Terminal) ---------- */
 const interfaceSchema = z.object({
   nome: z.string(),
@@ -83,6 +86,8 @@ const hostSchema = z.object({
         nome: z.string(),
         produto: z.string().optional(),
         estado: z.enum(['open', 'closed', 'filtered']).default('open'),
+        /** Saída dos scripts NSE nesta porta. 1ª linha vai depois de "nome: ", as outras em linhas próprias. */
+        scripts: z.array(z.object({ id: z.string(), saida: z.array(z.string()).min(1) })).default([]),
       }),
     )
     .default([]),
