@@ -1,0 +1,181 @@
+{
+  "titulo": "Varredura da rede do laboratório",
+  "ferramenta": "OpenVAS (relatório simulado para a rede fictícia do encontro 4)",
+  "data": "29/11/2026",
+  "alvos": ["192.168.56.0/24", "10.0.0.0/24"],
+  "qodMinimo": 70,
+  "achados": [
+    {
+      "id": "srvlab-regresshion",
+      "host": "srv-lab",
+      "ip": "192.168.56.20",
+      "porta": "22/tcp",
+      "titulo": "OpenSSH 8.5p1 - 9.7p1 RCE (regreSSHion)",
+      "cve": ["CVE-2024-6387"],
+      "vetor": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severidade": 8.1,
+      "qod": 80,
+      "tipoQod": "remote_banner",
+      "resumo": "Condição de corrida no tratamento de sinais do servidor OpenSSH (sshd). Um atacante remoto, sem login, pode provocar a falha deixando a autenticação expirar e, em certas condições, executar código no servidor.",
+      "deteccao": "O scanner leu a versão anunciada pelo serviço, SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.5. A versão 9.6p1 está dentro da faixa afetada.",
+      "solucao": "Atualizar o OpenSSH para uma versão corrigida. No Ubuntu, isso é a atualização do pacote openssh-server da própria distribuição.",
+      "observacao": "Falso positivo. No Ubuntu 24.04 a falha foi corrigida no pacote 1:9.6p1-3ubuntu13.3, sem mudar o número 9.6p1 do programa (aviso USN-6859-1, de 01/07/2024). O srv-lab anuncia o pacote 3ubuntu13.5, que é mais novo que o corrigido. Antes de descartar, confirme no próprio servidor com dpkg -l openssh-server e registre um override no relatório."
+    },
+    {
+      "id": "dns01-regresshion",
+      "host": "dns01",
+      "ip": "192.168.56.53",
+      "porta": "22/tcp",
+      "titulo": "OpenSSH 8.5p1 - 9.7p1 RCE (regreSSHion)",
+      "cve": ["CVE-2024-6387"],
+      "vetor": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severidade": 8.1,
+      "qod": 80,
+      "tipoQod": "remote_banner",
+      "resumo": "Mesma falha do srv-lab: condição de corrida no sshd que pode permitir execução de código por um atacante remoto sem login.",
+      "deteccao": "Versão anunciada pelo serviço: SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.5.",
+      "solucao": "Atualizar o pacote openssh-server da distribuição.",
+      "observacao": "Mesmo caso do srv-lab: o pacote 3ubuntu13.5 já tem a correção. Mesmo assim, confirme no servidor antes de registrar o override."
+    },
+    {
+      "id": "impressora-senha-padrao",
+      "host": "impressora",
+      "ip": "192.168.56.40",
+      "porta": "80/tcp",
+      "titulo": "Senha padrão de fábrica aceita na página de administração",
+      "vetor": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severidade": 9.8,
+      "qod": 99,
+      "tipoQod": "remote_vul",
+      "resumo": "A página de administração da impressora aceitou o login com a senha que vem de fábrica. Quem está na rede pode mudar qualquer configuração da impressora, inclusive a de rede, e desligar os outros serviços dela.",
+      "deteccao": "O scanner tentou entrar na página de administração com a senha padrão do fabricante e conseguiu.",
+      "solucao": "Trocar a senha de administração e permitir a página de administração só a partir das máquinas de quem cuida da rede.",
+      "observacao": "A nota usa AV:N porque a página responde pela rede. Neste laboratório a impressora só é alcançável de dentro da rede 192.168.56.0/24. Isso não muda a nota, mas entra na hora de priorizar. É o primeiro item do checklist de hardening da aula 5 de Defensiva."
+    },
+    {
+      "id": "impressora-http",
+      "host": "impressora",
+      "ip": "192.168.56.40",
+      "porta": "80/tcp",
+      "titulo": "Login da página de administração sem criptografia (HTTP)",
+      "vetor": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "severidade": 5.3,
+      "qod": 95,
+      "tipoQod": "remote_active",
+      "resumo": "O formulário de login envia usuário e senha em texto claro. Quem conseguir capturar o tráfego da rede local lê a senha, como no lab de captura do encontro 3.",
+      "deteccao": "A página de login respondeu na porta 80 com um formulário de senha, sem redirecionar para HTTPS.",
+      "solucao": "Usar só a página HTTPS (porta 443) e desativar o HTTP, ou redirecionar o HTTP para o HTTPS."
+    },
+    {
+      "id": "impressora-9100",
+      "host": "impressora",
+      "ip": "192.168.56.40",
+      "porta": "9100/tcp",
+      "titulo": "Impressão direta (raw/JetDirect) sem autenticação",
+      "vetor": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "severidade": 5.4,
+      "qod": 95,
+      "tipoQod": "remote_active",
+      "resumo": "Qualquer máquina da rede pode mandar trabalhos direto para a impressora, sem login. Dá para gastar papel e toner ou travar a fila de impressão.",
+      "deteccao": "A porta 9100 aceitou a conexão e respondeu como serviço de impressão direta, que não pede usuário nem senha.",
+      "solucao": "Se ninguém imprime pela porta 9100, desativar esse protocolo na impressora. Se precisar dele, limitar no firewall quais máquinas podem usar a porta."
+    },
+    {
+      "id": "srvlegado-telnet",
+      "host": "srv-legado",
+      "ip": "10.0.0.15",
+      "porta": "23/tcp",
+      "titulo": "Possível serviço Telnet (login em texto claro)",
+      "vetor": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "severidade": 5.9,
+      "qod": 50,
+      "tipoQod": "remote_probe",
+      "resumo": "Telnet manda usuário, senha e tudo o que se digita em texto claro.",
+      "deteccao": "A porta 23 respondeu à conexão, mas o host não responde a ping e as outras portas aparecem filtradas. A resposta pode ter vindo do firewall no caminho (rt-adm) e não do servidor.",
+      "solucao": "Confirmar com quem administra a rede 10.0.0.0/24 se o srv-legado tem Telnet ligado. Se tiver, trocar por SSH.",
+      "observacao": "Com QoD de 50%, este achado fica escondido pelo filtro padrão de 70%. Não é para descartar nem para corrigir no escuro: é para confirmar."
+    },
+    {
+      "id": "gw-certificado",
+      "host": "gw",
+      "ip": "192.168.56.1",
+      "porta": "443/tcp",
+      "titulo": "Dados do certificado TLS do serviço web",
+      "severidade": 0,
+      "qod": 98,
+      "tipoQod": "remote_app",
+      "resumo": "Informação, não falha. O certificado é para gw.lab.home.arpa e vale de 10/03/2025 a 08/03/2035, o mesmo que o script ssl-cert mostrou no encontro 5.",
+      "deteccao": "Leitura do certificado apresentado pelo serviço HTTPS.",
+      "solucao": "Nenhuma ação necessária."
+    },
+    {
+      "id": "srvlab-nginx",
+      "host": "srv-lab",
+      "ip": "192.168.56.20",
+      "porta": "8080/tcp",
+      "titulo": "Servidor web detectado: nginx 1.24.0",
+      "severidade": 0,
+      "qod": 80,
+      "tipoQod": "remote_banner",
+      "resumo": "Informação, não falha. O serviço da porta 8080 se identifica como nginx 1.24.0 (Ubuntu).",
+      "deteccao": "Cabeçalho Server da resposta HTTP.",
+      "solucao": "Nenhuma. Serve para conferir o inventário da Ficha 5."
+    },
+    {
+      "id": "dns01-bind",
+      "host": "dns01",
+      "ip": "192.168.56.53",
+      "porta": "53/udp",
+      "titulo": "Servidor DNS detectado: ISC BIND 9.18.28",
+      "severidade": 0,
+      "qod": 80,
+      "tipoQod": "remote_banner",
+      "resumo": "Informação, não falha. O servidor DNS informa a versão 9.18.28-0ubuntu0.24.04.1.",
+      "deteccao": "Resposta à consulta de versão do servidor DNS.",
+      "solucao": "Nenhuma ação obrigatória. O BIND permite trocar o texto da versão (opção version no named.conf), o que dá menos pista a quem varre a rede."
+    }
+  ],
+  "missoes": [
+    {
+      "id": "quantos-graves",
+      "enunciado": "Com o filtro padrão, quantos achados são High ou Critical?",
+      "dica": "Olhe a frase logo acima da tabela, ou conte os selos vermelhos.",
+      "resposta": { "tipo": "numero", "valor": 3 },
+      "explicacao": "Um Critical (senha padrão da impressora, 9.8) e dois High (regreSSHion no srv-lab e no dns01, 8.1)."
+    },
+    {
+      "id": "cve-srv-lab",
+      "enunciado": "Qual é a CVE do achado da porta 22 do srv-lab?",
+      "dica": "Abra o achado e procure o campo CVE.",
+      "resposta": { "tipo": "umDe", "valores": ["CVE-2024-6387", "2024-6387"] },
+      "explicacao": "CVE-2024-6387, a regreSSHion: o prefixo CVE, o ano (2024) e um número (6387)."
+    },
+    {
+      "id": "maior-nota",
+      "enunciado": "Qual é a maior nota de severidade do relatório?",
+      "resposta": { "tipo": "numero", "valor": 9.8 },
+      "explicacao": "9.8, a senha padrão da impressora. Entra na faixa Critical (9.0 a 10.0)."
+    },
+    {
+      "id": "escondido",
+      "enunciado": "Marque a opção de mostrar QoD abaixo de 70%. Qual host aparece a mais?",
+      "dica": "Compare a lista de hosts antes e depois de marcar.",
+      "resposta": { "tipo": "umDe", "valores": ["srv-legado", "10.0.0.15"] },
+      "explicacao": "O srv-legado, com um possível Telnet de QoD 50%. A resposta pode ter vindo do firewall, por isso o achado fica escondido por padrão."
+    },
+    {
+      "id": "pacote-corrigido",
+      "enunciado": "No detalhe do regreSSHion do srv-lab: a partir de qual versão do pacote o Ubuntu 24.04 corrigiu a falha?",
+      "dica": "Está na observação do professor, no fim do detalhe.",
+      "resposta": { "tipo": "regex", "padrao": "^(1:)?(9\\.6p1-)?3ubuntu13\\.3$" },
+      "explicacao": "1:9.6p1-3ubuntu13.3. O srv-lab tem a 3ubuntu13.5, mais nova. O scanner viu só o 9.6p1 e apontou a falha, por isso é um falso positivo."
+    },
+    {
+      "id": "av-9100",
+      "enunciado": "No vetor do achado da porta 9100 da impressora, quanto vale o AV?",
+      "dica": "É a primeira métrica depois de CVSS:3.1/.",
+      "resposta": { "tipo": "umDe", "valores": ["A", "AV:A", "Adjacent", "adjacente", "rede adjacente", "rede local"] },
+      "explicacao": "AV:A (Adjacent): o ataque só funciona de dentro da mesma rede local. Por isso a nota cai em relação a um serviço alcançável de qualquer lugar."
+    }
+  ]
+}

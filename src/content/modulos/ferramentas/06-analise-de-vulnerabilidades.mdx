@@ -1,0 +1,188 @@
+---
+disciplina: ferramentas
+encontro: 6
+data: 2026-11-30
+titulo: Análise de vulnerabilidades
+resumo: O Nmap diz o que está rodando. O scanner de vulnerabilidades diz o que está rodando com falha conhecida. Como ler CVE, CVSS e um relatório do OpenVAS, separar falso positivo e decidir o que corrigir primeiro.
+liberado: true
+objetivos:
+  - Explicar o que um scanner de vulnerabilidades faz a mais que o Nmap
+  - Ler um identificador CVE e a nota CVSS de uma falha
+  - Traduzir um vetor CVSS 3.1 em palavras
+  - Ler um achado de relatório do OpenVAS, incluindo o QoD
+  - Reconhecer um falso positivo por versão anunciada
+  - Priorizar correções por confirmação, severidade e exposição
+lab:
+  - tipo: relatorio
+    dados: lab-encontro-06
+    titulo: Lab virtual no relatório
+    intro: Relatório simulado de uma varredura na rede fictícia do encontro 4. Abra cada achado, use os filtros e cumpra as 6 missões.
+  - tipo: cenarios
+    dados: ferramentas-06-priorizar
+    titulo: "Lab virtual: o que corrigir primeiro?"
+    intro: Os mesmos achados, mais dois exemplos. Decida a ordem.
+quiz: ferramentas-06
+referencias:
+  - titulo: "FIRST, CVSS v3.1 Specification Document"
+    url: https://www.first.org/cvss/v3.1/specification-document
+  - titulo: "FIRST, CVSS v3.1 Calculator"
+    url: https://www.first.org/cvss/calculator/3.1
+  - titulo: "Greenbone, OPENVAS SCAN with GOS 25.0, User Manual: Glossary"
+    url: https://docs.greenbone.net/GSM-Manual/gos-25.0/en/glossary.html
+  - titulo: "Greenbone, Reports and Vulnerability Management (tabela de QoD)"
+    url: https://docs.greenbone.net/GCS-Manual/gcs/en/reports.html
+  - titulo: "OSV, CVE-2024-6387"
+    url: https://osv.dev/vulnerability/CVE-2024-6387
+  - titulo: "Canonical, USN-6859-1: OpenSSH vulnerability, 01 jul. 2024"
+    url: https://ubuntu.com/security/notices/USN-6859-1
+  - titulo: "Lei nº 12.737/2012"
+    url: https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12737.htm
+---
+
+## Da versão para a falha
+
+No inventário da aula passada, o srv-lab apareceu assim:
+
+```
+22/tcp   open  ssh   OpenSSH 9.6p1 Ubuntu 3ubuntu13.5 (Ubuntu Linux; protocol 2.0)
+```
+
+O Nmap parou aí: **o que está rodando**. A pergunta seguinte é se essa versão tem alguma falha conhecida. Para isso existe o **scanner de vulnerabilidades**.
+
+Na Ficha 5 ficou a pergunta: por que não rodar `--script vuln` no laboratório? Porque testar falhas é barulhento e pode derrubar serviço. Quando isso precisa ser feito, usa-se uma ferramenta própria, com autorização. É a de hoje.
+
+## Antes de começar
+
+**Scanner de vulnerabilidades só roda com autorização por escrito do dono da rede.**
+
+Um scan de vulnerabilidades testa milhares de falhas, faz muito barulho e pode derrubar serviços frágeis. Fora do laboratório, só com autorização. Varrer redes de terceiros pode configurar crime (Lei 12.737/2012).
+
+Em empresa, a autorização define o **escopo** (quais IPs), o **horário** e **quem responde** se algo cair.
+
+## Do inventário à vulnerabilidade
+
+O scanner compara cada serviço encontrado com um banco de falhas conhecidas e testa as que se aplicam. No **OpenVAS** (da Greenbone), o fluxo é este:
+
+1. Descobre os hosts ligados.
+2. Identifica serviços e versões.
+3. Compara com o banco de **testes de vulnerabilidade** (no OpenVAS, cada teste é um VT) e roda os que se aplicam.
+4. Gera um relatório com severidade e solução.
+
+As duas primeiras etapas são o que o Nmap já fazia. A diferença está nas duas últimas.
+
+## CVE, o nome da falha
+
+Cada vulnerabilidade conhecida publicamente recebe um **identificador único, com o ano e um número**:
+
+```
+CVE  -  2024  -  6387
+ |       |        └─ número
+ |       └─ ano
+ └─ prefixo
+```
+
+A **CVE-2024-6387**, apelidada de **regreSSHion**, é uma falha no servidor OpenSSH que permite a um atacante remoto, **sem login**, executar código. Ela é uma condição de corrida no tratamento de sinais do `sshd`, provocada quando o atacante deixa a autenticação expirar.
+
+O CVE é só o nome. A gravidade vem de outro padrão, o CVSS.
+
+## CVSS, a nota de 0 a 10
+
+O **CVSS** (Common Vulnerability Scoring System, mantido pela FIRST) dá uma nota de 0 a 10 e uma faixa de severidade, para comparar e priorizar falhas:
+
+| Faixa | Nota |
+| --- | --- |
+| None | 0.0 |
+| Low | 0.1 a 3.9 |
+| Medium | 4.0 a 6.9 |
+| High | 7.0 a 8.9 |
+| Critical | 9.0 a 10.0 |
+
+A CVE-2024-6387 tem nota **8.1, High**.
+
+A faixa importa mais que a casa decimal. Uma falha 8.1 e outra 8.4 pedem a mesma urgência. No OpenVAS, os achados com nota 0.0 aparecem como **Log**: são informação, não falha.
+
+## Lendo o vetor
+
+A nota não sai do nada. Ela é calculada a partir de um **vetor**, que diz como o ataque chega e o que ele atinge. O vetor da regreSSHion:
+
+```
+CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H
+```
+
+Pedaço por pedaço:
+
+```
+AV:N  pela rede (Network)
+AC:H  difícil de executar (High)
+PR:N  não precisa de login (None)
+UI:N  não precisa de ajuda da vítima (None)
+S:U   fica no próprio componente (Unchanged)
+C:H I:H A:H  impacto alto em confidencialidade, integridade e disponibilidade
+```
+
+C, I e A são a **tríade CIA** da aula 1 de Segurança Defensiva.
+
+Repare no `AC:H`. Explorar essa falha é difícil (exige acertar uma janela de tempo), e é isso que segura a nota em 8.1. Se fosse fácil (`AC:L`) com todo o resto igual, a nota iria a 9.8, Critical.
+
+A calculadora oficial da FIRST faz a conta: first.org/cvss/calculator/3.1. Marque as métricas do vetor acima e confira se dá 8.1.
+
+## Um relatório de verdade
+
+Cada achado do relatório traz o host, a porta, a severidade, a confiança da detecção e a solução. Este é o achado do srv-lab na rede do laboratório:
+
+```
+Host:      192.168.56.20 (srv-lab)   Porta: 22/tcp
+Achado:    OpenSSH 8.5p1 - 9.7p1 RCE (regreSSHion)
+CVE:       CVE-2024-6387
+Severity:  8.1 (High)     QoD: 80%
+Detecção:  versão anunciada pelo serviço: OpenSSH_9.6p1 Ubuntu-3ubuntu13.5
+Solução:   atualizar o OpenSSH para versão corrigida
+```
+
+O campo novo é o **QoD** (Quality of Detection): um valor de 0% a 100% que mede **o quanto dá para confiar na detecção**. O OpenVAS esconde por padrão os achados abaixo de 70%.
+
+O QoD depende de como o teste foi feito. Alguns valores da tabela da Greenbone:
+
+| QoD | Como o teste decidiu |
+| --- | --- |
+| 100% | Explorou a falha de fato |
+| 99% | A resposta do serviço mostra claramente a falha |
+| 97% | Conferiu o pacote instalado, com login no sistema |
+| 80% | Leu a versão anunciada pelo serviço (banner) |
+| 50% | Algo respondeu, mas pode ter sido um firewall no caminho |
+| 30% | Leu uma versão que não diz o nível de correção |
+
+## Nem todo alerta é real
+
+Quando o scanner decide só pela versão anunciada, ele pode apontar uma falha que **já foi corrigida**.
+
+| O que o scanner vê | O que o sistema tem |
+| --- | --- |
+| Versão do OpenSSH: **9.6p1** | Pacote do Ubuntu: **3ubuntu13.5**, corrigido a partir de **3ubuntu13.3** |
+
+O Ubuntu corrigiu a regreSSHion **sem mudar o número da versão do programa**, só o do pacote. No Ubuntu 24.04, a correção saiu no pacote `1:9.6p1-3ubuntu13.3`, em 1º de julho de 2024 (aviso USN-6859-1). O srv-lab tem um pacote mais novo que esse. O achado é um **falso positivo**.
+
+É por isso que o QoD é 80% e não 99%. O que fazer:
+
+1. Confirmar a versão do pacote no próprio servidor (`dpkg -l openssh-server`).
+2. Registrar um **override** no relatório: uma regra que muda a severidade do achado, por exemplo marcando como falso positivo, com o motivo.
+
+Falso positivo não se apaga calado. O override fica registrado para a próxima pessoa que ler o relatório.
+
+## Priorizar
+
+Não dá para corrigir tudo no mesmo dia. A ordem sai de três perguntas, nesta sequência:
+
+1. **É real?** Confirmado ou só suspeita (olhe o QoD).
+2. **Qual a severidade?** A faixa do CVSS.
+3. **Quem consegue alcançar?** Só a rede interna ou qualquer pessoa na internet.
+
+A nota sozinha não decide. Um Medium exposto para a internet inteira pode vir antes de um High que só a rede interna alcança.
+
+Gestão de vulnerabilidades volta em Segurança Defensiva, na 2ª etapa (encontro 11).
+
+## Agora é com vocês
+
+Em dupla, leiam o relatório da rede do laboratório e respondam a **Ficha 6**. São 40 minutos, com visto no fim da aula.
+
+Para treinar, use a aba **Lab virtual**: o mesmo tipo de relatório, com filtros e o vetor de cada achado traduzido. Quem terminar antes calcula na calculadora da FIRST a nota do vetor da CVE-2024-6387 e confere se dá 8.1.

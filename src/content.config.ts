@@ -8,6 +8,7 @@ import {
   conjuntoMensagensSchema,
   quizSchema,
   redeSchema,
+  relatorioSchema,
   situacoesSchema,
 } from './schemas';
 
@@ -21,6 +22,7 @@ const cenarios = defineCollection({ loader: dados('cenarios'), schema: cenarioSc
 const situacoes = defineCollection({ loader: dados('situacoes'), schema: situacoesSchema });
 const quizzes = defineCollection({ loader: dados('quizzes'), schema: quizSchema });
 const missoes = defineCollection({ loader: dados('missoes'), schema: conjuntoMissoesSchema });
+const relatorios = defineCollection({ loader: dados('relatorios'), schema: relatorioSchema });
 
 const atividade = z.discriminatedUnion('tipo', [
   z.object({
@@ -35,6 +37,7 @@ const atividade = z.discriminatedUnion('tipo', [
   z.object({ tipo: z.literal('mensagens'), dados: reference('mensagens'), titulo: z.string().optional(), intro: z.string().optional() }),
   z.object({ tipo: z.literal('cenarios'), dados: reference('cenarios'), titulo: z.string().optional(), intro: z.string().optional() }),
   z.object({ tipo: z.literal('situacoes'), dados: reference('situacoes'), titulo: z.string().optional(), intro: z.string().optional() }),
+  z.object({ tipo: z.literal('relatorio'), dados: reference('relatorios'), titulo: z.string().optional(), intro: z.string().optional() }),
 ]);
 
 const modulos = defineCollection({
@@ -60,4 +63,4 @@ const modulos = defineCollection({
   }),
 });
 
-export const collections = { modulos, redes, pacotes, mensagens, cenarios, situacoes, quizzes, missoes };
+export const collections = { modulos, redes, pacotes, mensagens, cenarios, situacoes, quizzes, missoes, relatorios };

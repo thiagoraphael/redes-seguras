@@ -1,0 +1,190 @@
+---
+disciplina: defensiva
+encontro: 6
+data: 2026-11-30
+titulo: Como escrever o seu artigo
+resumo: Aula de orientação e escrita. O que é um artigo, as três perguntas que ele responde, a estrutura, onde procurar fontes, como citar sem plagiar e como usar o modelo em LaTeX no Overleaf.
+liberado: true
+objetivos:
+  - Diferenciar post, notícia e artigo
+  - Organizar o artigo em torno de três perguntas sobre o caso
+  - Seguir a estrutura de seções do artigo
+  - Escolher fontes confiáveis e citar no estilo da ABNT
+  - Escrever com as próprias palavras, sem plágio
+  - Planejar a apresentação de até 10 minutos
+lab:
+  - tipo: cenarios
+    dados: defensiva-06-fontes
+    titulo: "Simulação: usar ou evitar?"
+    intro: Antes de citar, confira se a fonte serve.
+  - tipo: situacoes
+    dados: defensiva-06-citacao
+    titulo: "Simulação: plágio ou citação?"
+    intro: O mesmo trecho de uma fonte fictícia, usado de cinco jeitos.
+quiz: defensiva-06
+referencias:
+  - titulo: "Overleaf, Getting started FAQ"
+    url: https://docs.overleaf.com/getting-started/creating-an-account/getting-started-faq
+  - titulo: "Overleaf, Uploading a project"
+    url: https://docs.overleaf.com/managing-projects-and-files/uploading-a-project
+  - titulo: "Overleaf Learn, Portuguese"
+    url: https://www.overleaf.com/learn/latex/Portuguese
+  - titulo: "abnTeX2, Modelo Canônico de Artigo Científico com abnTeX2 (Overleaf)"
+    url: https://www.overleaf.com/latex/templates/modelo-canonico-de-artigo-cientifico-com-abntex2/bycmpjrpdxnr
+  - titulo: "CTAN, abntex2"
+    url: https://ctan.org/pkg/abntex2
+  - titulo: "CERT.br, Fascículo Redes, Cartilha de Segurança para Internet, 2024"
+    url: https://cartilha.cert.br/guardiao/fasciculo-redes-egc.pdf
+---
+
+import ChecklistHardening from '@/components/ui/ChecklistHardening.astro';
+
+## Hoje a aula é de vocês
+
+A meta é sair daqui com o **artigo planejado** e o **primeiro rascunho começado**. A explicação é curta. O resto do tempo é de escrita.
+
+- **Entrega e apresentação:** 14/12.
+- **Antes de começar:** confirme com o professor o seu tema e o seu caso.
+
+## O que é um artigo
+
+**Um artigo responde a uma pergunta com fatos, explica o porquê e mostra de onde tirou cada informação.**
+
+| Critério | Post de rede social | Notícia | Artigo |
+| --- | --- | --- | --- |
+| Fatos | Às vezes | Sim | Sim |
+| Explica o porquê | Opinião | Pouco | Sim, com análise |
+| Fontes | Não | Às vezes, sem lista | Sim, no texto e no fim |
+
+A notícia é a matéria-prima. O artigo é o que você faz com ela.
+
+## As três perguntas
+
+O artigo inteiro existe para responder a três perguntas sobre o caso:
+
+1. **O que aconteceu?**
+2. **Qual falha permitiu?**
+3. **Qual defesa teria evitado?**
+
+A terceira é a que mais vale na correção (falha e defesa somam 4 pontos). É ali que entra o que vimos nas aulas: CIA, tipos de ataque, engenharia social, defesa em profundidade e hardening.
+
+## A estrutura
+
+Siga sempre a mesma ordem de seções. Assim o leitor sabe onde encontrar cada coisa.
+
+| Seção | Tamanho aproximado |
+| --- | --- |
+| Título | Uma linha |
+| Resumo | 3 a 5 frases |
+| Introdução | 1 parágrafo |
+| O que aconteceu | 2 a 3 parágrafos |
+| Qual falha permitiu | 2 parágrafos |
+| Qual defesa teria evitado | 2 a 3 parágrafos |
+| Conclusão | 1 parágrafo |
+| Referências | A lista das fontes |
+
+Dica: **o resumo se escreve por último**, quando você já sabe o que disse.
+
+## Onde procurar
+
+**Fonte boa é a que diz quem escreveu, quando e de onde tirou a informação.**
+
+| Use | Evite |
+| --- | --- |
+| CERT.br e Cartilha de Segurança para Internet | Blog sem autor |
+| gov.br, ANPD, Banco Central | Vídeo de corte |
+| FEBRABAN | Post de rede social |
+| Veículos de imprensa conhecidos | Site de download |
+
+São **no mínimo 3 fontes**, e pelo menos uma deve ser um **órgão oficial ou o CERT.br**.
+
+## Citar sem complicar
+
+Toda informação tirada de uma fonte precisa da referência **no texto** e **no fim do artigo**:
+
+```
+No texto:     Segundo o CERT.br (2024), a senha de fábrica do roteador deve ser trocada.
+
+Referência:   CERT.BR. Fascículo Redes. São Paulo: NIC.br, 2024. Disponível em:
+              https://cartilha.cert.br/guardiao/fasciculo-redes-egc.pdf. Acesso em: 30 nov. 2026.
+```
+
+É um modelo simplificado no estilo da ABNT (NBR 6023). O guia do aluno traz exemplos para notícia e para órgão público.
+
+## Com as suas palavras
+
+**Copiar um trecho sem aspas e sem fonte é plágio, mesmo que a fonte seja boa.** O mesmo trecho pode entrar no texto de três jeitos:
+
+| Versão | Como fica | Avaliação |
+| --- | --- | --- |
+| Copiado | O texto da fonte, sem aspas e sem referência | Errado: é plágio |
+| Entre aspas, com fonte | "Texto exato da fonte" (FONTE, ano) | Certo, mas use pouco |
+| Com as suas palavras, com fonte | A ideia explicada do seu jeito (FONTE, ano) | O ideal |
+
+Se usar IA para tirar dúvida, **confira tudo na fonte original** e escreva com as suas palavras. A IA erra datas e números com muita confiança, e ela não é a fonte: a fonte é o documento de onde a informação veio.
+
+Na aba **Simulação** dá para treinar com um trecho de uma fonte fictícia.
+
+## Ferramentas para escrever
+
+Pode ser à mão, num editor de texto ou em LaTeX. **O que vale nota é o conteúdo.**
+
+<ChecklistHardening
+  titulo="Escolha um jeito de escrever"
+  itens={[
+    '<strong>À mão:</strong> 3 a 4 páginas, letra legível.',
+    '<strong>Editor de texto</strong> (Google Docs, Word, LibreOffice): 2 a 3 páginas, fonte 12, espaço 1,5.',
+    '<strong>LaTeX no Overleaf:</strong> com o modelo pronto do professor.',
+  ]}
+/>
+
+Ninguém é obrigado a usar LaTeX. É uma opção para quem quer conhecer a ferramenta usada em artigos científicos.
+
+## O que é LaTeX
+
+No LaTeX você escreve o texto com **marcações simples** e o programa cuida da formatação: numera os títulos, ajusta margens e monta as referências.
+
+```latex
+\section{Qual falha permitiu o ataque}
+O servidor estava sem atualização desde 2023 \cite{certbr}.
+```
+
+O `\section{...}` vira um título numerado no PDF, e o `\cite{certbr}` vira a citação da fonte que está cadastrada com o nome `certbr`.
+
+O **Overleaf** é um editor de LaTeX que roda no navegador. Ele é gratuito, não precisa instalar nada, e no plano gratuito cada projeto pode ser compartilhado com **um colaborador**.
+
+## Usando o modelo no Overleaf
+
+Com o modelo pronto, você só troca o que está entre colchetes.
+
+<ChecklistHardening
+  titulo="Do modelo ao PDF em cinco passos"
+  itens={[
+    'Criar uma conta em <strong>overleaf.com</strong>.',
+    'Clicar em <strong>New project</strong> e escolher a opção de enviar um projeto pronto, <strong>Existing project (.zip)</strong>. Enviar o arquivo .zip do modelo.',
+    'Trocar título, nome e os textos entre <strong>[ ]</strong>.',
+    'Clicar em <strong>Recompile</strong> para ver o PDF.',
+    'Baixar o PDF e imprimir.',
+  ]}
+  fonte="Overleaf, Uploading a project."
+/>
+
+Para quem quiser ir além, existe o **abnTeX2**, um pacote com modelos que seguem as normas da ABNT, inclusive um modelo de artigo. Ele está no CTAN e tem um modelo pronto na galeria do Overleaf.
+
+## A apresentação de até 10 minutos
+
+Conte o caso como uma história: **começo, falha, defesa**.
+
+| Tempo | O quê |
+| --- | --- |
+| 1 min | O caso em uma frase |
+| 3 min | O que aconteceu |
+| 2 min | A falha |
+| 2 min | A defesa |
+| 2 min | Perguntas |
+
+Treine em voz alta uma vez em casa, cronometrando.
+
+## Mãos à obra
+
+Preencham a **ficha de planejamento** e comecem o rascunho. Até 16:45, com visto do professor na ficha.

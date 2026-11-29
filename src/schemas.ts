@@ -5,6 +5,7 @@
  */
 import { z } from 'astro/zod';
 import { ehEnderecoPrivado, ehIpPrivado } from './lib/ip';
+import { lerVetor, notaBase } from './lib/cvss';
 
 const msgPrivado = 'Use só IPs privados (10/8, 172.16/12, 192.168/16) ou loopback. Nunca IPs reais da internet.';
 export const ipPrivado = z.string().refine(ehIpPrivado, msgPrivado);
@@ -287,3 +288,47 @@ export const quizSchema = z.object({
     .min(1),
 });
 export type Quiz = z.infer<typeof quizSchema>;
+
+/* ---------- Relatório de vulnerabilidades (Leitor de relatório) ---------- */
+const achadoSchema = z
+  .object({
+    id: z.string(),
+    host: z.string(),
+    ip: ipPrivado,
+    /** "22/tcp", "general/tcp" etc. */
+    porta: z.string(),
+    titulo: z.string(),
+    cve: z.array(z.string().regex(/^CVE-\d{4}-\d{4,}$/)).default([]),
+    /** Vetor CVSS 3.1 completo. Sem vetor, a severidade tem de ser 0 (Log). */
+    vetor: z.string().optional(),
+    severidade: z.number().min(0).max(10),
+    /** Quality of Detection, 0 a 100. */
+    qod: z.number().int().min(0).max(100),
+    tipoQod: z.string().optional(),
+    resumo: z.string(),
+    deteccao: z.string(),
+    solucao: z.string(),
+    /** Texto extra mostrado no detalhe (por exemplo, por que é falso positivo). */
+    observacao: z.string().optional(),
+  })
+  .refine(
+    (a) => {
+      if (!a.vetor) return a.severidade === 0;
+      const v = lerVetor(a.vetor);
+      return v !== null && notaBase(v) === a.severidade;
+    },
+    { message: 'A severidade precisa bater com a nota calculada do vetor CVSS 3.1 (ou ser 0 sem vetor).' },
+  );
+export type Achado = z.infer<typeof achadoSchema>;
+
+export const relatorioSchema = z.object({
+  titulo: z.string(),
+  ferramenta: z.string(),
+  data: z.string(),
+  alvos: z.array(z.string()).min(1),
+  /** Filtro padrão de QoD. O OpenVAS usa 70%. */
+  qodMinimo: z.number().int().min(0).max(100).default(70),
+  achados: z.array(achadoSchema).min(1),
+  missoes: z.array(missaoSchema).default([]),
+});
+export type Relatorio = z.infer<typeof relatorioSchema>;

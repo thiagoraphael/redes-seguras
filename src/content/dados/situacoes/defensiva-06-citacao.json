@@ -1,0 +1,51 @@
+{
+  "titulo": "Plágio ou citação?",
+  "instrucoes": "Todos os trechos usam a mesma fonte fictícia: AGÊNCIA EXEMPLO. Guia de redes seguras. 2026. O texto original diz: \"A troca da senha padrão do roteador impede que qualquer pessoa que conheça o modelo do equipamento acesse a sua configuração.\" Classifique cada trecho.",
+  "opcoes": [
+    { "id": "plagio", "rotulo": "Plágio" },
+    { "id": "aspas", "rotulo": "Citação entre aspas, com fonte" },
+    { "id": "parafrase", "rotulo": "Com as próprias palavras, com fonte" }
+  ],
+  "situacoes": [
+    {
+      "id": "t1",
+      "titulo": "Trecho 1",
+      "texto": "A troca da senha padrão do roteador impede que qualquer pessoa que conheça o modelo do equipamento acesse a sua configuração.",
+      "resposta": "plagio",
+      "pistas": ["Igual ao original", "Sem aspas", "Sem fonte"],
+      "explicacao": "É o texto da fonte, palavra por palavra, sem aspas e sem referência. Parece que foi você que escreveu. Isso é plágio, mesmo a fonte sendo boa."
+    },
+    {
+      "id": "t2",
+      "titulo": "Trecho 2",
+      "texto": "Segundo a Agência Exemplo (2026), \"a troca da senha padrão do roteador impede que qualquer pessoa que conheça o modelo do equipamento acesse a sua configuração\".",
+      "resposta": "aspas",
+      "pistas": ["Entre aspas", "Fonte e ano no texto"],
+      "explicacao": "Está certo: as aspas mostram que as palavras não são suas e a fonte diz de quem são. Use pouco, só quando a frase original é importante."
+    },
+    {
+      "id": "t3",
+      "titulo": "Trecho 3",
+      "texto": "Quem não muda a senha que veio de fábrica deixa o roteador aberto para qualquer um que saiba o modelo, porque essas senhas são conhecidas (AGÊNCIA EXEMPLO, 2026).",
+      "resposta": "parafrase",
+      "pistas": ["Palavras diferentes do original", "Fonte no fim da frase"],
+      "explicacao": "É o ideal: você mostra que entendeu, explica com as suas palavras e diz de onde tirou a ideia."
+    },
+    {
+      "id": "t4",
+      "titulo": "Trecho 4",
+      "texto": "A troca da senha padrão do roteador impede que qualquer pessoa que conheça o modelo do equipamento acesse a sua configuração (AGÊNCIA EXEMPLO, 2026).",
+      "resposta": "plagio",
+      "pistas": ["Igual ao original", "Tem fonte, mas não tem aspas"],
+      "explicacao": "A fonte está lá, mas o texto é copiado sem aspas. Quem lê pensa que a redação é sua. Ou coloque entre aspas, ou explique com as suas palavras."
+    },
+    {
+      "id": "t5",
+      "titulo": "Trecho 5",
+      "texto": "Quem não muda a senha que veio de fábrica deixa o roteador aberto para qualquer um que saiba o modelo.",
+      "resposta": "plagio",
+      "pistas": ["Palavras próprias", "Ideia tirada da fonte", "Sem fonte"],
+      "explicacao": "As palavras são suas, mas a informação veio da fonte e ela não aparece. Toda informação tirada de uma fonte precisa da referência."
+    }
+  ]
+}

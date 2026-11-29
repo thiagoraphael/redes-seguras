@@ -1,0 +1,65 @@
+{
+  "titulo": "Revisão rápida: análise de vulnerabilidades",
+  "questoes": [
+    {
+      "id": "q1",
+      "enunciado": "O que o scanner de vulnerabilidades faz a mais que o Nmap?",
+      "alternativas": [
+        { "id": "a", "texto": "Descobre quais hosts estão ligados." },
+        { "id": "b", "texto": "Identifica serviços e versões." },
+        { "id": "c", "texto": "Compara os serviços com um banco de falhas conhecidas, testa as que se aplicam e gera relatório com severidade e solução." },
+        { "id": "d", "texto": "Captura o tráfego da rede." }
+      ],
+      "correta": "c",
+      "explicacao": "Descobrir hosts e versões é o começo comum aos dois. A diferença está nas duas últimas etapas: comparar com o banco de testes e gerar o relatório."
+    },
+    {
+      "id": "q2",
+      "enunciado": "Uma falha tem nota CVSS 6.9. Em que faixa ela fica?",
+      "alternativas": [
+        { "id": "a", "texto": "Low" },
+        { "id": "b", "texto": "Medium" },
+        { "id": "c", "texto": "High" },
+        { "id": "d", "texto": "Critical" }
+      ],
+      "correta": "b",
+      "explicacao": "Medium vai de 4.0 a 6.9. High começa em 7.0."
+    },
+    {
+      "id": "q3",
+      "enunciado": "No vetor de uma falha aparece PR:N. O que isso quer dizer?",
+      "alternativas": [
+        { "id": "a", "texto": "O ataque não precisa de login." },
+        { "id": "b", "texto": "O ataque chega pela rede." },
+        { "id": "c", "texto": "A falha não tem impacto na confidencialidade." },
+        { "id": "d", "texto": "A vítima não precisa clicar em nada." }
+      ],
+      "correta": "a",
+      "explicacao": "PR é Privileges Required. N (None) quer dizer que o atacante não precisa de conta. Pela rede é AV:N, e sem ajuda da vítima é UI:N."
+    },
+    {
+      "id": "q4",
+      "enunciado": "Um achado tem QoD de 80% e foi detectado só pela versão anunciada no banner. O que fazer antes de corrigir?",
+      "alternativas": [
+        { "id": "a", "texto": "Nada. Se está no relatório, é real." },
+        { "id": "b", "texto": "Apagar o achado do relatório." },
+        { "id": "c", "texto": "Confirmar a versão do pacote no servidor. Se já estiver corrigido, registrar um override como falso positivo." },
+        { "id": "d", "texto": "Rodar o scan de novo até o achado sumir." }
+      ],
+      "correta": "c",
+      "explicacao": "Distribuições como o Ubuntu corrigem a falha sem mudar o número da versão do programa. Confirme no servidor e registre o motivo num override, sem apagar calado."
+    },
+    {
+      "id": "q5",
+      "enunciado": "Qual destes deve ser corrigido primeiro?",
+      "alternativas": [
+        { "id": "a", "texto": "Um High não confirmado (QoD 50%) numa máquina só da rede interna." },
+        { "id": "b", "texto": "Um Medium confirmado no site público, aberto para a internet." },
+        { "id": "c", "texto": "Um Log com a versão do servidor web." },
+        { "id": "d", "texto": "Um Low confirmado numa máquina desligada." }
+      ],
+      "correta": "b",
+      "explicacao": "É real, e qualquer pessoa na internet alcança. O High precisa de confirmação primeiro, e Log não é falha."
+    }
+  ]
+}

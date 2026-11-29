@@ -31,7 +31,7 @@ src/
 │   │   ├── ferramentas/       # um .mdx por encontro
 │   │   └── defensiva/
 │   └── dados/                 # JSONs dos exercícios; o nome do arquivo é o id
-│       ├── redes/  pacotes/  mensagens/  cenarios/  situacoes/  quizzes/
+│       ├── redes/  pacotes/  mensagens/  cenarios/  situacoes/  quizzes/  missoes/  relatorios/
 ├── components/
 │   ├── interativos/           # ilhas React (veja docs/componentes.md)
 │   └── ui/                    # componentes Astro usados no MDX e no layout
@@ -43,7 +43,7 @@ src/
 │   ├── [disciplina]/[slug].astro   # página do módulo, com as abas
 │   └── professor/componentes.astro # vitrine de todos os componentes
 └── styles/tokens.css          # cores, fontes, espaçamentos (tema claro e escuro)
-tests/terminal.test.ts         # testes do terminal e das missões
+tests/                         # terminal, nmap, NSE, CVSS e respostas das missões
 ```
 
 ## Como adicionar um encontro novo
@@ -66,7 +66,7 @@ objetivos:
   - Filtrar pacotes por protocolo, IP e porta
   - Seguir um fluxo TCP e ler a conversa
 lab:                             # uma atividade ou uma lista delas
-  tipo: pacotes                  # terminal | pacotes | mensagens | cenarios | situacoes
+  tipo: pacotes                  # terminal | pacotes | mensagens | cenarios | situacoes | relatorio
   dados: login-clinica           # nome do JSON em src/content/dados/pacotes/ (sem .json)
   titulo: Lab virtual no analisador   # opcional
   intro: Texto curto antes do exercício.  # opcional
@@ -122,6 +122,7 @@ Componentes disponíveis para usar no MDX:
 | mensagens | `dados/mensagens/defensiva-02-mensagens.json` |
 | cenarios | `dados/cenarios/exemplo-clinica-risco.json` |
 | situacoes | `dados/situacoes/defensiva-02-situacoes.json` |
+| relatorio | `dados/relatorios/lab-encontro-06.json` |
 | quiz | `dados/quizzes/ferramentas-02.json` |
 
 Exemplo mínimo de uma rede para o terminal, com uma missão:

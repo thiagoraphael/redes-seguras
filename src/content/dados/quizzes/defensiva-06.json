@@ -1,0 +1,65 @@
+{
+  "titulo": "Revisão rápida: como escrever o artigo",
+  "questoes": [
+    {
+      "id": "q1",
+      "enunciado": "O que diferencia um artigo de uma notícia?",
+      "alternativas": [
+        { "id": "a", "texto": "O artigo é mais curto." },
+        { "id": "b", "texto": "O artigo, além dos fatos, explica o porquê e mostra de onde tirou cada informação." },
+        { "id": "c", "texto": "O artigo dá a opinião do autor, sem precisar de fonte." },
+        { "id": "d", "texto": "Não há diferença." }
+      ],
+      "correta": "b",
+      "explicacao": "A notícia conta os fatos. O artigo usa os fatos para responder a uma pergunta, com análise e com as fontes no texto e no fim."
+    },
+    {
+      "id": "q2",
+      "enunciado": "Quais são as três perguntas que o artigo responde sobre o caso?",
+      "alternativas": [
+        { "id": "a", "texto": "Quem foi o culpado, quanto custou, quem foi preso." },
+        { "id": "b", "texto": "O que aconteceu, qual falha permitiu, qual defesa teria evitado." },
+        { "id": "c", "texto": "Quando foi, onde foi, quem noticiou." },
+        { "id": "d", "texto": "Qual vírus, qual antivírus, qual sistema." }
+      ],
+      "correta": "b",
+      "explicacao": "E a terceira, a defesa, é a que mais pesa na correção. É ali que entra o conteúdo das aulas."
+    },
+    {
+      "id": "q3",
+      "enunciado": "Qual parte do artigo se escreve por último?",
+      "alternativas": [
+        { "id": "a", "texto": "A introdução." },
+        { "id": "b", "texto": "O resumo." },
+        { "id": "c", "texto": "As referências." },
+        { "id": "d", "texto": "O que aconteceu." }
+      ],
+      "correta": "b",
+      "explicacao": "O resumo fica no começo do texto, mas só dá para resumir depois que você sabe o que escreveu."
+    },
+    {
+      "id": "q4",
+      "enunciado": "Você copiou uma frase do CERT.br e colocou a referência no fim, mas sem aspas. Isso está certo?",
+      "alternativas": [
+        { "id": "a", "texto": "Sim, porque a fonte é confiável." },
+        { "id": "b", "texto": "Sim, porque tem referência." },
+        { "id": "c", "texto": "Não. Texto copiado precisa de aspas. O melhor é explicar com as suas palavras e manter a referência." },
+        { "id": "d", "texto": "Não, porque o CERT.br não pode ser citado." }
+      ],
+      "correta": "c",
+      "explicacao": "Sem aspas, quem lê pensa que a redação é sua. Ou coloque entre aspas (e use pouco), ou escreva com as suas palavras e cite a fonte."
+    },
+    {
+      "id": "q5",
+      "enunciado": "Qual destas fontes conta como a fonte oficial que o trabalho pede?",
+      "alternativas": [
+        { "id": "a", "texto": "Um vídeo de corte com muitas visualizações." },
+        { "id": "b", "texto": "A resposta de uma IA." },
+        { "id": "c", "texto": "Uma nota da ANPD publicada no gov.br." },
+        { "id": "d", "texto": "Um blog sem autor." }
+      ],
+      "correta": "c",
+      "explicacao": "Órgão público, com data e endereço fixo. O mínimo são 3 fontes, com pelo menos uma de órgão oficial ou do CERT.br."
+    }
+  ]
+}

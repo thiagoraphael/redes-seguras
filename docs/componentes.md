@@ -279,6 +279,54 @@ Uma situação por vez, com opções fixas (por exemplo, os 8 tipos de ataque). 
 
 ---
 
+## LeitorRelatorio
+
+Relatório de scanner de vulnerabilidades no estilo do OpenVAS. Tabela ordenada por severidade, filtro de QoD (esconde por padrão o que fica abaixo de `qodMinimo`), filtro por host e detalhe de cada achado com o vetor CVSS 3.1 traduzido. As missões aparecem embaixo, como no terminal.
+
+```tsx
+<LeitorRelatorio client:visible relatorio={dados} idAtividade="..." />
+```
+
+| Prop | Tipo | Obrigatória | Descrição |
+| --- | --- | --- | --- |
+| `relatorio` | `Relatorio` | sim | JSON da coleção `relatorios` |
+| `idAtividade` | `string` | sim | Chave do progresso |
+
+### Formato do JSON (`src/content/dados/relatorios/*.json`)
+
+```json
+{
+  "titulo": "Varredura da rede do laboratório",
+  "ferramenta": "OpenVAS (relatório simulado)",
+  "data": "29/11/2026",
+  "alvos": ["192.168.56.0/24"],
+  "qodMinimo": 70,
+  "achados": [
+    {
+      "id": "srvlab-regresshion",
+      "host": "srv-lab",
+      "ip": "192.168.56.20",
+      "porta": "22/tcp",
+      "titulo": "OpenSSH 8.5p1 - 9.7p1 RCE (regreSSHion)",
+      "cve": ["CVE-2024-6387"],
+      "vetor": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severidade": 8.1,
+      "qod": 80,
+      "tipoQod": "remote_banner",
+      "resumo": "...",
+      "deteccao": "...",
+      "solucao": "...",
+      "observacao": "Opcional. Aparece destacada no fim do detalhe."
+    }
+  ],
+  "missoes": []
+}
+```
+
+O build confere a `severidade` contra o `vetor` com as fórmulas do CVSS 3.1 (`src/lib/cvss.ts`). Se a nota não bater, o build falha. Achado sem `vetor` precisa ter `severidade: 0` e aparece como **Log**. Sem `cve`, o detalhe mostra "nenhuma (problema de configuração)". O `ip` só aceita endereço privado.
+
+---
+
 ## Quiz
 
 Múltipla escolha, uma questão por vez, explicação depois de responder, placar só na tela. Guarda o melhor resultado no navegador.

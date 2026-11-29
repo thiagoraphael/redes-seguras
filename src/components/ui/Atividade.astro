@@ -9,9 +9,10 @@ import AnalisadorPacotes from '@/components/interativos/AnalisadorPacotes/Analis
 import SimuladorMensagens from '@/components/interativos/SimuladorMensagens/SimuladorMensagens';
 import ClassificadorCenarios from '@/components/interativos/ClassificadorCenarios/ClassificadorCenarios';
 import IdentificadorSituacoes from '@/components/interativos/IdentificadorSituacoes/IdentificadorSituacoes';
+import LeitorRelatorio from '@/components/interativos/LeitorRelatorio/LeitorRelatorio';
 import { idAtividade } from '@/lib/ids';
 
-type Tipo = 'terminal' | 'pacotes' | 'mensagens' | 'cenarios' | 'situacoes';
+type Tipo = 'terminal' | 'pacotes' | 'mensagens' | 'cenarios' | 'situacoes' | 'relatorio';
 interface Props {
   atividade: { tipo: Tipo; dados: { collection: string; id: string }; missoes?: { collection: string; id: string }; titulo?: string; intro?: string };
   idModulo: string;
@@ -32,6 +33,7 @@ const tituloPadrao: Record<Tipo, string> = {
   mensagens: 'Golpe ou legítima?',
   cenarios: dados.titulo ?? 'Classifique os itens',
   situacoes: dados.titulo ?? 'Identifique o ataque',
+  relatorio: 'Relatório de vulnerabilidades',
 };
 ---
 <section class="atividade">
@@ -42,6 +44,7 @@ const tituloPadrao: Record<Tipo, string> = {
   {atividade.tipo === 'mensagens' && <SimuladorMensagens client:visible conjunto={dados} idAtividade={id} />}
   {atividade.tipo === 'cenarios' && <ClassificadorCenarios client:visible cenario={dados} idAtividade={id} />}
   {atividade.tipo === 'situacoes' && <IdentificadorSituacoes client:visible conjunto={dados} idAtividade={id} />}
+  {atividade.tipo === 'relatorio' && <LeitorRelatorio client:visible relatorio={dados} idAtividade={id} />}
 </section>
 
 <style>

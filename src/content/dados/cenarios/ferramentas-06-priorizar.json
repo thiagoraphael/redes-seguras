@@ -1,0 +1,22 @@
+{
+  "titulo": "Priorize os achados",
+  "contexto": "Você recebeu o relatório da varredura e tem uma tarde para começar as correções. Para cada achado, decida o que fazer primeiro. Use as três perguntas: é real? Qual a severidade? Quem consegue alcançar?",
+  "instrucoes": "Arraste cada achado para a coluna certa, ou selecione com Enter (ou toque) e escolha a coluna.",
+  "colunas": [
+    { "id": "agora", "rotulo": "Corrigir primeiro", "descricao": "Real, grave e alcançável" },
+    { "id": "planejar", "rotulo": "Planejar a correção", "descricao": "Real, mas pode esperar alguns dias" },
+    { "id": "confirmar", "rotulo": "Confirmar antes", "descricao": "Pode ser falso positivo" },
+    { "id": "info", "rotulo": "Só informação", "descricao": "Log, nenhuma falha" }
+  ],
+  "itens": [
+    { "id": "p1", "texto": "Impressora aceita a senha de fábrica na página de administração. Critical 9.8, QoD 99%.", "coluna": "agora", "explicacao": "O scanner entrou de fato com a senha padrão, então é real. É a nota mais alta e a correção leva cinco minutos: trocar a senha." },
+    { "id": "p2", "texto": "regreSSHion no srv-lab. High 8.1, QoD 80%. O serviço anuncia o pacote 3ubuntu13.5.", "coluna": "confirmar", "explicacao": "O scanner decidiu só pela versão anunciada. O Ubuntu corrigiu a falha no pacote 3ubuntu13.3, e o srv-lab tem um mais novo. Confirme com dpkg -l openssh-server e registre um override." },
+    { "id": "p3", "texto": "Possível Telnet no srv-legado (10.0.0.15). Medium 5.9, QoD 50%.", "coluna": "confirmar", "explicacao": "QoD 50% quer dizer que a resposta pode ter vindo do firewall. Antes de mexer, confirme com quem administra a rede 10.0.0.0/24." },
+    { "id": "p4", "texto": "Login da página da impressora em HTTP, sem criptografia. Medium 5.3, AV:A.", "coluna": "planejar", "explicacao": "É real, mas só quem está na rede local consegue capturar a senha (AV:A). Entra na lista da semana: passar a usar só HTTPS." },
+    { "id": "p5", "texto": "Impressão direta na porta 9100 sem autenticação. Medium 5.4, AV:A.", "coluna": "planejar", "explicacao": "Também real e só da rede local. Desativar o protocolo se ninguém usa, sem pressa de apagar incêndio." },
+    { "id": "p6", "texto": "Exemplo: falha Medium confirmada na página de inscrições do site público da escola, aberta para a internet.", "coluna": "agora", "explicacao": "Qualquer pessoa da internet alcança. Um Medium exposto para todos pode vir antes de um High que só a rede interna alcança." },
+    { "id": "p7", "texto": "Exemplo: falha High confirmada numa máquina de testes que fica desligada e fora da rede, e só é ligada no laboratório às sextas.", "coluna": "planejar", "explicacao": "É grave, mas hoje ninguém alcança a máquina. Corrija antes da próxima sexta, sem passar na frente do que está exposto agora." },
+    { "id": "p8", "texto": "Servidor web detectado: nginx 1.24.0 no srv-lab. Severidade 0.0 (Log).", "coluna": "info", "explicacao": "Log é informação, não falha. Serve para conferir o inventário." },
+    { "id": "p9", "texto": "Dados do certificado TLS do gw, válido até 2035. Severidade 0.0 (Log).", "coluna": "info", "explicacao": "Também é só informação. Nada a corrigir." }
+  ]
+}

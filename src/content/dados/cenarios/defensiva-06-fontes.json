@@ -1,0 +1,20 @@
+{
+  "titulo": "Usar ou evitar?",
+  "contexto": "Você está escrevendo o artigo sobre um vazamento de dados e juntou várias fontes. Antes de citar, separe as que servem das que não servem.",
+  "instrucoes": "Arraste cada fonte para a coluna certa, ou selecione com Enter (ou toque) e escolha a coluna.",
+  "colunas": [
+    { "id": "usar", "rotulo": "Usar", "descricao": "Diz quem escreveu, quando e de onde tirou" },
+    { "id": "evitar", "rotulo": "Evitar", "descricao": "Não dá para conferir" }
+  ],
+  "itens": [
+    { "id": "f1", "texto": "Fascículo da Cartilha de Segurança para Internet, do CERT.br, com ano de publicação", "coluna": "usar", "explicacao": "Órgão técnico brasileiro, com autor (CERT.br), data e endereço fixo. Conta como a fonte oficial que o trabalho pede." },
+    { "id": "f2", "texto": "Nota da ANPD publicada no gov.br sobre o incidente", "coluna": "usar", "explicacao": "Órgão público, com data e endereço no gov.br. Ótima para o \"o que aconteceu\"." },
+    { "id": "f3", "texto": "Matéria de um jornal conhecido, com nome do repórter e data, que cita o comunicado da empresa", "coluna": "usar", "explicacao": "Tem autor, data e diz de onde tirou a informação. É a matéria-prima do artigo." },
+    { "id": "f4", "texto": "Página da FEBRABAN explicando um tipo de golpe", "coluna": "usar", "explicacao": "Entidade conhecida do setor, com página fixa. Boa para explicar como o golpe funciona." },
+    { "id": "f5", "texto": "Blog sem nome do autor e sem data, com o título \"O MAIOR VAZAMENTO DA HISTÓRIA\"", "coluna": "evitar", "explicacao": "Sem autor e sem data, não dá para saber quem disse nem quando. O título exagerado é mais um sinal." },
+    { "id": "f6", "texto": "Corte de 40 segundos de um vídeo, repostado por outro perfil, sem dizer de onde veio a informação", "coluna": "evitar", "explicacao": "O corte tira o contexto e não mostra a fonte. Procure a notícia ou o comunicado original." },
+    { "id": "f7", "texto": "Post numa rede social com print de uma suposta mensagem da empresa, sem link", "coluna": "evitar", "explicacao": "Print se edita em segundos. Sem link para o original, não dá para conferir." },
+    { "id": "f8", "texto": "Texto de um site de download de programas dizendo que o vazamento foi causado por um vírus que \"só o antivírus deles remove\"", "coluna": "evitar", "explicacao": "Quem escreveu quer vender ou fazer você baixar algo. Fonte interessada não serve." },
+    { "id": "f9", "texto": "Resposta de uma IA com datas e números, sem dizer de onde tirou", "coluna": "evitar", "explicacao": "IA pode ajudar a tirar dúvida, mas erra datas e números com muita confiança. Confira tudo na fonte original e cite a fonte original." }
+  ]
+}
