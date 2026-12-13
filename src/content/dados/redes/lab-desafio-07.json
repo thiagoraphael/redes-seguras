@@ -1,0 +1,325 @@
+{
+  "descricao": "Desafio prático: rede do Escritório Pereira Contábil (fictício), vista da estação do aluno.",
+  "dominio": "escritorio.home.arpa",
+  "local": {
+    "hostname": "aluno-pc",
+    "usuario": "aluno",
+    "interfaces": [
+      {
+        "nome": "lo",
+        "mac": "00:00:00:00:00:00",
+        "ipv4": "127.0.0.1/8",
+        "estado": "UNKNOWN",
+        "mtu": 65536
+      },
+      {
+        "nome": "enp0s3",
+        "mac": "08:00:27:c4:71:c8",
+        "ipv4": "192.168.70.200/24",
+        "estado": "UP"
+      }
+    ],
+    "rotas": [
+      {
+        "destino": "default",
+        "via": "192.168.70.1",
+        "dev": "enp0s3",
+        "proto": "dhcp",
+        "src": "192.168.70.200",
+        "metric": 100
+      },
+      {
+        "destino": "192.168.70.0/24",
+        "dev": "enp0s3",
+        "proto": "kernel",
+        "scope": "link",
+        "src": "192.168.70.200",
+        "metric": 100
+      }
+    ],
+    "dnsServidores": [
+      "192.168.70.1"
+    ]
+  },
+  "hosts": [
+    {
+      "hostname": "gw",
+      "ip": "192.168.70.1",
+      "mac": "52:54:00:7a:01:01",
+      "servicos": [
+        {
+          "porta": 23,
+          "proto": "tcp",
+          "nome": "telnet",
+          "produto": "BusyBox telnetd"
+        },
+        {
+          "porta": 53,
+          "proto": "tcp",
+          "nome": "domain",
+          "produto": "dnsmasq 2.90"
+        },
+        {
+          "porta": 80,
+          "proto": "tcp",
+          "nome": "http",
+          "produto": "lighttpd 1.4.74",
+          "scripts": [
+            {
+              "id": "http-title",
+              "saida": [
+                "Roteador - Acesso administrativo"
+              ]
+            }
+          ]
+        }
+      ],
+      "so": {
+        "tipo": "general purpose|router",
+        "running": "Linux 4.X|5.X",
+        "cpe": "cpe:/o:linux:linux_kernel:4 cpe:/o:linux:linux_kernel:5",
+        "detalhes": "Linux 4.15 - 5.19"
+      },
+      "demaisPortas": "filtered"
+    },
+    {
+      "hostname": "srv-arquivos",
+      "ip": "192.168.70.10",
+      "mac": "08:00:27:1f:6a:10",
+      "servicos": [
+        {
+          "porta": 22,
+          "proto": "tcp",
+          "nome": "ssh",
+          "produto": "OpenSSH 8.9p1 Ubuntu 3ubuntu0.10 (Ubuntu Linux; protocol 2.0)"
+        },
+        {
+          "porta": 139,
+          "proto": "tcp",
+          "nome": "netbios-ssn",
+          "produto": "Samba smbd 4.6.2"
+        },
+        {
+          "porta": 445,
+          "proto": "tcp",
+          "nome": "netbios-ssn",
+          "produto": "Samba smbd 4.6.2"
+        }
+      ],
+      "so": {
+        "tipo": "general purpose",
+        "running": "Linux 4.X|5.X",
+        "cpe": "cpe:/o:linux:linux_kernel:4 cpe:/o:linux:linux_kernel:5",
+        "detalhes": "Linux 4.15 - 5.19"
+      },
+      "infoServico": "Host: SRV-ARQUIVOS; OS: Linux; CPE: cpe:/o:linux:linux_kernel"
+    },
+    {
+      "hostname": "srv-web",
+      "ip": "192.168.70.20",
+      "mac": "08:00:27:2c:44:20",
+      "servicos": [
+        {
+          "porta": 22,
+          "proto": "tcp",
+          "nome": "ssh",
+          "produto": "OpenSSH 8.9p1 Ubuntu 3ubuntu0.10 (Ubuntu Linux; protocol 2.0)"
+        },
+        {
+          "porta": 80,
+          "proto": "tcp",
+          "nome": "http",
+          "produto": "Apache httpd 2.4.52 ((Ubuntu))",
+          "scripts": [
+            {
+              "id": "http-title",
+              "saida": [
+                "Portal do Cliente - Pereira Contabil - Login"
+              ]
+            }
+          ]
+        },
+        {
+          "porta": 3306,
+          "proto": "tcp",
+          "nome": "mysql",
+          "produto": "MySQL 8.0.40-0ubuntu0.22.04.1"
+        }
+      ],
+      "so": {
+        "tipo": "general purpose",
+        "running": "Linux 4.X|5.X",
+        "cpe": "cpe:/o:linux:linux_kernel:4 cpe:/o:linux:linux_kernel:5",
+        "detalhes": "Linux 4.15 - 5.19"
+      },
+      "infoServico": "OS: Linux; CPE: cpe:/o:linux:linux_kernel"
+    },
+    {
+      "hostname": "cam-recepcao",
+      "ip": "192.168.70.50",
+      "mac": "00:12:34:5c:aa:50",
+      "servicos": [
+        {
+          "porta": 23,
+          "proto": "tcp",
+          "nome": "telnet",
+          "produto": "BusyBox telnetd"
+        },
+        {
+          "porta": 80,
+          "proto": "tcp",
+          "nome": "http",
+          "produto": "Boa HTTPd 0.94.14rc21",
+          "scripts": [
+            {
+              "id": "http-title",
+              "saida": [
+                "Network Camera - Login"
+              ]
+            }
+          ]
+        },
+        {
+          "porta": 554,
+          "proto": "tcp",
+          "nome": "rtsp"
+        }
+      ],
+      "so": {
+        "tipo": "webcam",
+        "running": "Linux 2.6.X",
+        "cpe": "cpe:/o:linux:linux_kernel:2.6",
+        "detalhes": "Linux 2.6.17 - 2.6.36 (embedded)"
+      },
+      "latenciaMs": [
+        1.8,
+        5.2
+      ]
+    },
+    {
+      "hostname": "impressora",
+      "ip": "192.168.70.60",
+      "mac": "00:1b:a9:4e:70:60",
+      "servicos": [
+        {
+          "porta": 80,
+          "proto": "tcp",
+          "nome": "http",
+          "produto": "Debut embedded httpd 1.20 (Brother printer http admin)",
+          "scripts": [
+            {
+              "id": "http-title",
+              "saida": [
+                "Impressora do escritorio - Status"
+              ]
+            }
+          ]
+        },
+        {
+          "porta": 631,
+          "proto": "tcp",
+          "nome": "ipp"
+        },
+        {
+          "porta": 9100,
+          "proto": "tcp",
+          "nome": "jetdirect"
+        }
+      ],
+      "so": {
+        "tipo": "printer",
+        "running": "Brother embedded",
+        "detalhes": "Brother printer (embedded)"
+      },
+      "fabricante": "Brother Industries",
+      "latenciaMs": [
+        1.5,
+        4.8
+      ]
+    },
+    {
+      "hostname": "pc-recepcao",
+      "ip": "192.168.70.101",
+      "mac": "08:00:27:9d:30:65",
+      "servicos": [
+        {
+          "porta": 135,
+          "proto": "tcp",
+          "nome": "msrpc",
+          "produto": "Microsoft Windows RPC"
+        },
+        {
+          "porta": 445,
+          "proto": "tcp",
+          "nome": "microsoft-ds"
+        },
+        {
+          "porta": 3389,
+          "proto": "tcp",
+          "nome": "ms-wbt-server",
+          "produto": "Microsoft Terminal Services",
+          "scripts": [
+            {
+              "id": "rdp-ntlm-info",
+              "saida": [
+                "",
+                "  Target_Name: PC-RECEPCAO",
+                "  Product_Version: 10.0.19045"
+              ]
+            }
+          ]
+        }
+      ],
+      "so": {
+        "tipo": "general purpose",
+        "running": "Microsoft Windows 10",
+        "cpe": "cpe:/o:microsoft:windows_10",
+        "detalhes": "Microsoft Windows 10 1607 - 22H2"
+      },
+      "respondePing": false,
+      "infoServico": "OS: Windows; CPE: cpe:/o:microsoft:windows"
+    }
+  ],
+  "dns": [
+    {
+      "nome": "gw.escritorio.home.arpa",
+      "tipo": "A",
+      "valor": "192.168.70.1"
+    },
+    {
+      "nome": "srv-arquivos.escritorio.home.arpa",
+      "tipo": "A",
+      "valor": "192.168.70.10"
+    },
+    {
+      "nome": "srv-web.escritorio.home.arpa",
+      "tipo": "A",
+      "valor": "192.168.70.20"
+    },
+    {
+      "nome": "cam-recepcao.escritorio.home.arpa",
+      "tipo": "A",
+      "valor": "192.168.70.50"
+    },
+    {
+      "nome": "impressora.escritorio.home.arpa",
+      "tipo": "A",
+      "valor": "192.168.70.60"
+    },
+    {
+      "nome": "pc-recepcao.escritorio.home.arpa",
+      "tipo": "A",
+      "valor": "192.168.70.101"
+    },
+    {
+      "nome": "portal.escritorio.home.arpa",
+      "tipo": "CNAME",
+      "valor": "srv-web.escritorio.home.arpa"
+    },
+    {
+      "nome": "aluno-pc.escritorio.home.arpa",
+      "tipo": "A",
+      "valor": "192.168.70.200"
+    }
+  ]
+}

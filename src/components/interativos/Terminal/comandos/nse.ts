@@ -17,6 +17,7 @@ export const SCRIPTS: ScriptNse[] = [
   { id: 'http-server-header', categorias: ['version'], descricao: 'Uses the HTTP Server header for missing version info.' },
   { id: 'http-slowloris', categorias: ['dos', 'intrusive'], descricao: 'Tests a web server for vulnerability to the Slowloris DoS attack by actually launching a Slowloris attack.' },
   { id: 'http-title', categorias: ['default', 'discovery', 'safe'], descricao: 'Shows the title of the default page of a web server.' },
+  { id: 'rdp-ntlm-info', categorias: ['default', 'discovery', 'safe'], descricao: 'This script enumerates information from remote RDP services with CredSSP (NLA) authentication enabled.' },
   { id: 'ssh-auth-methods', categorias: ['auth', 'intrusive'], descricao: 'Returns authentication methods that a SSH server supports.' },
   { id: 'ssh-brute', categorias: ['brute', 'intrusive'], descricao: 'Performs brute-force password guessing against ssh servers.' },
   { id: 'ssh-hostkey', categorias: ['default', 'discovery', 'safe'], descricao: 'Shows SSH hostkeys.' },

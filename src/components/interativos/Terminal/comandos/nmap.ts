@@ -14,8 +14,8 @@ const VERSAO = '7.94SVN';
 
 /** Nomes do arquivo nmap-services (sem -sV o nmap só "chuta" pelo número). */
 const NMAP_SERVICOS: Record<number, string> = {
-  21: 'ftp', 22: 'ssh', 23: 'telnet', 25: 'smtp', 53: 'domain', 80: 'http', 110: 'pop3', 139: 'netbios-ssn',
-  143: 'imap', 443: 'https', 445: 'microsoft-ds', 515: 'printer', 631: 'ipp', 3306: 'mysql', 3389: 'ms-wbt-server',
+  21: 'ftp', 22: 'ssh', 23: 'telnet', 25: 'smtp', 53: 'domain', 80: 'http', 110: 'pop3', 135: 'msrpc', 139: 'netbios-ssn',
+  143: 'imap', 443: 'https', 445: 'microsoft-ds', 515: 'printer', 554: 'rtsp', 631: 'ipp', 3306: 'mysql', 3389: 'ms-wbt-server',
   5432: 'postgresql', 8080: 'http-proxy', 8443: 'https-alt', 9100: 'jetdirect',
 };
 const nomeNmap = (p: number) => NMAP_SERVICOS[p] ?? 'unknown';

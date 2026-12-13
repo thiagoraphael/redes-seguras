@@ -65,10 +65,12 @@ if (quiz) abas.push({ id: 'revisao', rotulo: 'Revisão rápida' });
         <article class="prosa">
           <Content />
         </article>
-        <p class="proximo">
-          Leu tudo? Vá para a aba{' '}
-          {d.lab.length ? <a href="#lab">{info.aba}</a> : <a href="#revisao">Revisão rápida</a>}.
-        </p>
+        {(d.lab.length > 0 || quiz) && (
+          <p class="proximo">
+            Leu tudo? Vá para a aba{' '}
+            {d.lab.length ? <a href="#lab">{info.aba}</a> : <a href="#revisao">Revisão rápida</a>}.
+          </p>
+        )}
         <Referencias itens={d.referencias} />
       </div>
 
