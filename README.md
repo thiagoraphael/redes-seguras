@@ -98,6 +98,21 @@ Texto da teoria em Markdown normal.
 <Todo>conferir este dado antes de liberar.</Todo>
 ````
 
+Para uma prova ou um desafio, o frontmatter aceita também `consulta`, que cria a aba **Consulta**: etapas, cada uma com links para seções de outros módulos (abrem em nova aba) e dicas. A `secao` é o id do título na página de destino; se não existir, o build falha. Exemplo em `ferramentas/07-desafio-pratico.mdx`:
+
+```yaml
+consulta:
+  intro: Texto curto no topo da aba.
+  etapas:
+    - titulo: Descobrir as máquinas
+      links:
+        - texto: Quem está ligado
+          modulo: ferramentas/04-nmap-inventario-da-rede
+          secao: quem-está-ligado
+      dicas:
+        - "Comece por você: `ip a` e `ip r`."
+```
+
 O corpo do MDX vira a aba **Teoria**. As abas de lab e revisão aparecem sozinhas quando `lab` e `quiz` existem. A seção **Referências** é montada a partir do frontmatter.
 
 Componentes disponíveis para usar no MDX:

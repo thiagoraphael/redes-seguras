@@ -15,6 +15,81 @@ lab:
   dados: lab-desafio-07
   titulo: Terminal do desafio
   intro: Você está na estação aluno-pc, dentro da rede do Escritório Pereira Contábil (fictício). Não há missões nem respostas no site. Tudo o que encontrar vai para a folha da prova.
+consulta:
+  intro: "Pode consultar as páginas do site durante o desafio. Os links abrem em nova aba, então o terminal continua aberto aqui com tudo o que vocês já digitaram. As dicas mostram o caminho, não as respostas."
+  etapas:
+    - titulo: Descobrir as máquinas
+      links:
+        - texto: "ip: quem é esta máquina na rede"
+          modulo: ferramentas/02-diagnostico-linha-de-comando
+          secao: ip-quem-é-esta-máquina-na-rede
+        - texto: Quem está ligado
+          modulo: ferramentas/04-nmap-inventario-da-rede
+          secao: quem-está-ligado
+        - texto: "“Host seems down”"
+          modulo: ferramentas/04-nmap-inventario-da-rede
+          secao: host-seems-down
+        - texto: "dig: perguntando ao DNS"
+          modulo: ferramentas/02-diagnostico-linha-de-comando
+          secao: dig-perguntando-ao-dns
+      dicas:
+        - "Comece por você. `ip a` e `ip r` mostram o seu IP, a máscara e o gateway. É daí que sai a faixa a varrer."
+        - "Anote quantas máquinas o `-sn` encontrou. Depois pergunte: essa lista está completa?"
+        - "Máquina que não responde a ping não é máquina desligada. Releiam o que o Nmap sugere quando diz Host seems down."
+        - "O DNS da rede também sabe nomes. O `dig -x` diz o nome de um IP."
+    - titulo: Identificar portas, serviços e sistemas
+      links:
+        - texto: Que portas estão abertas
+          modulo: ferramentas/04-nmap-inventario-da-rede
+          secao: que-portas-estão-abertas
+        - texto: Que programa está na porta
+          modulo: ferramentas/04-nmap-inventario-da-rede
+          secao: que-programa-está-na-porta
+        - texto: Que sistema roda ali
+          modulo: ferramentas/04-nmap-inventario-da-rede
+          secao: que-sistema-roda-ali
+        - texto: Resumo das opções do Nmap
+          modulo: ferramentas/04-nmap-inventario-da-rede
+          secao: resumo-das-opções
+        - texto: Como chamar os scripts
+          modulo: ferramentas/05-scripts-nse-e-inventario
+          secao: como-chamar-os-scripts
+      dicas:
+        - "Varram uma máquina de cada vez. A saída fica curta e mais fácil de passar para a folha."
+        - "`-sV` mostra a versão e `-O` o sistema (este precisa de `sudo`). O `-A` junta os dois e ainda roda os scripts padrão."
+        - "Os scripts padrão (`-sC`) ajudam a descobrir a função da máquina: título da página web, nome do computador."
+        - "Porta sem nome conhecido? Olhem a coluna VERSION do `-sV` antes de adivinhar."
+    - titulo: Montar o inventário
+      links:
+        - texto: Inventário de rede
+          modulo: ferramentas/05-scripts-nse-e-inventario
+          secao: inventário-de-rede
+        - texto: Do Nmap para a planilha
+          modulo: ferramentas/05-scripts-nse-e-inventario
+          secao: do-nmap-para-a-planilha
+      dicas:
+        - "Uma linha por máquina: nome, IP, portas abertas, serviço e versão, sistema e o que ela faz no escritório."
+        - "A função nem sempre está no nome. Juntem as pistas: portas, título da página, tipo de dispositivo."
+        - "Confiram se a quantidade de linhas do inventário bate com a quantidade de máquinas que vocês acharam."
+    - titulo: Apontar os três maiores riscos
+      links:
+        - texto: Priorizar
+          modulo: ferramentas/06-analise-de-vulnerabilidades
+          secao: priorizar
+        - texto: A senha no meio do caminho
+          modulo: ferramentas/03-captura-e-analise-de-pacotes
+          secao: a-senha-no-meio-do-caminho
+        - texto: "Hardening: servidores"
+          modulo: defensiva/05-hardening
+          secao: servidores
+        - texto: "Hardening: roteador"
+          modulo: defensiva/05-hardening
+          secao: roteador
+      dicas:
+        - "Para cada porta aberta, perguntem: ela precisava estar aberta para a rede toda?"
+        - "Pensem no que passa pela rede. Se alguém capturar o tráfego, o que consegue ler?"
+        - "Usem as três perguntas do encontro 6: é real? Qual a gravidade? Quem consegue alcançar?"
+        - "Justifiquem cada risco com o que viram no terminal: máquina, porta e serviço."
 referencias:
   - titulo: "Lei nº 12.737/2012"
     url: https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12737.htm
@@ -25,7 +100,7 @@ referencias:
 ## Regras do desafio
 
 - Em dupla, 70 minutos, valendo 12 pontos.
-- Pode consultar as fichas das aulas anteriores e as páginas do site. Não pode consultar outras duplas.
+- Pode consultar as fichas das aulas anteriores e as páginas do site (a aba **Consulta** reúne os links). Não pode consultar outras duplas.
 - Use só o terminal desta página. A rede é fictícia e existe só no simulador.
 - As respostas vão na folha impressa, com o nome da dupla.
 

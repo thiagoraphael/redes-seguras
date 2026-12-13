@@ -1,0 +1,164 @@
+---
+/**
+ * Aba "Consulta": por etapa, links para seções de outros módulos (abrem em nova aba) e dicas.
+ * Dicas aceitam `código` entre crases. O build falha se um link apontar para seção que não existe.
+ */
+import { getEntry, render } from 'astro:content';
+import { slugDoModulo, type Modulo } from '@/lib/modulos';
+import { DISCIPLINAS } from '@/lib/texto';
+import { url } from '@/lib/url';
+
+interface Props {
+  consulta: Modulo['data']['consulta'] & {};
+}
+const { consulta } = Astro.props;
+
+const escapar = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const comCodigo = (t: string) => escapar(t).replace(/`([^`]+)`/g, '<code>$1</code>');
+
+const etapas = await Promise.all(
+  consulta.etapas.map(async (etapa) => ({
+    ...etapa,
+    links: await Promise.all(
+      etapa.links.map(async (l) => {
+        const m = (await getEntry(l.modulo)) as Modulo | undefined;
+        if (!m) throw new Error(`Consulta: módulo ${l.modulo.id} não existe.`);
+        if (l.secao) {
+          const { headings } = await render(m);
+          if (!headings.some((h) => h.slug === l.secao))
+            throw new Error(`Consulta: a seção "${l.secao}" não existe em ${m.id}.`);
+        }
+        return {
+          texto: l.texto,
+          href: url(`${m.data.disciplina}/${slugDoModulo(m)}/`) + (l.secao ? `#${l.secao}` : ''),
+          origem: `${DISCIPLINAS[m.data.disciplina].curto}, encontro ${m.data.encontro}: ${m.data.titulo}`,
+        };
+      }),
+    ),
+  })),
+);
+---
+<div class="consulta">
+  {consulta.intro && <p class="consulta-intro">{consulta.intro}</p>}
+  <ol class="consulta-etapas">
+    {
+      etapas.map((e, i) => (
+        <li class="consulta-etapa">
+          <h2>
+            <span class="consulta-num" aria-hidden="true">{i + 1}</span>
+            {e.titulo}
+          </h2>
+          <div class="consulta-cols">
+            {e.links.length > 0 && (
+              <div>
+                <h3>Onde consultar</h3>
+                <ul class="consulta-links">
+                  {e.links.map((l) => (
+                    <li>
+                      <a href={l.href} target="_blank" rel="noopener">
+                        {l.texto}
+                        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
+                        <span class="sr-only"> (abre em nova aba)</span>
+                      </a>
+                      <span class="consulta-origem">{l.origem}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {e.dicas.length > 0 && (
+              <div>
+                <h3>Dicas</h3>
+                <ul class="consulta-dicas">
+                  {e.dicas.map((d) => (
+                    <li set:html={comCodigo(d)} />
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  .consulta-intro {
+    max-width: var(--largura-texto);
+    margin: 0 0 var(--esp-5);
+  }
+  .consulta-etapas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--esp-4);
+  }
+  .consulta-etapa {
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-sm);
+    padding: var(--esp-4) var(--esp-5);
+  }
+  .consulta-etapa h2 {
+    display: flex;
+    gap: var(--esp-3);
+    align-items: center;
+    margin: 0 0 var(--esp-3);
+    font-size: var(--tam-lg);
+  }
+  .consulta-num {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    background: var(--cor-ferramentas);
+    color: var(--cor-fundo);
+    font-size: var(--tam-sm);
+  }
+  .consulta-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: var(--esp-3) var(--esp-6);
+  }
+  .consulta-etapa h3 {
+    margin: 0 0 var(--esp-2);
+    font-size: var(--tam-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--cor-texto-suave);
+  }
+  .consulta-links,
+  .consulta-dicas {
+    margin: 0;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: var(--esp-2);
+  }
+  .consulta-links {
+    list-style: none;
+    padding-left: 0;
+  }
+  .consulta-links a {
+    font-weight: 600;
+  }
+  .consulta-links svg {
+    vertical-align: -1px;
+    margin-left: 0.2rem;
+  }
+  .consulta-origem {
+    display: block;
+    font-size: var(--tam-xs);
+    color: var(--cor-texto-suave);
+  }
+  .consulta-dicas :global(code) {
+    font-family: var(--fonte-mono);
+    font-size: 0.92em;
+    background: var(--cor-superficie-2);
+    padding: 0.05rem 0.3rem;
+    border-radius: 3px;
+  }
+</style>

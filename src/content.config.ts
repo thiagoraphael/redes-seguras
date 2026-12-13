@@ -57,6 +57,23 @@ const modulos = defineCollection({
       .optional()
       .transform((v) => (v === undefined ? [] : Array.isArray(v) ? v : [v])),
     quiz: reference('quizzes').optional(),
+    /** Aba "Consulta": links para outros módulos (abrem em nova aba) e dicas, por etapa. */
+    consulta: z
+      .object({
+        intro: z.string().optional(),
+        etapas: z
+          .array(
+            z.object({
+              titulo: z.string(),
+              links: z
+                .array(z.object({ modulo: reference('modulos'), secao: z.string().optional(), texto: z.string() }))
+                .default([]),
+              dicas: z.array(z.string()).default([]),
+            }),
+          )
+          .min(1),
+      })
+      .optional(),
     referencias: z
       .array(z.object({ titulo: z.string(), url: z.url(), nota: z.string().optional() }))
       .default([]),

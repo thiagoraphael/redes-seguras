@@ -5,6 +5,7 @@ import Abas from '@/components/ui/Abas.astro';
 import AvisoEtico from '@/components/ui/AvisoEtico.astro';
 import Atividade from '@/components/ui/Atividade.astro';
 import Referencias from '@/components/ui/Referencias.astro';
+import Consulta from '@/components/ui/Consulta.astro';
 import Quiz from '@/components/interativos/Quiz/Quiz';
 import { modulosDa, slugDoModulo, type Modulo } from '@/lib/modulos';
 import { DISCIPLINAS, formatarData } from '@/lib/texto';
@@ -27,6 +28,7 @@ const quiz = d.quiz ? await getEntry(d.quiz) : undefined;
 
 const abas = [{ id: 'teoria', rotulo: 'Teoria' }];
 if (d.lab.length) abas.push({ id: 'lab', rotulo: info.aba });
+if (d.consulta) abas.push({ id: 'consulta', rotulo: 'Consulta' });
 if (quiz) abas.push({ id: 'revisao', rotulo: 'Revisão rápida' });
 ---
 <Base titulo={`${d.titulo} (Encontro ${d.encontro})`} descricao={d.resumo}>
@@ -86,6 +88,14 @@ if (quiz) abas.push({ id: 'revisao', rotulo: 'Revisão rápida' });
                 Terminou? Faça a <a href="#revisao">Revisão rápida</a>.
               </p>
             )}
+          </div>
+        )
+      }
+
+      {
+        d.consulta && (
+          <div slot="consulta">
+            <Consulta consulta={d.consulta} />
           </div>
         )
       }
